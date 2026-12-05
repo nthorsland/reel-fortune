@@ -238,6 +238,7 @@ html.mopen #bA,html.mopen #joy,html.mopen #bMenu{display:none}
 #mbody .btn,#cloot .btn,.v,.svgrid .btn,#dopts .btn{font-family:var(--read);font-weight:900}
 #msg,#toast{font-family:var(--read)!important;font-weight:900!important;letter-spacing:.3px}
 html.touch #msg{font-size:18px}
+html.touch #msg{top:31%}
 </style>
 
 </head>
@@ -361,12 +362,12 @@ $('#icoCoin').src=ICO.coin;$('#icoIsl').src=ICO.isl;$('#icoRod').src=ICO.rod;
 
 /* ================= DATA ================= */
 const RAR=[
- {n:'Common',c:'#c9ccd1',w:60,b:8,z:.34,s:.75,h:1},
- {n:'Uncommon',c:'#5fd35f',w:25,b:20,z:.28,s:.95,h:2},
- {n:'Rare',c:'#4aa3ff',w:10,b:60,z:.22,s:1.2,h:2},
- {n:'Epic',c:'#b35cff',w:4,b:200,z:.17,s:1.45,h:3},
- {n:'Legendary',c:'#ffc531',w:.9,b:1000,z:.13,s:1.75,h:3},
- {n:'Mythic',c:'#ff4fa3',w:.1,b:6000,z:.1,s:2.1,h:4}];
+ {n:'Common',c:'#c9ccd1',w:60,b:8,z:.36,s:.72,h:1},
+ {n:'Uncommon',c:'#5fd35f',w:25,b:20,z:.31,s:.85,h:2},
+ {n:'Rare',c:'#4aa3ff',w:10,b:60,z:.27,s:.98,h:2},
+ {n:'Epic',c:'#b35cff',w:4,b:200,z:.2,s:1.15,h:3},
+ {n:'Legendary',c:'#ffc531',w:.9,b:1000,z:.165,s:1.3,h:3},
+ {n:'Mythic',c:'#ff4fa3',w:.1,b:6000,z:.135,s:1.45,h:4}];
 const ISL=[
  {n:'Pebble Cove',m:1,mw:44,mh:32,cx:22,cy:13,rx:17,ry:10,tree:'oak',
   pal:{deep:'#3a7fc8',shal:'#5ab0e0',sand:'#ecd39a',g1:'#6cb04a',g2:'#5e9e40',path:'#c89a64',lip:'#8a5a34'},
@@ -428,8 +429,8 @@ const NPC={
    look:{shirt:'#c0652a',pants:'#2b4a8a',hat:'#ffd23f',hair:'#e0e0e0',skin:'#e8b88a',beard:1},
    idle:["Proud of you, kiddo.","Your grandma's going to have words with me.","I'll still buy fish. Old habits."]}};
 
-const RODS=[['Twig Rod',0,0,1],['Bamboo Rod',150,.3,1.1],['Fiberglass Rod',900,.7,1.2],['Carbon Rod',5000,1.2,1.3],['Mythril Rod',25000,2,1.45],['Poseidon Rod',150000,3,1.6]];
-const BAIT=[['Worms',0,0],['Shrimp',40,.4],['Golden Grub',400,1.2],['Abyssal Lure',0,2.4]];
+const RODS=[['Twig Rod',0,0,1,1],['Bamboo Rod',150,.3,1.2,.94],['Fiberglass Rod',900,.7,1.4,.88],['Carbon Rod',5000,1.2,1.6,.82],['Mythril Rod',25000,2,1.85,.76],['Poseidon Rod',150000,3,2.1,.7]];
+const BAIT=[['Worms',0,0,1,0],['Shrimp',40,.4,1.1,0],['Golden Grub',400,1.2,1.2,1],['Abyssal Lure',0,2.4,1.3,1]];
 const TACKLE=[['Bucket',20,0],['Tackle Box',35,300],['Big Cooler',50,2500],['Ice Chest',80,15000]];
 const BOATS=[['Rowboat',0,'Stays near Pebble Cove'],['Skiff',800,'Reaches Coral Key'],['Trawler',5000,'Reaches Frostbite Isle'],['Steamship',20000,'Reaches Volcano Atoll'],['Submarine',80000,'Dives to Abyss Trench']];
 const CRATES=[{n:'Driftwood Crate',p:60,o:[45,30,17,6.5,1.4,.1]},{n:'Golden Chest',p:250,o:[0,30,40,22,7,1]}];
@@ -917,22 +918,23 @@ function cast(ov){if(S.bag.length>=cap()){msg('BAG FULL!<br>Sell fish at a marke
   if(ov){bx=ov.x;bz=ov.z;G.ice=!!ov.ice;G.lava=!!ov.lava;G.ly=ov.y||0}
   else{const fx=Math.sin(P.rot),fz=Math.cos(P.rot);let first=false;for(let s2=.8;s2<=6.5;s2+=.2){const x=P.x+fx*s2,z=P.z+fz*s2,t=Wd.get(Math.floor(x),Math.floor(z));if(fishable(t)){if(s2<2.2||BM.on)first=true;if(first){bx=x;bz=z}}else if(first)break}}
   if(bx==null)return;G.bx=bx;G.bz=bz;G.deep=!ov&&Wd.get(Math.floor(bx),Math.floor(bz))==DEEP;
-  const L=luck()+(G.deep?.3:0)+(BM.on||(ov&&ov.sea)?.6:0)+(G.ice?.5:0)+(G.lava?1.1:0);if(S.baitSel&&S.bait[S.baitSel]>0){S.bait[S.baitSel]--;if(S.bait[S.baitSel]<=0)S.baitSel=0}else S.baitSel=0;
+  const L=luck()+(G.deep?.3:0)+(BM.on||(ov&&ov.sea)?.6:0)+(G.ice?.5:0)+(G.lava?1.1:0);G.bt=S.baitSel&&S.bait[S.baitSel]>0?S.baitSel:0;if(S.baitSel&&S.bait[S.baitSel]>0){S.bait[S.baitSel]--;if(S.bait[S.baitSel]<=0)S.baitSel=0}else S.baitSel=0;
   const B=S.buf||(S.buf={}),use=k=>{const on=B[k]>0;if(on)B[k]--;return on};use('luck');
   const q=qCur();let trc=q&&S.qs=='active'&&q.type=='treasure'?.18:.045;if(use('magnet'))trc*=3;if(G.ice||BM.on)trc*=1.5;G.sonar=use('sonar');G.shineX=use('shine')?4:1;
   G.tr=G.lava?-1:Math.random()<trc?pickW(TRE.map(t=>t.w)):-1;
   if(G.tr<0){G.r=pickW(odds(L).map(x=>x*1000));const fs=ISL[S.isl].f.map((d,i)=>d[1]==G.r?i:-1).filter(i=>i>=0);G.fi=fs[Math.random()*fs.length|0]}
   G.ph='cast';G.t=0;bp(320,.1,'triangle');setTimeout(()=>bp(200,.15,'triangle'),120);hud()}
 function hook(){const tr=G.tr>=0,R=tr?{z:.26,s:1.05,h:2,c:'#e8b25a'}:RAR[G.r],B=S.buf||{},hb=B.hook>0,lb=B.line>0;if(hb)B.hook--;if(lb)B.line--;
-  Object.assign(G,{ph:'reel',t:0,need:R.h+(!tr&&G.r>=3?1:0),hits:0,lives:2+(lb?1:0),maxL:2+(lb?1:0),zw:Math.min(.6,R.z*.9*RODS[S.rod][3]*(hb?1.3:1)),spd:R.s*1.1,p:0,dir:1,zc:.5,zb:.5,
-    drift:tr?0:Math.max(0,G.r-1)*.045,zcol:tr?'#e8b25a':R.c,icon:tr?TSPR[G.tr]:SYMC[G.r],perf:0});newZone();
+  const bt=BAIT[G.bt||0],lv=2+(lb?1:0)+(!tr&&G.r>=3?1:0)+bt[4];
+  Object.assign(G,{ph:'reel',t:0,need:R.h,hits:0,lives:lv,maxL:lv,zw:Math.min(.62,R.z*RODS[S.rod][3]*bt[3]*(hb?1.3:1)),spd:R.s*RODS[S.rod][4],p:0,dir:1,zc:.5,zb:.5,
+    drift:tr?0:Math.max(0,G.r-1)*.03,zcol:tr?'#e8b25a':R.c,icon:tr?TSPR[G.tr]:SYMC[G.r],perf:0});newZone();
   $('#fishui').hidden=false;bp(700,.08);splashAt(G.bx,G.bz,1);msg(tr?'Something heavy...':G.r>=3?'Something HUGE is pulling!':'Fish on!',G.zcol,1300);drawReelUI(0)}
 function newZone(){G.zb=G.zw/2+Math.random()*(1-G.zw);G.zc=G.zb}
 function reelTick(dt){G.p+=G.dir*G.spd*dt;if(G.p>1){G.p=1;G.dir=-1}if(G.p<0){G.p=0;G.dir=1}
   if(G.drift){const amp=Math.min(G.drift,G.zb-G.zw/2,1-G.zw/2-G.zb);G.zc=G.zb+Math.sin(clockT*(1.6+G.drift*10))*Math.max(0,amp)}G.perf=Math.max(0,G.perf-dt*2);drawReelUI(dt)}
-function reelPress(){const off=Math.abs(G.p-G.zc);
-  if(off<=G.zw/2){G.hits++;const perfect=off<=G.zw*.16;bp(600+G.hits*140,.07);if(perfect){G.perf=1;bp(1400,.06);toast('Perfect!')}else G.zw*=.9;
-    if(G.hits>=G.need){$('#fishui').hidden=true;return land()}newZone();G.spd*=1.12}
+function reelPress(){const lag=(TOUCH?.06:.03)*G.spd,pb=Math.max(0,Math.min(1,G.p-G.dir*lag)),off=Math.min(Math.abs(G.p-G.zc),Math.abs(pb-G.zc));
+  if(off<=G.zw/2){G.hits++;const perfect=off<=G.zw*.16;bp(600+G.hits*140,.07);if(perfect){G.perf=1;bp(1400,.06);toast('Perfect!')}else G.zw*=.95;
+    if(G.hits>=G.need){$('#fishui').hidden=true;return land()}newZone();G.spd*=1.06}
   else{G.lives--;G.red=1;shake=.1;bp(150,.18,'sawtooth');if(G.lives<=0)lose('SNAP!<br>It broke the line')}}
 const fcv=$('#fcv'),fxc=fcv.getContext('2d');fxc.imageSmoothingEnabled=false;
 function drawReelUI(){const c=fxc,x0=24,w=148,y0=6,h=12;c.clearRect(0,0,176,30);
@@ -1231,8 +1233,8 @@ const V={
   <h3>Fish (${S.bag.length}/${cap()})</h3>${S.bag.length?S.bag.map(c=>fishRow(c,0)).join(''):'<p class=empty>Your bag is empty.</p>'}
   <p class=sub>Stats: ${S.st.c} fish caught · ${S.st.tr} treasures · ${money(S.st.e)} earned${S.st.best?` · best catch ${S.st.best.n} (${money(S.st.best.v)})`:''}</p>`)},
  dex(){return ISL.map((I,i)=>`<h3>${I.n}</h3><div class=dex>${I.f.map((d,f)=>{const e=S.dex[i+'-'+f];return`<div class=cell><img class=px src="${ico(i,f,!e)}" alt=""><b style="color:${e?RAR[d[1]].c:'var(--dim)'}">${e?d[0]:'???'}</b><small>${e?`best ${e.b} lb`:RAR[d[1]].n}</small></div>`}).join('')}</div>`).join('')},
- shop(){return`<h3>Rods</h3>${RODS.map((r,i)=>`<div class=row><div><b style="font-weight:400">${r[0]}</b><small>Luck +${r[2]} · catch zone ${Math.round(r[3]*100)}%</small></div>${i<=S.rod?`<span class=tagx>${i==S.rod?'Equipped':'Owned'}</span>`:`<button class=btn data-a=rod data-i=${i} ${S.money<r[1]?'disabled':''}>${money(r[1])}</button>`}</div>`).join('')}
-  <h3>Bait (10 per pack)</h3>${BAIT.slice(1,3).map((b,k)=>{const i=k+1;return`<div class=row><div><b style="font-weight:400">${b[0]}</b><small>Luck +${b[2]} per cast · you have ${S.bait[i]}</small></div><button class=btn data-a=bait data-i=${i} ${S.money<b[1]?'disabled':''}>${money(b[1])}</button></div>`}).join('')}
+ shop(){return`<h3>Rods</h3>${RODS.map((r,i)=>`<div class=row><div><b style="font-weight:400">${r[0]}</b><small>Luck +${r[2]} · catch zone ${Math.round(r[3]*100)}%${r[4]<1?` · needle ${Math.round((1-r[4])*100)}% slower`:''}</small></div>${i<=S.rod?`<span class=tagx>${i==S.rod?'Equipped':'Owned'}</span>`:`<button class=btn data-a=rod data-i=${i} ${S.money<r[1]?'disabled':''}>${money(r[1])}</button>`}</div>`).join('')}
+  <h3>Bait (10 per pack)</h3>${BAIT.slice(1,3).map((b,k)=>{const i=k+1;return`<div class=row><div><b style="font-weight:400">${b[0]}</b><small>Luck +${b[2]} · catch zone +${Math.round((b[3]-1)*100)}%${b[4]?` · +${b[4]} extra miss`:''} · you have ${S.bait[i]}</small></div><button class=btn data-a=bait data-i=${i} ${S.money<b[1]?'disabled':''}>${money(b[1])}</button></div>`}).join('')}
   <h3>Storage</h3>${TACKLE.map((t,i)=>`<div class=row><div><b style="font-weight:400">${t[0]}</b><small>Holds ${t[1]} fish</small></div>${i<=S.tk?`<span class=tagx>${i==S.tk?'Using':'Owned'}</span>`:`<button class=btn data-a=tk data-i=${i} ${S.money<t[2]?'disabled':''}>${money(t[2])}</button>`}</div>`).join('')}`},
  boats(){return`<p class=sub>Bigger boats reach richer islands. Board at the end of any dock.</p>`+BOATS.map((b,i)=>`<div class=row><div><b style="font-weight:400">${b[0]}</b><small>${b[2]}</small></div>${i<=S.boat?`<span class=tagx>${i==S.boat?'Docked':'Owned'}</span>`:`<button class=btn data-a=boat data-i=${i} ${S.money<b[1]?'disabled':''}>${money(b[1])}</button>`}</div>`).join('')},
  sail(){return`<p class=sub>Your ${BOATS[S.boat][0]} can reach ${S.boat?ISL.slice(0,S.boat+1).map(i=>i.n).join(', '):'only Pebble Cove. Buy a better boat from Captain Brine'}.</p>`+ISL.map((I,i)=>`<div class=row><div><b style="font-weight:400">${I.n}</b><small>Fish worth ×${I.m} · Fishdex ${I.f.filter((_,f)=>S.dex[i+'-'+f]).length}/8</small></div>${S.isl==i?'<span class=tagx>You are here</span>':i<=S.boat?`<button class=btn data-a=sail data-i=${i}>Sail</button>`:`<span class=sub>Needs ${BOATS[i][0]}</span>`}</div>`).join('')},
@@ -1311,8 +1313,8 @@ $('#bA').addEventListener('pointerdown',e=>{e.preventDefault();KEYS.Hold=true;ac
 /* ================= ITEMS, CHESTS, TREASURE MAPS ================= */
 const ITEMS={
  charm:{n:'Lucky Charm',p:120,b:'luck',v:10,d:'+1 luck for your next 10 casts.'},
- line:{n:'Spare Line',p:150,b:'line',v:10,d:'One extra life on the reel meter for 10 fights.'},
- ghook:{n:'Golden Hook',p:300,b:'hook',v:10,d:'Reel zone 30% wider for 10 fights.'},
+ line:{n:'Spare Line',p:150,b:'line',v:10,d:'One extra miss allowed on the reel meter for 10 fights.'},
+ ghook:{n:'Golden Hook',p:300,b:'hook',v:10,d:'Catch zone 30% wider for 10 fights.'},
  sonar:{n:'Fish Sonar',p:200,b:'sonar',v:10,d:'Shows the rarity the moment something bites. 10 casts.'},
  magnet:{n:'Treasure Magnet',p:250,b:'magnet',v:15,d:'Treasure bites 3 times as often for 15 casts.'},
  shine:{n:'Shiny Lure',p:500,b:'shine',v:10,d:'Shiny fish 4 times as likely for 10 casts.'},
