@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#2b1a12">
 <title>Reel Fortune 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#4a2812;--dim:#8a6440;--coin:#a86400;--go:#2f8a2a;--OUT:#2b1a12}
 *{box-sizing:border-box}
@@ -217,6 +217,27 @@ html.touch #fcv{width:min(480px,calc(100vw - 330px))}
 .btn.red{border-image:var(--f-red) 3 fill stretch;color:#fff6e0}
 #hint,html.touch #hint{left:auto!important;bottom:auto!important;transform:none!important;text-align:left;white-space:normal!important;font-size:16px!important;line-height:1.2;max-width:340px;top:60px;right:8px}
 html.touch #savep .svbody p{font-size:15px}
+
+/* ===== readability: pixel font for titles, buttons and numbers; rounded bold font for reading ===== */
+:root{--ink:#3a1d0a;--dim:#6b4826;--read:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif}
+html,body{font-family:var(--read);font-weight:700}
+b,strong{font-weight:800}
+.btn,.chip b,#msg,#fade,.tbox h1,.phead h2,.cbox h2,h3,#quest .qt,#dname,#hint kbd,.big,#bA,#bMenu,.keys b,#toast,.v,.tagx,.cell b,#ctitle,#mtitle,.bchip b{font-family:'Pixelify Sans',ui-monospace,monospace}
+#dtext{font-weight:700;line-height:1.3}
+#quest .qd{font-weight:700;line-height:1.25}
+small{font-weight:700}
+#hint{font-weight:800}
+.mpin{font:800 19px var(--read);color:var(--ink)}
+.mpin.code{width:140px;letter-spacing:4px;font-weight:900}
+.mpcode{font:900 44px/1.1 var(--read);color:#3a1d0a;letter-spacing:10px;background:#fff8e6;box-shadow:0 0 0 3px var(--OUT),inset 0 3px 0 #e8cc98;padding:10px 6px 8px 16px;margin:8px auto;width:fit-content;min-width:200px}
+#chatlog div{font:700 16px/1.25 var(--read)}
+#svTxt{font-family:ui-monospace,Menlo,monospace}
+html.touch #dtext{font-size:18px}
+html.touch #quest .qd{font-size:14px}
+html.mopen #bA,html.mopen #joy,html.mopen #bMenu{display:none}
+#mbody .btn,#cloot .btn,.v,.svgrid .btn,#dopts .btn{font-family:var(--read);font-weight:900}
+#msg,#toast{font-family:var(--read)!important;font-weight:900!important;letter-spacing:.3px}
+html.touch #msg{font-size:18px}
 </style>
 
 </head>
@@ -1000,10 +1021,10 @@ const SONGS=[
  {st:'frost',bpm:70,root:57,mode:[0,2,3,5,7,8,10],prog:[0,5,2,6],seed:37},
  {st:'taiko',bpm:138,root:52,mode:[0,1,3,5,7,8,10],prog:[0,1,5,0],seed:41},
  {st:'abyss',bpm:66,root:50,mode:[0,2,3,5,7,9,10],prog:[0,3,0,4],seed:53}];
-const MUS={on:true,isl:0,step:0,next:0,I:0,tgt:0,beat:0,snare:0,q:[],bus:null,rev:null,noise:null,timer:null,motif:null,ready:false};
+const MVOL=TOUCH?.75:.5;const MUS={on:true,isl:0,step:0,next:0,I:0,tgt:0,beat:0,snare:0,q:[],bus:null,rev:null,noise:null,timer:null,motif:null,ready:false};
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 function musInit(){if(MUS.ready)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();}catch(e){return}
-  const comp=AC.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;const mg=AC.createGain();mg.gain.value=.5;comp.connect(mg).connect(AC.destination);MUS.master=mg;
+  const comp=AC.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;const mg=AC.createGain();mg.gain.value=MUS.on?MVOL:0;comp.connect(mg).connect(AC.destination);MUS.master=mg;
   MUS.bus=AC.createGain();MUS.bus.connect(comp);MUS.rev=AC.createConvolver();const len=AC.sampleRate*2.6,ir=AC.createBuffer(2,len,AC.sampleRate);
   for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/len,2.8)}MUS.rev.buffer=ir;const rg=AC.createGain();rg.gain.value=.35;MUS.rev.connect(rg).connect(comp);
   const nb=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),nd=nb.getChannelData(0);for(let k=0;k<nd.length;k++)nd[k]=Math.random()*2-1;MUS.noise=nb;MUS.ready=true;
@@ -1016,7 +1037,7 @@ function v(type,f,t,d,g,opt={}){const o=AC.createOscillator(),gn=AC.createGain()
 function nz(t,d,g,hp,lp){const s=AC.createBufferSource();s.buffer=MUS.noise;const h=AC.createBiquadFilter();h.type='highpass';h.frequency.value=hp;const gn=AC.createGain();gn.gain.setValueAtTime(g,t);gn.gain.exponentialRampToValueAtTime(.0001,t+d);
   let n=h;s.connect(h);if(lp){const l=AC.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;h.connect(l);n=l}n.connect(gn);gn.connect(MUS.bus);s.start(t,Math.random()*.5);s.stop(t+d+.02)}
 function chordNotes(S_,deg,base){const m=S_.mode,n=[];for(const k of[0,2,4]){const d=deg+k;n.push(base+m[d%7]+12*Math.floor(d/7))}return n}
-function musSched(){if(!MUS.ready||!MUS.on)return;while(MUS.next<AC.currentTime+.14){musStep(MUS.step,MUS.next);const S_=SONGS[MUS.isl];MUS.next+=60/S_.bpm/4;MUS.step++}}
+function musSched(){if(!MUS.ready||!MUS.on||AC.state!=='running')return;if(MUS.next<AC.currentTime-.05)MUS.next=AC.currentTime+.05;while(MUS.next<AC.currentTime+.14){musStep(MUS.step,MUS.next);const S_=SONGS[MUS.isl];MUS.next+=60/S_.bpm/4;MUS.step++}}
 /* island instruments: each island has its own band */
 function fm(f,t,d,g,ratio,idx,rev){const c=AC.createOscillator(),m=AC.createOscillator(),mg=AC.createGain(),gn=AC.createGain();c.frequency.value=f;m.frequency.value=f*ratio;
   mg.gain.setValueAtTime(f*idx,t);mg.gain.exponentialRampToValueAtTime(f*idx*.04+.01,t+d);m.connect(mg);mg.connect(c.frequency);gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(g,t+.004);gn.gain.exponentialRampToValueAtTime(.0001,t+d);
@@ -1075,7 +1096,7 @@ function musStep(step,t){const S_=SONGS[MUS.isl],spb=60/S_.bpm/4,bar=Math.floor(
     if(hot&&pos%2==0)v('sine',mtof(ch[(pos/2)%3]+24),t,spb*1.2,.02,{rev:1});if(hot&&pos==8){v('sawtooth',mtof(root-12),t,spb*6,.05,{lp:400,a:.4});ev.s=1}}
   if(pos==0&&bar%8==0&&hot){nz(t,1.6,.1,3000);ev.drop=1}
   MUS.q.push(ev)}
-function musToggle(){MUS.on=!MUS.on;if(S)S.music=MUS.on;if(MUS.master)MUS.master.gain.setTargetAtTime(MUS.on?.5:0,AC.currentTime,.2);if(MUS.on&&AC){MUS.next=AC.currentTime+.1}$('#bMus').textContent=MUS.on?'Music on':'Music off'}
+function musToggle(){MUS.on=!MUS.on;if(S)S.music=MUS.on;if(MUS.master)MUS.master.gain.setTargetAtTime(MUS.on?MVOL:0,AC.currentTime,.2);if(MUS.on&&AC){MUS.next=AC.currentTime+.1;audioKick()}$('#bMus').textContent=MUS.on?'Music on':'Music off'}
 
 /* ================= MUSIC-DRIVEN WORLD FX ================= */
 const _c1=new T3.Color(),_c2=new T3.Color();let fxDrop=0;
@@ -1371,14 +1392,32 @@ $('#mbody').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if
 
 /* ================= EXTRA INPUT (camera + hold) ================= */
 let drag=null;
-cv.addEventListener('pointerdown',e=>{if(G.ph=='reel'||G.ph=='bite'){action();return}if(started)drag={x:e.clientX,y:e.clientY};cv.setPointerCapture?.(e.pointerId)});
+cv.addEventListener('pointerdown',e=>{if(G.ph=='reel'||G.ph=='bite'){action();return}if(started)drag={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 addEventListener('pointermove',e=>{if(!drag)return;CAM.yaw-=(e.clientX-drag.x)*.006;CAM.pitch=Math.max(.25,Math.min(1.25,CAM.pitch+(e.clientY-drag.y)*.004));drag.x=e.clientX;drag.y=e.clientY});
 addEventListener('pointerup',()=>{drag=null;mouseHold=false});
 cv.addEventListener('wheel',e=>{e.preventDefault();CAM.dist=Math.max(5,Math.min(22,CAM.dist+e.deltaY*.01))},{passive:false});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(e.target&&e.target.matches&&e.target.matches('input,textarea'))return;if(e.code=='KeyM'&&!e.repeat&&started)musToggle();if(e.code=='Escape'&&CH&&CH.ready)closeChest()});
 $('#bMus').addEventListener('click',musToggle);
-['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{musInit();if(AC&&AC.state=='suspended')AC.resume()},{once:false}));
+
+/* ===== audio unlock for phones =====
+   Phones only allow sound to start from a finished tap (not a finger-down), iPhones mute
+   web audio when the silent switch is on, and both pause audio when the app is in the background. */
+const SILENTWAV=(()=>{const n=2000,b=new Uint8Array(44+n),d=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};
+  w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);b.fill(128,44);
+  let t='';for(let i=0;i<b.length;i++)t+=String.fromCharCode(b[i]);return'data:audio/wav;base64,'+btoa(t)})();
+let silentEl=null;const wantSound=()=>MUS.on||!(S&&S.mute);
+function audioKick(){if(document.hidden)return;
+  try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+  if(TOUCH&&wantSound()){if(!silentEl){silentEl=document.createElement('audio');silentEl.src=SILENTWAV;silentEl.loop=true;silentEl.setAttribute('playsinline','');silentEl.setAttribute('webkit-playsinline','');silentEl.preload='auto'}
+    if(silentEl.paused){try{const p=silentEl.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}}
+  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  if(AC.state!=='running'){try{const p=AC.resume();if(p&&p.then)p.then(()=>{if(MUS.ready)MUS.next=Math.max(MUS.next,AC.currentTime+.05)}).catch(()=>{})}catch(e){}}
+  musInit()}
+['pointerdown','pointerup','touchend','click','keydown'].forEach(ev=>addEventListener(ev,audioKick,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){try{AC.suspend()}catch(e){}if(silentEl)silentEl.pause()}else audioKick()});
+addEventListener('pageshow',()=>audioKick());
+
 
 /* ================= MULTIPLAYER =================
    Peer-to-peer over WebRTC (PeerJS). The host's browser is the hub: every
@@ -1811,7 +1850,7 @@ addEventListener('pointermove',e=>{if(!TP.has(e.pointerId))return;TP.set(e.point
 ['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,e=>{TP.delete(e.pointerId);if(TP.size<2)pinch0=0}));
 /* the big action button says what it will do */
 let actTxt='-';
-function actLabel(){const de=document.documentElement;de.classList.toggle('playing',!!started);de.classList.toggle('ui',!!(D||M||CH));de.classList.toggle('fishing',fishing());let t='';if(CH)t=CH.ready?'OK':'';else if(D)t='Next';else if(M||fading||!started)t='';else if(G.ph=='bite')t='HOOK!';else if(G.ph=='reel')t='REEL!';else if(G.ph=='wait'||G.ph=='cast')t='Wait';
+function actLabel(){const de=document.documentElement;de.classList.toggle('playing',!!started);de.classList.toggle('ui',!!(D||M||CH));de.classList.toggle('mopen',!!M||svOpen()||!$('#msheet').hidden);de.classList.toggle('fishing',fishing());let t='';if(CH)t=CH.ready?'OK':'';else if(D)t='Next';else if(M||fading||!started)t='';else if(G.ph=='bite')t='HOOK!';else if(G.ph=='reel')t='REEL!';else if(G.ph=='wait'||G.ph=='cast')t='Wait';
   else{const g=target();t=g?({npc:'Talk',boat:'Board',dig:'Dig',dock:'Dock',sea:'Cast',tree:'Shake',pool:'Touch',lava:'Cast',ice:'Drill',water:'Cast',land:'Land',board:'Board',ichest:'Open',iwater:'Cast'}[g.k]||'Go'):''}
   if(t!==actTxt){actTxt=t;const b=$('#bA');b.textContent=t||'E';b.classList.toggle('hot',t=='HOOK!'||t=='REEL!');b.classList.toggle('idle',!t)}}
 /* menu sheet replaces the desktop button row */
@@ -1829,7 +1868,7 @@ if(TOUCH)$('#dmore').textContent='Tap to continue';
 /* ================= BOOT ================= */
 function begin(){started=true;P.ilt=null;if(TOUCH)goFull();BM.on=false;S.inv=S.inv||{};S.chests=S.chests||[];S.buf=S.buf||{};if(CO.on&&!MP.host&&CO.base)Object.assign(S,clone(CO.base));S.feat=S.feat||[];for(let k=0;k<Math.max(S.isl,S.boat);k++)unlockFeat(k,true);$('#title').hidden=true;['#hud','#quest','#btns'].forEach(q=>$(q).hidden=false);showIsland(S.isl);
   if(S.px!=null&&free(S.px,S.py)){P.x=S.px;P.z=S.py}else{P.x=Wd.spawn3.x;P.z=Wd.spawn3.z}P.rot=Math.PI;P.y=groundAt(P.x,P.z);CAM.yaw=0;snapCam();
-  MUS.on=S.music!==false;$('#bMus').textContent=MUS.on?'Music on':'Music off';musInit();hud();renderQuest();if(MP.on&&MP.host){CO.on=true;CO.base=shareOf(S);mpSend({t:'w',s:shareOf(S)})}applyPrices()}
+  MUS.on=S.music!==false;$('#bMus').textContent=MUS.on?'Music on':'Music off';audioKick();if(MUS.master)MUS.master.gain.setTargetAtTime(MUS.on?MVOL:0,AC.currentTime,.05);hud();renderQuest();if(MP.on&&MP.host){CO.on=true;CO.base=shareOf(S);mpSend({t:'w',s:shareOf(S)})}applyPrices()}
 function newGame(){S=fresh();begin();msg('PEBBLE COVE<br>Find Old Gil. Look for the !','#ffd23f',3500);save();tune([392,523,659,784])}
 function cont(){S=load()||fresh();begin();msg(`WELCOME BACK<br>${ISL[S.isl].n}`,'#ffd23f',2000)}
 $('#bNew').addEventListener('click',newGame);$('#bCont').addEventListener('click',cont);
