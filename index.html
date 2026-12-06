@@ -254,7 +254,7 @@ html.touch #np{bottom:auto;top:calc(48px + env(safe-area-inset-top))}
 <div id="np"></div>
 <div id="hud" hidden>
   <div class="chip fs" title="Cash"><img class="ico" id="icoCoin" alt=""><b id="money">$0</b></div>
-  <div class="chip fs" title="Island"><img class="ico" id="icoIsl" alt=""><b id="where">Pebble Cove</b></div>
+  <div class="chip fs" title="Island"><img class="ico" id="icoIsl" alt=""><b id="where">Blossom Cove</b></div>
   <div class="chip fs" title="Gear"><img class="ico" id="icoRod" alt=""><b id="gear" style="font-size:16px">Twig Rod</b></div>
 </div>
 <div id="quest" class="fs" hidden></div>
@@ -314,7 +314,7 @@ html.touch #np{bottom:auto;top:calc(48px + env(safe-area-inset-top))}
 <div id="title">
   <div class="tbox fr">
     <h1>Reel Fortune</h1>
-    <p>Your grandpa Arlo sailed off chasing a legendary fish called The Old One and never came back. You've just stepped off the ferry at Pebble Cove with his old twig rod and $20 in your pocket.</p>
+    <p>The Tide Lantern on Blossom Cove has gone dark, and its keeper Arlo vanished while gathering the five Tide Gems that light it. You've just stepped off the ferry as the new keeper's apprentice, with a borrowed twig rod and $20 in your pocket.</p>
     <div class="tkeys">Left stick to walk · drag the screen to look · pinch to zoom · big button to talk, cast and reel · Menu for your bag, quests and co-op</div>
     <div class="keys">
       <span><b>WASD</b> walk (Shift to run)</span>
@@ -377,31 +377,31 @@ const RAR=[
  {n:'Legendary',c:'#ffc531',w:.9,b:1000,z:.165,s:1.3,h:3},
  {n:'Mythic',c:'#ff4fa3',w:.1,b:6000,z:.135,s:1.45,h:4}];
 const ISL=[
- {n:'Pebble Cove',m:1,mw:44,mh:32,cx:22,cy:13,rx:17,ry:10,tree:'oak',
+ {n:'Blossom Cove',m:1,mw:44,mh:32,cx:22,cy:13,rx:17,ry:10,tree:'oak',
   pal:{deep:'#3a7fc8',shal:'#5ab0e0',sand:'#ecd39a',g1:'#6cb04a',g2:'#5e9e40',path:'#c89a64',lip:'#8a5a34'},
   f:[['Minnow',0,'fish','#a9b8bf','#e8eef0','#5d6d74','none',.1],['Yellow Perch',0,'fish','#a7c23a','#f3e58c','#3e5a12','stripe',.8],
   ['Bluegill',1,'round','#3f6fb0','#f2a23a','#1d2f5a','none',.6],['Largemouth Bass',1,'fish','#5c8a3a','#dfe8b0','#2b4418','spot',4],
   ['Channel Catfish',2,'long','#6b6f78','#cfd2d8','#3a3d44','spot',12],['Northern Pike',3,'long','#6f8f3a','#e8e6b8','#d9e08a','spot',15],
   ['Golden Carp',4,'fish','#ffb21e','#ffe27a','#b36a00','none',9],['Koi Spirit',5,'fish','#ffffff','#ffe1ec','#ff4a3d','spot',7]]},
- {n:'Coral Key',m:3,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'palm',
+ {n:'Neon Reef',m:3,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'palm',
   pal:{deep:'#1fa0c0',shal:'#58d6d4',sand:'#fbe8b8',g1:'#5cc070',g2:'#4cae60',path:'#e6cc94',lip:'#a07444'},
   f:[['Sardine',0,'fish','#8fb6c9','#eef6fa','#3f6a80','none',.2],['Clownfish',0,'fish','#ff7a1a','#ffb46b','#ffffff','stripe',.3],
   ['Pufferfish',1,'round','#e8c46a','#fff5d8','#6b4a1a','spot',1],['Parrotfish',1,'fish','#3cc8a8','#9ff0d8','#ff5fa0','stripe',6],
   ['Lionfish',2,'fish','#d94a3a','#fbe0d0','#fff3ea','stripe',2],['Manta Ray',3,'ray','#2b3a55','#e8eef5','#9fb3d6','spot',900],
   ['Sailfish',4,'long','#2050c0','#d8e4ff','#7ab0ff','stripe',120],['Rainbow Leviathan',5,'long','#ff4fa3','#ffffff','#ffffff','rainbow',2000]]},
- {n:'Frostbite Isle',m:8,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'pine',
+ {n:'Crystal Peaks',m:8,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'pine',
   pal:{deep:'#3a6a98',shal:'#78acd4',sand:'#c4d2e2',g1:'#eef4fc',g2:'#dbe6f4',path:'#b4c2d4',lip:'#8a9cb8'},
   f:[['Herring',0,'fish','#7d98b3','#e6eef6','#3e5670','none',.4],['Arctic Cod',0,'fish','#8a8a6a','#ecebd8','#55553e','spot',5],
   ['Arctic Char',1,'fish','#4d6b8a','#ff8a5c','#f4d7c8','spot',6],['Halibut',1,'ray','#6d5e4a','#f2ede2','#3d3427','spot',40],
   ['King Salmon',2,'fish','#5d7fa3','#f5c2b0','#2d3f55','spot',30],['Narwhal',3,'whale','#7f8c99','#e6ecf2','#3e4852','spot',2500],
   ['Ice Wyrm',4,'long','#bfe9ff','#ffffff','#5fb6e6','stripe',600],['Aurora Whale',5,'whale','#3ad6a0','#c7b5ff','#ffffff','rainbow',40000]]},
- {n:'Volcano Atoll',m:25,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'dead',
+ {n:'Inferno Atoll',m:25,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'dead',
   pal:{deep:'#1d3550',shal:'#386680',sand:'#5a4240',g1:'#5a4040',g2:'#4c3436',path:'#7a5440',lip:'#2a1818'},
   f:[['Ash Goby',0,'fish','#6e6a6a','#bdb6b0','#2f2b2b','spot',.3],['Cinder Minnow',0,'fish','#c4552c','#f0b080','#5a2010','none',.2],
   ['Ember Trout',1,'fish','#d8602a','#ffd08a','#7a1e0a','spot',3],['Magma Snapper',1,'round','#e8402a','#ffb060','#ffe080','spot',8],
   ['Obsidian Ray',2,'ray','#241c2c','#5a4a6a','#ff6a2a','spot',60],['Fire Eel',3,'long','#ff4a1a','#ffd23f','#7a0a00','stripe',25],
   ['Phoenix Koi',4,'fish','#ff7a00','#ffe05a','#ff2a2a','stripe',20],['Lava Leviathan',5,'long','#2a0a0a','#ff6a00','#ffd23f','stripe',8000]]},
- {n:'Abyss Trench',m:80,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'shroom',
+ {n:'Shroomlight Hollow',m:80,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'shroom',
   pal:{deep:'#070c24',shal:'#16244e',sand:'#342a5a',g1:'#2c2448',g2:'#251e40',path:'#40366a',lip:'#120c26'},
   f:[['Lanternfish',0,'fish','#2a3550','#5a6a90','#7affea','spot',.1],['Hatchetfish',0,'round','#a8b8c8','#e8f0f8','#4a5a6a','none',.1],
   ['Gulper Eel',1,'long','#2a2438','#4a4458','#ff4f8a','none',3],['Anglerfish',1,'round','#4a3a32','#7a6a5e','#9affff','spot',10],
@@ -411,7 +411,7 @@ const ISL=[
 const NPC={
  gil:{n:'Old Gil',isl:0,hx:-11,hy:-5,role:'mentor',roof:'#a0522d',wall:'#e8d8b8',sign:'home',
    look:{shirt:'#3a6ea5',pants:'#5a4630',hat:'#c8b070',hair:'#e0e0e0',skin:'#e8b88a',beard:1},
-   idle:["The tide's good today. Fish are hungry.","Arlo and I used to race to the dock every morning. He always won.","Face the water and press E to cast. Watch for the bite."]},
+   idle:["The tide's good today. Fish are hungry.","Arlo and I used to race to the dock every morning. He always won.","That lantern up on the cliff used to light the whole bay.","Face the water and press E to cast. Watch for the bite."]},
  rusty:{n:'Rusty',isl:0,hx:-4,hy:-8,role:'shop',roof:'#3a6ea5',wall:'#d8c8a8',sign:'rod',
    look:{shirt:'#c0652a',pants:'#2a2a3a',hat:'#4a4a4a',hair:'#b0502a',skin:'#e8b88a'},
    idle:["Rods, bait, coolers. If it helps you fish, I sell it.","A good rod widens your catch zone. Trust me.","Golden Grubs smell terrible. Fish love them."]},
@@ -433,14 +433,14 @@ const NPC={
  ember:{n:'Ember',isl:3,hx:-2,hy:-6,role:'trader',roof:'#2a2226',wall:'#6a4a4a',sign:'fish',
    look:{shirt:'#3a2a2a',pants:'#2a1a1a',hair:'#ff6a1a',skin:'#c08060'},
    idle:["Mind the lava. It minds you.","Fire Eels make great forge fuel. Kidding. Mostly.","I'll buy your catch, if it isn't cooked."]},
- arlo:{n:'Grandpa Arlo',isl:4,hx:-2,hy:-6,role:'trader',roof:'#3a2a5a',wall:'#2a3050',sign:'fish',
+ arlo:{n:'Keeper Arlo',isl:4,hx:-2,hy:-6,role:'trader',roof:'#3a2a5a',wall:'#2a3050',sign:'fish',
    look:{shirt:'#c0652a',pants:'#2b4a8a',hat:'#ffd23f',hair:'#e0e0e0',skin:'#e8b88a',beard:1},
-   idle:["Proud of you, kiddo.","Your grandma's going to have words with me.","I'll still buy fish. Old habits."]}};
+   idle:["Never nap under a glowing mushroom. Trust me.","The lantern's light reaches every island. Can you feel it?","I'll still buy fish. Old habits."]}};
 
 const RODS=[['Twig Rod',0,0,1,1],['Bamboo Rod',150,.3,1.2,.94],['Fiberglass Rod',900,.7,1.4,.88],['Carbon Rod',5000,1.2,1.6,.82],['Mythril Rod',25000,2,1.85,.76],['Poseidon Rod',150000,3,2.1,.7]];
 const BAIT=[['Worms',0,0,1,0],['Shrimp',40,.4,1.1,0],['Golden Grub',400,1.2,1.2,1],['Abyssal Lure',0,2.4,1.3,1]];
 const TACKLE=[['Bucket',20,0],['Tackle Box',35,300],['Big Cooler',50,2500],['Ice Chest',80,15000]];
-const BOATS=[['Rowboat',0,'Stays near Pebble Cove'],['Skiff',800,'Reaches Coral Key'],['Trawler',5000,'Reaches Frostbite Isle'],['Steamship',20000,'Reaches Volcano Atoll'],['Submarine',80000,'Dives to Abyss Trench']];
+const BOATS=[['Rowboat',0,'Stays near Blossom Cove'],['Skiff',800,'Reaches Neon Reef'],['Trawler',5000,'Reaches Crystal Peaks'],['Steamship',20000,'Reaches Inferno Atoll'],['Submarine',80000,'Dives to Shroomlight Hollow']];
 const CRATES=[{n:'Driftwood Crate',p:60,o:[45,30,17,6.5,1.4,.1]},{n:'Golden Chest',p:250,o:[0,30,40,22,7,1]}];
 const SW=[30,22,15,8,3,22],PAY=[3,5,10,25,100];
 // treasure: name, weight, colours, reward fn(m)
@@ -453,52 +453,80 @@ const TRE=[
  {n:"Kraken's Hoard",w:1,k:'chest',c:['#4a2a6a','#2affb0','#ff4fa3'],r:m=>({$:5000*m,t:'A mountain of ancient gold!'})}];
 
 const PAGES=[
- "Day 1. The Old One surfaced off Pebble Cove at dawn. Eyes like lanterns, scales like oil on water. I'm following it. Don't wait up. — Arlo",
- "Day 19. Lost it in the reef. Nani says it hates the warm water but sleeps in the cold. Heading north to the ice.",
- "Day 40. It sang under Frostbite's ice for three nights. Then it dove, and the sea turned warm. It's going south, toward the fire.",
- "Day 77. The vents under the volcano lead down. All the way down. The trench. I'm building a submarine from Ember's scrap. If you're reading this, kid, you're already following me.",
- "Last page. You caught it. A year of chasing, and you hooked it in an afternoon. Let's go home. Your grandma's pie won't eat itself."];
+ "Keeper's log. The Tide Lantern flickered out tonight. Five Tide Gems feed its light, and I gave them to the sea to keep safe years ago. Time to gather them. The first gem sleeps beneath the oldest roots of Blossom Cove. Arlo",
+ "Keeper's log. I gave the Reef Gem to the great conch on Palm Spit for safekeeping. Only a boat can reach it. The conch knows the gem's twin, the old blossom tree out on the water back home. Note to self: learn to steer.",
+ "Keeper's log. The Frost Gem is frozen inside the Crystal Heart. Ice that old laughs at hammers. Only an Everflame can melt it, and only Ember can forge one. I paid Ember in advance with the Flame Gem. Sorry, Ember.",
+ "Keeper's log. Four gems found, but the last, the Shadow Gem, was swallowed by the Old One. I'm following it into Shroomlight Hollow. The spores there sing you to sleep. If I don't come back, find the pools.",
+ "Keeper's log. Woke up after a very long nap. I owe the apprentice everything. Lesson learned: never doze under a glowing mushroom. Also, I pawned my Abyssal Lures to Lucky Lou to pay for the trip. Oops.",
+ "Keeper's log. Today my apprentice caught the Old One, took back the Shadow Gem and let the old fish go. Five gems, one lantern, and a sea that remembers its manners again."];
 
 const QUESTS=[
- {t:'First Bite',g:'gil',type:'catch',n:3,desc:'Catch 3 fish. Face the water and press E.',
-  intro:["Well I'll be. You've got Arlo's nose. You must be his grandkid.","Your grandpa sailed out after The Old One last spring. Biggest fish in any sea. He never came back.","Folks say he's gone. I say he's too stubborn to be gone.","That's his twig rod you're holding. Walk up to the water, face it, and press E to cast. Catch me 3 fish."],
-  done:["Ha! Three fish and not one hook in your thumb. Arlo would be proud.","Here's $50. Go see Marla at the fish market. She'll buy your catch."],rw:{$:50}},
- {t:'Market Day',g:'marla',type:'sell',n:100,desc:'Sell $100 worth of fish to Marla.',
-  intro:["Gil sent you? Bring 'em here, hon. I buy anything with fins.","Sell me $100 worth and I'll throw in some shrimp. Shrimp makes rarer fish bite."],
-  done:["Pleasure doing business! Here's 5 Shrimp. Pick your bait in the Bag with I.","Rusty at the tackle shop wants a word with you."],rw:{b:[1,5]}},
+ {t:'The Dark Lantern',g:'gil',type:'catch',n:3,desc:'Catch 3 fish. Face the water and press E to cast.',
+  intro:["Ah, the new keeper's apprentice! Off the ferry at last.","Bad timing, I'm afraid. The Tide Lantern up on the cliff went dark last month, and Keeper Arlo vanished with it.","Without the lantern the sea forgets its manners. Fish turn strange, storms come early, and something big stirs in the deep.","Before we talk lanterns, show me you can fish. Face the water, press E to cast, and catch me 3."],
+  done:["Not bad for a greenhorn.","Here's $50. Marla at the market will buy your catch, and she hears every rumor on this island."],rw:{$:50}},
+ {t:'Market Gossip',g:'marla',type:'sell',n:100,desc:'Sell $100 worth of fish to Marla.',
+  intro:["New face! You're Gil's apprentice? Sell me $100 of fish and I'll tell you what I saw the night the lantern died."],
+  done:["Deal's a deal. That night, Arlo rowed out with a bag of glowing stones. Five of them, I swear it.","Here's 5 Shrimp, hon. Pick your bait in the Bag. Rusty will want you geared up before you go poking around."],rw:{b:[1,5]}},
  {t:'Gear Up',g:'rusty',type:'rod',n:1,desc:"Buy a Bamboo Rod at Rusty's shop.",
-  intro:["Fishing with Arlo's twig, huh? That rod caught a legend once, but it won't do it for you.","Buy a Bamboo Rod. Better rods widen the catch zone and bring up rarer fish."],
-  done:["Now that's a rod. Here's $60 back, call it a welcome gift.","Gil's been asking for you."],rw:{$:60}},
- {t:'Message in a Bottle',g:'gil',type:'treasure',n:1,desc:'Fish up any treasure: a bottle, a chest, even a boot.',
-  intro:["Arlo had a habit. He'd write in his logbook, tear out the page and toss it in a bottle for me.","The sea brings things back. Bottles, chests, old boots. Keep fishing and something will bite that isn't a fish."],
-  done:["Wait. Let me see that... That's his handwriting!","(Journal page added. Press Q to read it.)","He was here, then he went to Coral Key. You'll need a real boat. Captain Brine runs the shipyard by the dock."],rw:{$:100,page:0}},
- {t:'Sea Legs',g:'brine',to:'nani',type:'visit',isl:1,desc:'Buy the Skiff from Brine, board at the dock and sail to Coral Key. Find Nani.',
-  intro:["Arlo's grandkid wants to follow him to sea, eh? Not in that rowboat you won't.","The Skiff reaches Coral Key. $800. Buy it, walk to the end of the dock, and ask for Nani."],
-  done:["Aloha, stranger. Wait... those eyes. You're Arlo's kin!","He stayed with me a week chasing a shadow in the reef. Take $200 for your trouble."],rw:{$:200}},
- {t:'Reef Keeper',g:'nani',type:'catch',n:1,isl:1,minR:2,desc:'Catch a Rare or better at Coral Key.',
-  intro:["He left something with me. Show me you can handle reef fish first.","Catch something Rare or better here. Blue zone or brighter."],
-  done:["A real angler! He said I'd know who to give this to.","(Journal page added.)"],rw:{$:500,page:1}},
- {t:'Into the Cold',g:'nani',to:'sven',type:'visit',isl:2,desc:'Buy a Trawler from Brine and sail to Frostbite Isle. Find Sven.',
-  intro:["His page says north, to the ice. You'll need a Trawler from Brine back on Pebble Cove.","Find Sven on Frostbite Isle. Bring a coat."],
-  done:["Ja, another one chasing the singing fish. Arlo's grandkid? Then take these 3 Golden Grubs."],rw:{b:[2,3]}},
- {t:'Whale Song',g:'sven',type:'catch',n:5,isl:2,desc:'Catch 5 fish at Frostbite Isle.',
-  intro:["Fish the ice with me. Catch 5 here and I'll share what I know."],
-  done:["Good arms. Arlo left this page in my woodpile.","(Journal page added.)"],rw:{$:1500,page:2}},
- {t:'Fire and Fins',g:'sven',to:'ember',type:'visit',isl:3,desc:'Buy a Steamship and sail to Volcano Atoll. Find Ember.',
-  intro:["He went south, to the fire. Only a Steamship can take that heat.","Ember runs the forge on Volcano Atoll."],
-  done:["Hot enough for you? Arlo's kid, huh? He bought half my scrap metal.","Take 5 Golden Grubs. They don't melt. Much."],rw:{b:[2,5]}},
- {t:'Forged in Flame',g:'ember',type:'catch',n:1,isl:3,minR:3,desc:'Catch an Epic or better at Volcano Atoll.',
-  intro:["Pull an Epic out of these boiling shallows and I'll trust you with his last page."],
-  done:["Not bad at all. Here.","(Journal page added.)"],rw:{$:8000,page:3}},
- {t:'The Deep Below',g:'ember',to:'arlo',type:'visit',isl:4,desc:'Buy the Submarine and dive to Abyss Trench.',
-  intro:["He built a submarine from my scrap and dove into the trench.","Brine sells a better one. Go find your grandpa."],
-  done:["...Kiddo? Is that really you?","I never got lost. I just couldn't leave without catching it.","The Old One lives right below us. I see it every night, but these old wrists can't land it anymore."],rw:{}},
- {t:'The Old One',g:'arlo',type:'catch',n:1,fish:'The Old One',desc:'Catch The Old One in Abyss Trench. Use the Abyssal Lures.',start:()=>{S.bait[3]+=5},
-  intro:["You can. Here are 5 Abyssal Lures I carved myself. They pull the deep ones up.","Equip them in your Bag. Catch The Old One and we'll go home together."],
-  done:["YOU DID IT! A whole year I chased that fish!","(Final journal page added.)","Here, $100,000. Buy whatever you want. Then let's go home, kiddo."],rw:{$:100000,page:4}},
- {t:'Master Angler',g:'arlo',type:'dex',n:40,desc:'Fill all 40 slots in the Fishdex.',
-  intro:["One more thing, if you're up for it. Fill every page of the Fishdex. All 40. No one's ever done it."],
-  done:["Every fish in every sea. You're a true Master Angler.","The ocean is yours, kiddo."],rw:{$:250000}}];
+  intro:["Arlo bought his last fishing line from me. Said he was off to 'gather the Tide Gems.' Then, poof.","You won't find a thing with that twig. Buy a Bamboo Rod. Wider catch zone, rarer bites."],
+  done:["Now you're dangerous. Here's $60 back.","Gil's been pacing outside his door. Go see him."],rw:{$:60}},
+ {t:'Bottled Up',g:'gil',type:'treasure',n:1,isl:0,desc:'Fish up any treasure at Blossom Cove: a bottle, a chest, even a boot.',
+  intro:["Arlo was a sentimental old crab. He wrote everything in his logbook and tossed the pages to sea in bottles.","If he left us clues, the tide will bring them home. Fish up anything here that isn't a fish."],
+  done:["That's his handwriting! Let me read it.","(Journal page added. Press Q to read it.)","'The first gem sleeps beneath the oldest roots.' I'll bet he means somewhere on this island. Go find out."],rw:{$:100,page:0}},
+ {t:'The Oldest Roots',g:'gil',type:'dig',n:1,isl:0,desc:'Follow the golden beam on Blossom Cove and dig there (press E on the X).',
+  intro:["Look around for a golden beam rising from the ground. Arlo always did love a dramatic hiding spot.","When you find the X, press E and dig."],
+  done:["The Bloom Gem! It's warm, like a fresh biscuit.","One down, four to go. But his next clue points to a sea chart, and Lucky Lou's been bragging about a fancy new map on his wall..."],rw:{$:150,item:'Bloom Gem'}},
+ {t:'The House Always Wins',g:'lou',type:'casino',n:1,desc:"Win a spin at Lucky Lou's slots.",
+  intro:["Arlo's chart? Sure, I won it fair and square. Mostly.","Tell you what. Win one spin on my slots and the chart is yours. The house is feeling generous tonight."],
+  done:["Ugh, beginner's luck. Fine, take the chart.","Looks like it marks a route to Neon Reef. You'll need a real boat for that. Captain Brine's your guy."],rw:{item:"Arlo's Sea Chart"}},
+ {t:'Sea Legs',g:'brine',to:'nani',type:'visit',isl:1,desc:'Buy the Skiff from Captain Brine, board it at the end of the dock and sail to Neon Reef. Find Nani.',
+  intro:["Arlo's chart, eh? Neon Reef. Glows like a carnival after dark.","My Skiff will get you there for $800. Ask for Nani when you land. She knew Arlo better than anyone."],
+  done:["You came on Arlo's chart? Then the lantern sent you.","He stayed with me before he vanished. Take $200, you'll need it."],rw:{$:200}},
+ {t:'Reef Lights',g:'nani',type:'catch',n:1,isl:1,minR:2,desc:'Catch a Rare or better at Neon Reef.',
+  intro:["The reef only trusts anglers who respect it. Catch something Rare or better here."],
+  done:["The reef trusts you now. So do I.","Arlo left this with me. (Journal page added.)"],rw:{$:500,page:1}},
+ {t:'The Conch of Palm Spit',g:'nani',type:'islet',n:1,isl:1,k:0,desc:'Take your boat out from the dock, steer to Palm Spit, land on it and open the glowing chest.',
+  intro:["His page says Palm Spit, the little island out past the reef.","Take your boat out from the dock and steer there. Land and open the glowing chest. Then bring it back to me."],
+  done:["The Conch of Tides! Hold it to your ear.","Hear that hum? It's looking for its twin. The old blossom tree out on the water off Blossom Cove!"],rw:{item:'Conch of Tides'}},
+ {t:'The Humming Conch',g:'nani',to:'gil',type:'sailto',n:1,isl:0,at:'bigTree',desc:'Sail your boat up to the giant blossom tree out on the water off Blossom Cove. Then tell Gil.',
+  intro:["Sail home to Blossom Cove and steer your boat right up to that giant blossom tree on the water. Let the conch sing."],
+  done:["The Reef Gem fell right out of that old tree? Ha! Arlo, you sly crab.","Two gems. His next clue must be up north. Sven on Crystal Peaks traded with Arlo every winter."],rw:{$:400,item:'Reef Gem'}},
+ {t:'Cold Feet',g:'gil',to:'sven',type:'visit',isl:2,desc:'Buy a Trawler from Captain Brine and sail to Crystal Peaks. Find Sven.',
+  intro:["Brine sells a Trawler that can push through the northern ice. Find Sven on Crystal Peaks."],
+  done:["Ja, Arlo's apprentice. He said you would come. He said you would be shorter.","Take 3 Golden Grubs. You will need the luck up here."],rw:{b:[2,3]}},
+ {t:'Through the Ice',g:'sven',type:'catch',n:3,isl:2,ice:1,desc:'Walk out onto the ice, drill a hole (press E) and catch 3 fish through it.',
+  intro:["The best fish here hide under the ice. Walk out onto it, drill a hole, and catch me 3 through the ice."],
+  done:["Strong arms. Arlo hid a letter for you in my woodpile.","(Journal page added.)"],rw:{$:1500,page:2}},
+ {t:'Fire Needed',g:'sven',to:'ember',type:'visit',isl:3,desc:'Buy a Steamship from Captain Brine and sail to Inferno Atoll. Find Ember.',
+  intro:["An Everflame! Only Ember on Inferno Atoll can forge such a thing.","Bring a Steamship. The water there boils."],
+  done:["Arlo's apprentice! That old crab still owes me for scrap.","An Everflame, huh? I'll need ingredients. Here, 5 Golden Grubs to get you started."],rw:{b:[2,5]}},
+ {t:'Ash Ore',g:'ember',type:'shake',n:3,isl:3,desc:'Shake 3 burnt trees on Inferno Atoll to knock loose Ash Ore (press E next to a tree).',
+  intro:["The burnt trees here grow Ash Ore in their bark. Shake 3 of them and bring me what falls."],
+  done:["Perfect ore. Now for the hard part."],rw:{$:1000}},
+ {t:'Fire Heart',g:'ember',type:'catch',n:1,isl:3,lava:1,minR:2,desc:'Cast into a lava pool on Inferno Atoll and catch a Rare or better.',
+  intro:["An Everflame needs a fire heart, and only a lava fish has one.","Cast into the lava pools and land something Rare or better."],
+  done:["That's a fire heart if I've ever seen one. Give me a second at the forge...","The Everflame. Careful, it's hot.","And here, Arlo left this as payment ages ago. The Flame Gem. Consider his tab settled."],rw:{items:['Everflame','Flame Gem']}},
+ {t:'Melt the Heart',g:'ember',to:'sven',type:'visit',isl:2,desc:'Sail the Everflame back to Sven on Crystal Peaks.',
+  intro:["Sail it back to Sven before it burns a hole in your pocket. Literally."],
+  done:["The Everflame! Stand back...","...There. The Frost Gem, free at last. That makes four.","Arlo's last letter was frozen in there too. (Journal page added.) He went to Shroomlight Hollow. Nobody comes back from there quite the same."],rw:{$:3000,item:'Frost Gem',page:3}},
+ {t:'Into the Glow',g:'sven',to:'arlo',type:'visit',isl:4,desc:'Buy the Submarine from Captain Brine and dive to Shroomlight Hollow. Find Arlo.',
+  intro:["Brine sells a Submarine. Go to the Hollow and bring the old keeper home."],
+  done:["Zzz... mmm... five gems... five...","(Arlo is fast asleep, glowing spores drifting around him. He won't wake up.)"],rw:{}},
+ {t:'Wake the Keeper',g:'arlo',type:'bless',n:3,isl:4,desc:'Touch 3 spirit pools on Shroomlight Hollow to clear the spores.',
+  intro:["(The spores around Arlo pulse with the same light as the spirit pools nearby. Maybe the pools can clear them.)"],
+  done:["Gah! Who... you! Gil's new apprentice?","How long was I out? A YEAR? Those mushrooms have a lot to answer for.","Four gems? Incredible. The last is inside the Old One, deep below us.","(Journal page added.)"],rw:{$:5000,page:4}},
+ {t:"Lou's Collateral",g:'arlo',to:'lou',type:'talk',n:1,desc:"Sail back to Blossom Cove and get Arlo's Abyssal Lures back from Lucky Lou.",
+  intro:["Only Abyssal Lures can pull the Old One up, and I pawned mine to Lucky Lou to pay for the trip.","Go get them back. Tell him Arlo says the house owes him one."],
+  done:["Arlo's alive?! The house owes him, does it? Ha. Fine, fine.","Five Abyssal Lures. Tell that old crab he still owes me a game of cards."],rw:{b:[3,5]}},
+ {t:'The Old One',g:'lou',to:'arlo',type:'catch',n:1,fish:'The Old One',desc:'Equip the Abyssal Lures in your Bag and catch The Old One at Shroomlight Hollow.',
+  intro:["Now go get that fish. Equip the lures in your Bag and fish the deep water at Shroomlight Hollow."],
+  done:["You... you actually landed it! And look, the Shadow Gem, right there in its glowing mouth!","We'll let the old fish go. It was only ever guarding the gem.","(Journal page added.) Five gems. Let's go light that lantern."],rw:{$:50000,item:'Shadow Gem',page:5}},
+ {t:'Light the Lantern',g:'arlo',to:'gil',type:'visit',isl:0,desc:'Sail home to Blossom Cove and bring the five Tide Gems to Gil.',
+  intro:["Sail home. Gil will want to see this with his own eyes."],
+  done:["Arlo! You old crab! And the apprentice, with all five gems!","Place them in the lantern... there. Look at that light across the water!","The sea is safe again, keeper. Yes, keeper. The job's yours now."],rw:{$:100000}},
+ {t:'Master Angler',g:'gil',type:'dex',n:40,desc:'Fill all 40 slots in the Fishdex.',
+  intro:["One more thing, if you're up for it. Fill every page of the Fishdex. All 40. No keeper has ever done it."],
+  done:["Every fish in every sea. You're a true Master Angler.","The ocean is yours, keeper."],rw:{$:250000}}];
 
 /* ================= UTIL ================= */
 const pickW=w=>{let s=w.reduce((a,b)=>a+b,0)*Math.random();for(let i=0;i<w.length;i++){s-=w[i];if(s<0)return i}return w.length-1};
@@ -552,7 +580,7 @@ SYM.push(TURI[0]);
 /* ================= STATE ================= */
 const KEY='reel-fortune-3d-v1';
 let S,G={ph:'idle',t:0,flash:0,red:0},M=null,MT='bag',D=null,busy=false,lastSlot=[4,4,4],slotNote='Pick a bet and pull the lever.',crateNote='',fading=false,started=false;
-function fresh(){return{v:1,money:20,isl:0,boat:0,rod:0,tk:0,bait:[0,0,0,0],baitSel:0,inv:{},chests:[],buf:{},boots:false,dig:null,bag:[],dex:{},st:{c:0,e:0,best:null,tr:0},q:0,qs:'offer',qp:{n:0},pages:[],uid:0,mute:false,px:null,py:null}}
+function fresh(){return{v:1,story:2,money:20,isl:0,boat:0,rod:0,tk:0,bait:[0,0,0,0],baitSel:0,inv:{},chests:[],buf:{},boots:false,dig:null,bag:[],dex:{},st:{c:0,e:0,best:null,tr:0},q:0,qs:'offer',qp:{n:0},pages:[],uid:0,mute:false,px:null,py:null}}
 function save(){if(!S)return;S.px=P.x;S.py=P.z;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');return j&&j.v===1?j:null}catch(e){return null}}
 const cap=()=>TACKLE[S.tk][1];
@@ -1062,14 +1090,14 @@ function land(){
     else if(G.tr==1&&Math.random()<.12){S.inv=S.inv||{};S.inv.map=(S.inv.map||0)+1;r={t:'SECRET FIND! A Treasure Map was rolled up inside. Use it from your Bag.'};setTimeout(()=>msg('SECRET FIND!<br>A Treasure Map','#ffd23f',2600),2900)}
     else{r=T.r(m);if(r.$)S.money+=r.$;if(r.b)S.bait[r.b[0]]+=r.b[1]}
     G.ph='show';G.t=0;G.show={tr:G.tr};leap.material.map=ftex('t'+G.tr,TSPR[G.tr]);leapCol='#ffd23f';tune(G.tr>=4?FAN[4]:FAN[Math.min(3,G.tr)]);if(G.tr>=4)G.flash=1;splashAt(G.bx,G.bz,1.4);
-    msg(`TREASURE!<br>${T.n}${r.$?' · +'+money(r.$):''}`,'#e8b25a',2800);toast(r.t);qEvent('treasure');mpSend({t:'e',k:'tr',tr:G.tr});hud();save();return}
+    msg(`TREASURE!<br>${T.n}${r.$?' · +'+money(r.$):''}`,'#e8b25a',2800);toast(r.t);qEvent('treasure',{i:S.isl});mpSend({t:'e',k:'tr',tr:G.tr});hud();save();return}
   const s=.6+Math.random()**1.5,d=ISL[S.isl].f[G.fi],sh=Math.random()<(G.shineX||1)/40;
   const c={id:nid(),i:S.isl,f:G.fi,lb:+(d[7]*s).toFixed(d[7]<1?2:1),v:Math.max(1,Math.round(RAR[d[1]].b*ISL[S.isl].m*s*(sh?5:1))),sh};
   S.bag.unshift(c);const k=c.i+'-'+c.f,newDex=!S.dex[k],e=S.dex[k]||(S.dex[k]={n:0,b:0});e.n++;e.b=Math.max(e.b,c.lb);S.st.c++;
   if(!S.st.best||c.v>S.st.best.v)S.st.best={v:c.v,n:d[0]};
   const R=RAR[d[1]];G.ph='show';G.t=0;G.show=c;leap.material.map=ftex('f'+k,spr(c.i,c.f));leapCol=sh?'#ffffff':R.c;if(d[1]>=4||sh){G.flash=1;shake=.25}tune(FAN[d[1]]);splashAt(G.bx,G.bz,1.4);
   msg(`${sh?'SHINY ':''}${R.n.toUpperCase()}!<br>${d[0]} · ${c.lb} lb · ${money(c.v)}`,R.c,2800);if(newDex)toast('New Fishdex entry!');
-  qEvent('catch',{i:c.i,r:d[1],name:d[0]});mpSend({t:'e',k:'c',i:c.i,f:c.f,lb:c.lb,v:c.v,sh:c.sh?1:0});hud();save();if(M=='bag')renderMenu()}
+  qEvent('catch',{i:c.i,r:d[1],name:d[0],ice:!!G.ice,lava:!!G.lava,boat:!!BM.on});mpSend({t:'e',k:'c',i:c.i,f:c.f,lb:c.lb,v:c.v,sh:c.sh?1:0});hud();save();if(M=='bag')renderMenu()}
 let leapCol='#ffffff';
 function lose(t){if(G.ph=='reel'){}G.ph='lost';G.t=0;$('#fishui').hidden=true;msg(t,'#ff6b6b',1800);bp(120,.25,'sawtooth');if(G.bx!=null)splashAt(G.bx,G.bz,.8)}
 function fishAct(){const p=G.ph;if(p=='cast'||p=='wait')return lose('Too early!<br>You yanked it out');if(p=='bite')return hook();if(p=='reel')return reelPress()}
@@ -1428,17 +1456,18 @@ function qDone(q){if(!q)return false;
   if(q.type=='rod')return S.rod>=q.n;if(q.type=='visit')return S.isl==q.isl;if(q.type=='dex')return Object.keys(S.dex).length>=q.n;return S.qp.n>=q.n}
 function qProg(q){if(q.type=='rod')return[Math.min(S.rod,q.n),q.n];if(q.type=='visit')return[S.isl==q.isl?1:0,1];if(q.type=='dex')return[Object.keys(S.dex).length,q.n];return[Math.min(S.qp.n,q.n),q.n]}
 function qEvent(kind,d){const q=qCur();if(!q||S.qs!='active')return;const was=qDone(q);
-  if(kind=='catch'&&q.type=='catch'&&(q.isl==null||d.i==q.isl)&&(q.minR==null||d.r>=q.minR)&&(!q.fish||d.name==q.fish))S.qp.n++;
+  if(kind=='catch'&&q.type=='catch'&&(q.isl==null||d.i==q.isl)&&(q.minR==null||d.r>=q.minR)&&(!q.fish||d.name==q.fish)&&(!q.ice||d.ice)&&(!q.lava||d.lava)&&(!q.boat||d.boat))S.qp.n++;
+  if(['dig','islet','sailto','casino'].includes(kind)&&q.type==kind)S.qp.n++;if((kind=='shake'||kind=='bless')&&q.type==kind&&(q.isl==null||d.i==q.isl))S.qp.n++;
   if(kind=='sell'&&q.type=='sell')S.qp.n+=d;
-  if(kind=='treasure'&&q.type=='treasure')S.qp.n++;
-  if(!was&&qDone(q)){setTimeout(()=>msg(`QUEST COMPLETE<br>Return to ${NPC[q.to||q.g].n}`,'#3ddc84',3000),kind=='catch'||kind=='treasure'?2900:0);tune([784,988,1175,1568])}
-  else if(['catch','sell','treasure'].includes(kind)&&q.type==kind&&!qDone(q)){const[a,b]=qProg(q);toast(`${q.t}: ${q.type=='sell'?money(a)+' / '+money(b):a+' / '+b}`)}
+  if(kind=='treasure'&&q.type=='treasure'&&(q.isl==null||(d&&d.i==q.isl)))S.qp.n++;
+  if(!was&&qDone(q)){setTimeout(()=>msg(`QUEST COMPLETE<br>Return to ${NPC[q.to||q.g].n}`,'#3ddc84',3000),kind=='catch'||kind=='treasure'||kind=='sailto'?3300:kind=='islet'||kind=='dig'?1800:0);tune([784,988,1175,1568])}
+  else if(['catch','sell','treasure','shake','bless'].includes(kind)&&q.type==kind&&!qDone(q)){const[a,b]=qProg(q);toast(`${q.t}: ${q.type=='sell'?money(a)+' / '+money(b):a+' / '+b}`)}
   renderQuest()}
-function reward(q){const r=q.rw,out=[];if(r.$){S.money+=r.$;out.push(money(r.$))}if(r.b){S.bait[r.b[0]]+=r.b[1];out.push(`${r.b[1]} ${BAIT[r.b[0]][0]}`)}if(r.page!=null&&!S.pages.includes(r.page))S.pages.push(r.page);
+function reward(q){const r=q.rw,out=[];if(r.$){S.money+=r.$;out.push(money(r.$))}if(r.b){S.bait[r.b[0]]+=r.b[1];out.push(`${r.b[1]} ${BAIT[r.b[0]][0]}`)}if(r.page!=null&&!S.pages.includes(r.page))S.pages.push(r.page);{const its=r.items||(r.item?[r.item]:[]);if(its.length){out.push(...its);setTimeout(()=>msg('STORY ITEM<br>'+its.join(' + '),'#7ad7ff',2800),700)}}
   if(out.length)toast('Reward: '+out.join(' + '));tune([523,659,784,1047,1319])}
 function startQ(q){S.qs='active';S.qp={n:0};if(q.start)q.start();renderQuest();msg(`NEW QUEST<br>${q.t}`,'#ffd23f',2200)}
 function renderQuest(){const q=qCur(),el=$('#quest'),hd=t=>`<div class=qh><img class=ico src="${ICO.scroll}" alt=""><span class=qt>${t}</span></div>`;
-  if(!q){el.innerHTML=hd('All quests done')+`<div class=qd>You found Arlo and caught The Old One. Fish on, legend.</div>`;return}
+  if(!q){el.innerHTML=hd('All quests done')+`<div class=qd>The Tide Lantern shines again. Fish on, keeper.</div>`;return}
   if(S.qs=='offer'){el.innerHTML=hd(q.t)+`<div class=qd>Talk to ${NPC[q.g].n} on ${ISL[NPC[q.g].isl].n}. Look for the <b class=coin>!</b></div>`;return}
   const[a,b]=qProg(q),dn=qDone(q);
   el.innerHTML=hd(q.t)+`<div class=qd>${dn?`Done! Return to ${NPC[q.to||q.g].n} on ${ISL[NPC[q.to||q.g].isl].n}.`:q.desc}</div>${b>1?`<div class=qp><i style="width:${a/b*100}%"></i></div>`:''}`}
@@ -1476,13 +1505,14 @@ function roleOpts(id){const r=NPC[id].role,bye={t:'Bye'};
   if(r=='boats')return[{t:'Boats',f:()=>menu('boats')},bye];
   if(r=='casino')return[{t:'Play',f:()=>menu('casino')},bye];
   if(r=='mentor')return[{t:'Any tips?',f:()=>say(id,[TIPS[Math.random()*TIPS.length|0]],roleOpts(id))},bye];return[bye]}
-const TIPS=["The fish on your catch bar is tinted by rarity. Grey is common, pink is mythic. Hold to lift the green bar under it.","Cast into deep, dark water for a small luck bonus.","Shiny fish sell for five times the price. One in forty.","Each island's fish are worth more. Coral Key pays triple, the Abyss pays 80 times.","Treasure only bites about one cast in twenty-five. Keep at it.","A bigger cooler from Rusty lets you carry more fish between islands."];
+const TIPS=["The fish on your catch bar is tinted by rarity. Grey is common, pink is mythic. Hold to lift the green bar under it.","Cast into deep, dark water for a small luck bonus.","Shiny fish sell for five times the price. One in forty.","Each island's fish are worth more. Neon Reef pays triple, the Abyss pays 80 times.","Treasure only bites about one cast in twenty-five. Keep at it.","A bigger cooler from Rusty lets you carry more fish between islands."];
 function talk(id){const q=qCur(),lines=[];
+  if(q&&S.qs=='active'&&q.type=='talk'&&(q.to||q.g)==id)S.qp.n=1;
   if(q){const to=q.to||q.g;
     if(S.qs=='active'&&to==id&&qDone(q)){lines.push(...q.done);reward(q);S.q++;S.qs='offer';const nq=qCur();if(nq&&nq.g==id){lines.push(...nq.intro);startQ(nq)}renderQuest();hud();save()}
     else if(S.qs=='offer'&&q.g==id){lines.push(...q.intro);startQ(q);save()}
     else if(S.qs=='active'&&to==id)lines.push('Still working on it? '+q.desc)}
-  if(!lines.length){const N=NPC[id];lines.push(N.idle[Math.random()*N.idle.length|0])}
+  if(!lines.length){const N=NPC[id];if(id=='arlo'&&S.q<18)lines.push(['Zzz... five gems... zzz...','(Arlo snores. Spores drift around his head.)','Mmm... not the mushrooms... zzz...'][Math.random()*3|0]);else lines.push(N.idle[Math.random()*N.idle.length|0])}
   P.dir=P.dir;say(id,lines,roleOpts(id))}
 
 /* ================= HUD / MESSAGES ================= */
@@ -1513,7 +1543,7 @@ const V={
   <h3>Bait (10 per pack)</h3>${BAIT.slice(1,3).map((b,k)=>{const i=k+1;return`<div class=row><div><b style="font-weight:400">${b[0]}</b><small>Luck +${b[2]} · catch zone +${Math.round((b[3]-1)*100)}%${b[4]?` · +${b[4]} extra miss`:''} · you have ${S.bait[i]}</small></div><button class=btn data-a=bait data-i=${i} ${S.money<b[1]?'disabled':''}>${money(b[1])}</button></div>`}).join('')}
   <h3>Storage</h3>${TACKLE.map((t,i)=>`<div class=row><div><b style="font-weight:400">${t[0]}</b><small>Holds ${t[1]} fish</small></div>${i<=S.tk?`<span class=tagx>${i==S.tk?'Using':'Owned'}</span>`:`<button class=btn data-a=tk data-i=${i} ${S.money<t[2]?'disabled':''}>${money(t[2])}</button>`}</div>`).join('')}`},
  boats(){return`<p class=sub>Bigger boats reach richer islands. Board at the end of any dock.</p>`+BOATS.map((b,i)=>`<div class=row><div><b style="font-weight:400">${b[0]}</b><small>${b[2]}</small></div>${i<=S.boat?`<span class=tagx>${i==S.boat?'Docked':'Owned'}</span>`:`<button class=btn data-a=boat data-i=${i} ${S.money<b[1]?'disabled':''}>${money(b[1])}</button>`}</div>`).join('')},
- sail(){return`<p class=sub>Your ${BOATS[S.boat][0]} can reach ${S.boat?ISL.slice(0,S.boat+1).map(i=>i.n).join(', '):'only Pebble Cove. Buy a better boat from Captain Brine'}.</p>`+ISL.map((I,i)=>`<div class=row><div><b style="font-weight:400">${I.n}</b><small>Fish worth ×${I.m} · Fishdex ${I.f.filter((_,f)=>S.dex[i+'-'+f]).length}/8</small></div>${S.isl==i?'<span class=tagx>You are here</span>':i<=S.boat?`<button class=btn data-a=sail data-i=${i}>Sail</button>`:`<span class=sub>Needs ${BOATS[i][0]}</span>`}</div>`).join('')},
+ sail(){return`<p class=sub>Your ${BOATS[S.boat][0]} can reach ${S.boat?ISL.slice(0,S.boat+1).map(i=>i.n).join(', '):'only Blossom Cove. Buy a better boat from Captain Brine'}.</p>`+ISL.map((I,i)=>`<div class=row><div><b style="font-weight:400">${I.n}</b><small>Fish worth ×${I.m} · Fishdex ${I.f.filter((_,f)=>S.dex[i+'-'+f]).length}/8</small></div>${S.isl==i?'<span class=tagx>You are here</span>':i<=S.boat?`<button class=btn data-a=sail data-i=${i}>Sail</button>`:`<span class=sub>Needs ${BOATS[i][0]}</span>`}</div>`).join('')},
  casino(){const ci=Math.min(S.boat,4),m=ISL[ci].m;
   return`<h3>Reel Deal slots</h3><div class=slot><div class=reels>${lastSlot.map(s=>`<div class=reel><img class=px src="${SYM[s]}" alt=""></div>`).join('')}</div>
   <div class=gap>${[10,50,250,1000,5000].map(b=>`<button class=btn data-a=spin data-b=${b} ${S.money<b?'disabled':''}>Spin ${money(b)}</button>`).join('')}</div><p id=snote class=note>${slotNote}</p>
@@ -1526,7 +1556,8 @@ const V={
   else if(S.qs=='offer')h+=`<p><b class=coin style="font-weight:400">${q.t}</b><br>Talk to ${NPC[q.g].n} on ${ISL[NPC[q.g].isl].n}.</p>`;
   else{const[a,b]=qProg(q);h+=`<p><b class=coin style="font-weight:400">${q.t}</b><br>${q.desc}<br><span class=sub>Progress: ${q.type=='sell'?money(a)+' / '+money(b):a+' / '+b}${qDone(q)?` · return to ${NPC[q.to||q.g].n}`:''}</span></p>`}
   h+=`<h3>Completed</h3>${S.q?QUESTS.slice(0,S.q).map(x=>`<div class=row><span>${x.t}</span><span class=tagx>Done</span></div>`).join(''):'<p class=sub>None yet.</p>'}`;
-  h+=`<h3>Arlo's journal (${S.pages.length}/5)</h3>${S.pages.length?S.pages.slice().sort().map(p=>`<div class=page>${PAGES[p]}</div>`).join(''):'<p class=sub>No pages found yet. Arlo tossed them into the sea in bottles.</p>'}`;return h}};
+  const si=storyItems(),gems=si.filter(x=>/Gem$/.test(x));h+=`<h3>Tide Gems (${gems.length}/5) and keepsakes</h3>${si.length?`<div class=gap>${si.map(x=>`<span class=tagx style="${/Gem$/.test(x)?'':'opacity:.8'}">${x}</span>`).join(' ')}</div>`:'<p class=sub>Nothing yet. Arlo hid the gems all over the sea.</p>'}`;
+  h+=`<h3>Keeper's log (${S.pages.length}/${PAGES.length})</h3>${S.pages.length?S.pages.slice().sort((a,b)=>a-b).map(p=>`<div class=page>${PAGES[p]}</div>`).join(''):'<p class=sub>No pages yet. Arlo tossed them into the sea in bottles.</p>'}`;return h}};
 
 function sell(fn){const out=S.bag.filter(fn);if(!out.length)return;const v=out.reduce((a,c)=>a+c.v,0);S.money+=v;S.st.e+=v;S.bag=S.bag.filter(c=>!fn(c));tune([784,1047]);toast(`Sold ${out.length} fish for ${money(v)}`);qEvent('sell',v)}
 function flip(list){const v=list.reduce((a,c)=>a+c.v,0),ids=new Set(list.map(c=>c.id));S.bag=S.bag.filter(c=>!ids.has(c.id));
@@ -1538,7 +1569,7 @@ function spin(bet){if(busy||S.money<bet)return;busy=true;S.money-=bet;hud();
   setTimeout(()=>{clearInterval(iv);lastSlot=res;let m=0;
     if(res[0]==res[1]&&res[1]==res[2]&&res[0]<5)m=PAY[res[0]];
     else if((res[0]==res[1]&&res[0]<5)||(res[1]==res[2]&&res[1]<5)||(res[0]==res[2]&&res[0]<5))m=2;
-    if(m){S.money+=bet*m;slotNote=`WIN! ${m}× pays <b class=coin>${money(bet*m)}</b>`;tune(m>=10?FAN[4]:[659,880]);if(m>=10){msg(`JACKPOT ${m}×<br>+${money(bet*m)}`,'#ffd23f',2600);if(m>=25)G.flash=1}}
+    if(m){qEvent('casino');S.money+=bet*m;slotNote=`WIN! ${m}× pays <b class=coin>${money(bet*m)}</b>`;tune(m>=10?FAN[4]:[659,880]);if(m>=10){msg(`JACKPOT ${m}×<br>+${money(bet*m)}`,'#ffd23f',2600);if(m>=25)G.flash=1}}
     else{slotNote=res.every(s=>s==5)?'Three boots. Brutal.':`No match. Down ${money(bet)}.`;bp(140,.2,'triangle')}
     busy=false;save();hud();if(M=='casino')renderMenu()},650+2*300+80)}
 function crate(k){const ci=Math.min(S.boat,4),C=CRATES[k],p=C.p*ISL[ci].m;if(busy||CH||S.money<p)return;
@@ -1648,7 +1679,8 @@ function placeDig(){if(digG){scene.remove(digG);digG=null}if(!S||!S.dig||S.dig.i
   g.position.set(S.dig.x,0,S.dig.z);scene.add(g);digG=g}
 function tickDig(dt){if(!digG)return;const b=digG.userData.beam;b.material.opacity=.22+Math.sin(clockT*3)*.12;b.rotation.y+=dt;if(Math.random()<dt*3)burst(S.dig.x,finalH(Wd,S.dig.x,S.dig.z)+.2,S.dig.z,'#ffd23f',1,1.5,1)}
 function digUp(){if(!S.dig)return;const x=S.dig.x,z=S.dig.z,y=finalH(Wd,x,z);for(let k=0;k<8;k++)setTimeout(()=>puff(x,y+.1,z,'#8a6a4a',.7,1,.8,1.5),k*60);[0,150,300].forEach(d=>setTimeout(()=>bp(140,.08,'triangle',.05),d));
-  S.dig=null;placeDig();const t=Math.random()<.2?3:2,m=ISL[S.isl].m;S.st.tr++;qEvent('treasure');
+  if(S.dig.story){S.dig=null;placeDig();burst(x,y+.5,z,'#ffd23f',26,4,1.5);tune(FAN[4]);msg('YOU FOUND IT!<br>Something glowing in the dirt...','#ffd23f',2400);qEvent('dig');save();return}
+  S.dig=null;placeDig();const t=Math.random()<.2?3:2,m=ISL[S.isl].m;S.st.tr++;qEvent('treasure',{i:S.isl});
   setTimeout(()=>openChest(CHEST_N[t],chestCan(t,0),chestCan(t,1),()=>chestLoot(t,m),true),500)}
 function renderBuffs(){if(!S)return;const B=S.buf||{},chips=[];const nm={luck:'charm',line:'line',hook:'ghook',sonar:'sonar',magnet:'magnet',shine:'shine'};
   for(const b in nm)if(B[b]>0)chips.push(`<div class="chip fs bchip"><img class=ico src="${IURL[nm[b]]}" alt=""><b>${B[b]}</b></div>`);if(S.boots)chips.push(`<div class="chip fs bchip"><img class=ico src="${IURL.boots}" alt=""></div>`);
@@ -1951,7 +1983,8 @@ function shakeTree(tr){if(clockT<tr.cd){toast('Already shaken. Give it a minute.
   else if(R<.9){S.bait[1]+=2;txt='2 Shrimp fell out!'}
   else if(R<.98){const it=['charm','line','sonar'][Math.random()*3|0];giveItem(it);txt=`A ${ITEMS[it].n} fell out!`;tune([659,880,1175])}
   else{giveItem('shine');txt='A Shiny Lure fell out!';tune(FAN[3])}
-  toast(txt);hud();save()}
+  {const q=qCur();if(q&&S.qs=='active'&&q.type=='shake'&&q.isl==i&&!qDone(q)){txt='A chunk of glowing Ash Ore fell out!';burst(tr.x,tr.y+1,tr.z,'#ff7a2a',14,3,1.2)}}
+  toast(txt);qEvent('shake',{i});hud();save()}
 /* boat driving */
 const BM={on:false,x:0,z:0,rot:0,v:0},BSPD=[3.2,4.5,5.5,6.5,7.5];let wakeT=0;
 function boatOut(){if(!hasF('drive'))return;closeMenu();BM.on=true;BM.x=Wd.boatPos.x;BM.z=Wd.boatPos.z+.4;BM.rot=0;BM.v=0;P.vx=P.vz=0;P.air=0;P.vy=0;G.ph='idle';CAM.yaw=Math.PI;CAM.dist=Math.max(CAM.dist,14);CAM.pitch=Math.min(CAM.pitch,.6);
@@ -1981,14 +2014,14 @@ function airStep(dt){const gy=groundAt(P.x,P.z);
 const holeGeo=new T3.CircleGeometry(.3,20),rimGeo=new T3.RingGeometry(.3,.42,20);holeGeo.rotateX(-Math.PI/2);rimGeo.rotateX(-Math.PI/2);
 function drillHole(x,z){const g=new T3.Group();g.add(new T3.Mesh(holeGeo,bmat('#163a6a')),new T3.Mesh(rimGeo,bmat('#f4faff')));g.position.set(x,.085,z);curG.add(g);
   (Wd.holes||(Wd.holes=[])).push(g);if(Wd.holes.length>10)curG.remove(Wd.holes.shift());burst(x,.2,z,'#ffffff',10,2,.8);bp(220,.08,'square',.03);setTimeout(()=>bp(180,.08,'square',.03),90)}
-function blessPool(p){if(clockT<p.cd){toast('The spirit pool is resting.');return}p.cd=clockT+120;const b=['luck','sonar','shine','hook','magnet'][Math.random()*5|0],nm={luck:'charm',sonar:'sonar',shine:'shine',hook:'ghook',magnet:'magnet'}[b];
+function blessPool(p){if(clockT<p.cd){toast('The spirit pool is resting.');return}p.cd=clockT+120;qEvent('bless',{i:Wd.i});const b=['luck','sonar','shine','hook','magnet'][Math.random()*5|0],nm={luck:'charm',sonar:'sonar',shine:'shine',hook:'ghook',magnet:'magnet'}[b];
   S.buf=S.buf||{};S.buf[b]=(S.buf[b]||0)+6;burst(p.x,p.y+.3,p.z,'#b88aff',20,3.5,1.4);tune([523,784,1047,1568]);msg(`SPIRIT BLESSING<br>${ITEMS[nm].n} ×6`,'#c8a8ff',2600);hud()}
 const fishable=t=>isWater(t)&&!(Wd.i==2&&t==SHAL);
 const fishY=()=>G.ice?.09:G.lava?G.ly:waveY(G.bx,G.bz,clockT);
 const HINT={dock:()=>'<kbd>E</kbd>Dock the boat',sea:()=>'<kbd>E</kbd>Fish from the boat · open sea luck',tree:t=>clockT<t.tr.cd?'This one was just shaken':`<kbd>E</kbd>Shake the ${ISLWORD[Wd.i]}`,
   pool:t=>clockT<t.p.cd?'The spirit pool is resting':'<kbd>E</kbd>Touch the spirit pool',lava:()=>'<kbd>E</kbd>Cast into the lava · big luck bonus',ice:()=>'<kbd>E</kbd>Drill a hole and ice-fish'};
 $('#mbody').addEventListener('click',e=>{const b=e.target.closest('[data-a2]');if(b&&b.dataset.a2=='drive')boatOut()});
-{const f=V.sail;V.sail=function(){return(hasF('drive')?`<div class=row><div><b>Take the boat out</b><small>Drive your ${BOATS[S.boat][0]} around ${ISL[Wd.i].n} and fish the open sea for a luck bonus.</small></div><button class="btn go" data-a2=drive>Launch</button></div>`:`<p class=sub>Reach Coral Key to learn to drive your boat.</p>`)+f()}}
+{const f=V.sail;V.sail=function(){return(hasF('drive')?`<div class=row><div><b>Take the boat out</b><small>Drive your ${BOATS[S.boat][0]} around ${ISL[Wd.i].n} and fish the open sea for a luck bonus.</small></div><button class="btn go" data-a2=drive>Launch</button></div>`:`<p class=sub>Reach Neon Reef to learn to drive your boat.</p>`)+f()}}
 
 /* ================= OTHERWORLDLY SKIES ================= */
 function buildSky(W,grp){const i=W.i,I=ISL[i],F=W.fl=[];const R=rng(i*13+5),add=(o,u)=>{o.traverse(x=>{if(x.isMesh){x.castShadow=false;x.receiveShadow=false}});grp.add(o);F.push({o,u})};
@@ -2051,7 +2084,7 @@ function landIslet(l){if(fading||!BM.on)return;const a=Math.atan2(BM.z-l.z,BM.x-
   msg(`${l.name.toUpperCase()}<br>${iltReady(l)?'Something is glinting on the shore...':'A quiet little island'}`,'#7ad7ff',2200)}
 function boardIslet(){const l=P.ilt;P.ilt=null;BM.on=true;BM.x=boatG.position.x;BM.z=boatG.position.z;BM.v=0;BM.rot=Math.atan2(BM.x-l.x,BM.z-l.z);P.vx=P.vz=0;G.ph='idle';
   CAM.dist=Math.max(CAM.dist,14);CAM.pitch=Math.min(CAM.pitch,.6);bp(160,.3,'sawtooth',.03)}
-function openIslet(l){if(CH||!iltReady(l))return;(S.iltT||(S.iltT={}))[iltKey(l)]=Date.now()+15*60e3;l.chest.visible=false;burst(l.cx,.9,l.cz,'#ffd23f',14,2.5,1);
+function openIslet(l){if(CH||(!iltReady(l)&&!qIslet(l)))return;const qi=qIslet(l);if(qi){setTimeout(()=>{msg('THE CONCH OF TIDES<br>It hums softly in your hands','#7ad7ff',2600);qEvent('islet')},1600)}(S.iltT||(S.iltT={}))[iltKey(l)]=Date.now()+15*60e3;l.chest.visible=false;burst(l.cx,.9,l.cz,'#ffd23f',14,2.5,1);
   const t=Math.random()<.3?1:0;P.rot=Math.atan2(l.cx-P.x,l.cz-P.z);openChest(CHEST_N[t],chestCan(t,0),chestCan(t,1),()=>chestLoot(t,ISL[Wd.i].m),t>0);save()}
 function updateIslet(dt){const l=P.ilt,can=started&&!D&&!M&&!fading&&!fishing()&&!CH&&!svOpen();let ix=0,iz=0;
   if(can){const f=(KEYS.KeyW?1:0)-(KEYS.KeyS?1:0)-JOY.y,r=(KEYS.KeyD?1:0)-(KEYS.KeyA?1:0)+JOY.x,jm=Math.min(1,Math.hypot(f,r));if(jm>.14){const sy=Math.sin(CAM.yaw),cy=Math.cos(CAM.yaw);ix=-sy*f+cy*r;iz=-cy*f-sy*r;const q=Math.hypot(ix,iz);ix=ix/q*jm;iz=iz/q*jm}}
@@ -2066,7 +2099,7 @@ function updateIslet(dt){const l=P.ilt,can=started&&!D&&!M&&!fading&&!fishing()&
   animChar(P.ch,P.walk,spd,clockT,pose,ga,dt)}
 let iltT=0;
 function tickIslets(dt){iltT-=dt;const L=Wd.ilts||[];for(const l of L){l.glow.material.opacity=.3+Math.sin(clockT*3+l.k)*.15;if(l.chest.visible)l.chest.position.y=.54+Math.max(0,Math.sin(clockT*2+l.k))*.04}
-  if(iltT>0)return;iltT=.5;for(const l of L){const r=iltReady(l);if(l.chest.visible!=r){l.chest.visible=r;if(r&&Math.hypot(l.x-P.x,l.z-P.z)<40)burst(l.cx,.9,l.cz,'#ffd23f',8,2,1)}if(r&&Math.random()<.4&&Math.hypot(l.cx-P.x,l.cz-P.z)<30)burst(l.cx,.8,l.cz,'#fff6b0',2,1.2,.8)}}
+  if(iltT>0)return;iltT=.5;for(const l of L){const r=iltReady(l)||qIslet(l);if(l.chest.visible!=r){l.chest.visible=r;if(r&&Math.hypot(l.x-P.x,l.z-P.z)<40)burst(l.cx,.9,l.cz,'#ffd23f',8,2,1)}if(r&&Math.random()<.4&&Math.hypot(l.cx-P.x,l.cz-P.z)<30)burst(l.cx,.8,l.cz,'#fff6b0',2,1.2,.8)}}
 {const _t=tickWorld;tickWorld=function(dt){_t(dt);tickIslets(dt)}}
 Object.assign(HINT,{land:t=>`<kbd>E</kbd>Land on ${t.l.name}`,board:()=>`<kbd>E</kbd>Board your ${BOATS[S.boat][0]}`,ichest:()=>'<kbd>E</kbd>Open the chest',iwater:()=>'<kbd>E</kbd>Cast · open sea luck'});
 
@@ -2076,7 +2109,7 @@ setInterval(()=>{if(started)save()},5000);
 addEventListener('pagehide',()=>{if(started)save()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&started)save()});
 const svOpen=()=>!$('#savep').hidden;
-function svInfo(j){return j?`${ISL[j.isl]?ISL[j.isl].n:'Pebble Cove'} · ${money(j.money||0)}`:''}
+function svInfo(j){return j?`${ISL[j.isl]?ISL[j.isl].n:'Blossom Cove'} · ${money(j.money||0)}`:''}
 function titleSave(){const j=load(),c=$('#bCont'),n=$('#bNew');if(!j){c.hidden=true;n.classList.add('go');n.textContent='New game';return}
   c.hidden=false;c.classList.add('go');n.classList.remove('go');c.innerHTML=`Continue<small class="svsub">${svInfo(j)}</small>`;c.parentNode.insertBefore(c,n);n.textContent='New game'}
 let newArm=0;
@@ -2169,6 +2202,21 @@ function tickUpgrades(dt){const W=Wd;if(!W)return;const b=MUS.beat*Math.max(.3,M
 {const _t=tickWorld;tickWorld=function(dt){_t(dt);tickUpgrades(dt)}}
 
 {const _b2=buildIsland3D;buildIsland3D=function(W){const g=_b2(W);outlineTree(g,.035,o=>/Plane|Shape|Circle/.test(o.geometry.type));return g}}
+/* ================= STORY ENGINE: quest types for the Tide Lantern story ================= */
+const storyItems=()=>{const out=[];for(const q of QUESTS.slice(0,S.q)){const r=q.rw||{};if(r.item)out.push(r.item);if(r.items)out.push(...r.items)}return out};
+function qIslet(l){const q=qCur();if(!q||S.qs!='active'||q.type!='islet'||!Wd||Wd.i!=q.isl||S.qp.n>=1)return false;const L=Wd.ilts||[],k=L.some(x=>x.k==q.k)?q.k:(L[0]&&L[0].k);return l.k==k}
+function storyTarget(q){if(q.at=='bigTree'&&Wd.bigTree)return Wd.bigTree;const L=Wd.ilts||[];return L[0]||null}
+let stT=0,stMsg='';
+function storyTick(dt){stT-=dt;if(stT>0||!S||!started)return;stT=.4;const q=qCur();if(!q||S.qs!='active'||!Wd)return;
+  if(q.type=='dig'&&S.qp.n<1&&S.isl==q.isl&&Wd.i==q.isl&&!(S.dig&&S.dig.isl==q.isl)){
+    const T=(Wd.trees||[]).slice().sort((a,b)=>Math.hypot(b.x-Wd.spawn3.x,b.z-Wd.spawn3.z)-Math.hypot(a.x-Wd.spawn3.x,a.z-Wd.spawn3.z));let spot=null;
+    for(const t of T){for(const a of[0,1.6,3.1,4.7]){const x=t.x+Math.cos(a)*1.1,z=t.z+Math.sin(a)*1.1,tt=Wd.get(Math.floor(x),Math.floor(z));if(tt==GRASS||tt==PATH){spot={x,z};break}}if(spot)break}
+    if(!spot)spot={x:Wd.spawn3.x+3,z:Wd.spawn3.z-6};S.dig={isl:q.isl,x:spot.x,z:spot.z,story:1};placeDig();if(stMsg!='dig'+S.q){stMsg='dig'+S.q;msg('A GOLDEN BEAM<br>rises somewhere on the island','#ffd23f',2600)}}
+  if(q.type=='islet'&&S.qp.n<1&&Wd.i==q.isl){const l=(Wd.ilts||[]).find(qIslet);if(l){l.chest.visible=true;burst(l.cx,1.6,l.cz,'#ffd23f',3,2,1.2);if(Math.random()<.5)burst(l.cx,4+Math.random()*3,l.cz,'#fff6b0',2,1,1)}}
+  if(q.type=='sailto'&&S.qp.n<1&&Wd.i==q.isl){const t=storyTarget(q);if(t){burst(t.x,6+Math.random()*3,t.z,'#ffd8ec',3,2,1.5);
+    if(BM.on&&Math.hypot(P.x-t.x,P.z-t.z)<(t.r||4)+9){for(let k=0;k<4;k++)setTimeout(()=>burst(t.x,7,t.z,'#ff9ac2',18,4,1.6),k*200);tune([659,880,1175,1568]);msg('THE CONCH SINGS<br>A gem tumbles from the ancient tree!','#ff9ac2',3200);qEvent('sailto')}}}}
+{const _t=tickWorld;tickWorld=function(dt){_t(dt);storyTick(dt)}}
+
 let ventT=0,coT=0;
 function tickWorld(dt){const b=MUS.beat*MUS.I;for(const f of Wd.fl||[]){f.u(f.o,clockT);if(b>.05)f.o.scale.setScalar(1+b*.06)}
   for(const p of Wd.pads||[]){p.sq=Math.max(0,p.sq-dt*3);p.g.scale.set(1+p.sq*.25,1-p.sq*.45+Math.sin(clockT*3+p.x)*.03,1+p.sq*.25)}
@@ -2205,7 +2253,7 @@ function goFull(){const el=document.documentElement;if(!el.requestFullscreen||do
 if(TOUCH)$('#dmore').textContent='Tap to continue';
 
 /* ================= BOOT ================= */
-function begin(){started=true;P.ilt=null;if(TOUCH)goFull();BM.on=false;S.inv=S.inv||{};S.chests=S.chests||[];S.buf=S.buf||{};if(CO.on&&!MP.host&&CO.base)Object.assign(S,clone(CO.base));S.feat=S.feat||[];for(let k=0;k<Math.max(S.isl,S.boat);k++)unlockFeat(k,true);$('#title').hidden=true;['#hud','#quest','#btns'].forEach(q=>$(q).hidden=false);showIsland(S.isl);
+function begin(){started=true;P.ilt=null;if(S&&S.story!==2){const had=S.q>0||S.qs!='offer';S.story=2;S.q=0;S.qs='offer';S.qp={n:0};S.pages=[];if(had)setTimeout(()=>msg('A NEW STORY BEGINS<br>Talk to Old Gil','#ffd23f',3200),1200)}if(TOUCH)goFull();BM.on=false;S.inv=S.inv||{};S.chests=S.chests||[];S.buf=S.buf||{};if(CO.on&&!MP.host&&CO.base)Object.assign(S,clone(CO.base));S.feat=S.feat||[];for(let k=0;k<Math.max(S.isl,S.boat);k++)unlockFeat(k,true);$('#title').hidden=true;['#hud','#quest','#btns'].forEach(q=>$(q).hidden=false);showIsland(S.isl);
   if(S.px!=null&&free(S.px,S.py)){P.x=S.px;P.z=S.py}else{P.x=Wd.spawn3.x;P.z=Wd.spawn3.z}P.rot=Math.PI;P.y=groundAt(P.x,P.z);CAM.yaw=0;snapCam();
   MUS.on=S.music!==false;$('#bMus').textContent=MUS.on?'Music on':'Music off';audioKick();if(MUS.master)MUS.master.gain.setTargetAtTime(MUS.on?MVOL:0,AC.currentTime,.05);hud();renderQuest();if(MP.on&&MP.host){CO.on=true;CO.base=shareOf(S);mpSend({t:'w',s:shareOf(S)})}applyPrices()}
 function newGame(){S=fresh();begin();msg('PEBBLE COVE<br>Find Old Gil. Look for the !','#ffd23f',3500);save();tune([392,523,659,784])}
