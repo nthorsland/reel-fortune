@@ -50,3 +50,34 @@ function landSwap(name,parent,hide,pos,ry){glbUse('land0',src=>{let o=null;src.t
       if(tf){const im=new T3.InstancedMesh(tf.geometry,tf.material.clone(),14);im.material.side=T3.DoubleSide;const m=new T3.Matrix4();
         for(let k=0;k<14;k++){const a=k*2.4,d=.6+(k%5)*.3;m.compose(_kv.set(Math.cos(a)*d,.17,Math.sin(a)*d),_kq.setFromEuler(_ke.set(0,a,0)),_ks.set(1.3,1.3,1.3));im.setMatrixAt(k,m)}im.frustumCulled=false;g.add(im)}
       rock.visible=tr.visible=cn.visible=false;top.material=top.material.clone();top.scale.set(.98,1,.98)})}}}
+/* first-person hands, sleeves, rod and reel from Blender; the existing viewmodel animation drives them */
+glbLoad('fp','assets/fp_kit.glb');
+glbUse('fp',src=>{const get=n=>{let o=null;src.traverse(x=>{if(x.isMesh&&x.name==n)o=x});return o};
+  VM.g.traverse(o=>{if(o.isMesh)o.visible=false});
+  const add=(n,parent)=>{const s=get(n);if(!s){console.warn('fp piece missing',n);return}const m=new T3.Mesh(s.geometry,s.material);m.renderOrder=5;m.frustumCulled=false;m.name='fp_'+n;parent.add(m)};
+  add('arm_r',VM.hR);add('rod',VM.rod);add('crank',VM.crank);add('arm_l',VM.hL)});
+/* the angler from Blender: one piece per joint, so walking, casting and reeling animations drive it unchanged; jacket tinted per player */
+glbLoad('hero','assets/hero.glb');
+{const _mh=makeHero;makeHero=function(L){const h=_mh(L);const J=L.shirt||'#e8382f';
+  glbUse('hero',src=>{const M={};src.traverse(o=>{if(o.isMesh)M[o.name]=o});let jm=null;
+    const swap=(g,names)=>{if(!g)return;for(const c of g.children)if(c.isMesh)c.visible=false;
+      for(const n of names){const s=M[n];if(!s)continue;let mt=s.material;if(/_j$/.test(n)){if(!jm){jm=s.material.clone();jm.color.set(J)}mt=jm}
+        const m=new T3.Mesh(s.geometry,mt);m.castShadow=true;m.receiveShadow=true;m.userData.noOl=1;m.name='hero_'+n;g.add(m)}};
+    swap(h.body.children[0],['core','core_j','buttons']);swap(h.legL,['thigh_l']);swap(h.knL,['shin_l']);swap(h.legR,['thigh_r']);swap(h.knR,['shin_r']);
+    swap(h.armL,['uarm_l_j']);swap(h.elL,['farm_l','farm_l_j']);swap(h.armR,['uarm_r_j']);swap(h.elR,['farm_r','farm_r_j']);swap(h.head,['head'])});
+  return h}}
+/* the local player was built at startup, before this loaded: rebuild their look once so it picks up the Blender angler */
+glbUse('hero',()=>{try{if(P.ch&&P.ch.head&&!P.ch.head.getObjectByName('hero_head'))setLocalLook((typeof MPP!='undefined'&&MPP.col)||COLS[0])}catch(e){console.warn('hero swap',e)}});
+/* townsfolk: the base body shapes (torso, hips, limbs, head, hair cap) come from Blender, tinted with each villager's own colors.
+   Their accessories (hats, vests, scarves, beards, glasses...) stay as before, so every villager keeps their look. */
+var CK=null;
+function ckGeo(geo,isSkin){if(!ckGeo.m)ckGeo.m=new Map(Object.entries(CGN).map(([k,v])=>[v,k]));const n=ckGeo.m.get(geo);if(!n)return geo;const K=CK.geo;return K[n+(isSkin?'_s':'_c')]||K[n]||geo}
+glbLoad('folk','assets/folk_kit.glb');
+glbUse('folk',src=>{const geo={};let mt=null,wuv=[.5,.5];
+  src.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry;g.userData.kit=1;geo[o.name]=g;if(!mt)mt=o.material;
+    if(o.name=='white'){const u=g.attributes.uv.array;let su=0,sv=0;for(let i=0;i<u.length;i+=2){su+=u[i];sv+=u[i+1]}wuv=[su/(u.length/2),sv/(u.length/2)]}});
+  if(!mt)return;const mat=new T3.MeshStandardMaterial({vertexColors:true,map:mt.map,normalMap:mt.normalMap,roughnessMap:mt.roughnessMap,roughness:1,metalness:0});mat.envMapIntensity=.55;
+  CK={geo,mat,wuv};
+  // villagers already standing on the island were built before this arrived: rebuild them in place
+  try{if(Wd&&Wd.npcs)for(const n of Wd.npcs){const o=n.ch;if(!o||!o.root.parent)continue;const ch=makeChar(Object.assign({},NPC[n.id].look,MODERN[n.id]));
+    ch.root.position.copy(o.root.position);ch.root.rotation.copy(o.root.rotation);ch.root.scale.copy(o.root.scale);o.root.parent.add(ch.root);o.root.parent.remove(o.root);n.ch=ch}}catch(e){console.warn('folk rebuild',e)}});

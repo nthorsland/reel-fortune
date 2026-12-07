@@ -39,3 +39,15 @@ R("grp.add(g);(W.occ||(W.occ=[])).push(g);W.props.push({x:sp.x,z:sp.z,r:1.55});W
 # ancient blossom tree
 R("B.add(GEO.trunk,m4(sp.x,3.4,sp.z,0,.4,.05,.9,6,.9),'#5a3a2a');for(let k=0;k<4;k++){const a=k*1.57+.3;B.add(GEO.trunk,m4d(","const BT=new Batch();BT.add(GEO.trunk,m4(sp.x,3.4,sp.z,0,.4,.05,.9,6,.9),'#5a3a2a');for(let k=0;k<4;k++){const a=k*1.57+.3;BT.add(GEO.trunk,m4d(")
 R("tg.add(tm);grp.add(tg);sp.g=tg}","tg.add(tm);grp.add(tg);sp.g=tg;landSwap('bigcanopy',tg,[tm],new T3.Vector3(0,-3,0));const bt=BT.build(VCM,true,true);grp.add(bt);const tk=new T3.Group();tk.position.set(sp.x,0,sp.z);grp.add(tk);landSwap('bigtrunk',tk,[bt],new T3.Vector3(0,.45,0))}")
+# Batch learns texture coordinates (only used by townsfolk batches once the Blender body kit is loaded)
+R("this.c.push(c.r*f,c.g*f,c.b*f)}}","this.c.push(c.r*f,c.g*f,c.b*f)}if(this.uv){const ua=g.userData.kit?g.attributes.uv.array:null,nv=a.length/3;for(let i=0;i<nv;i++){if(ua)this.t.push(ua[2*i],ua[2*i+1]);else this.t.push(this.uv[0],this.uv[1])}}}")
+R("g.setAttribute('color',new T3.Float32BufferAttribute(this.c,3));return mesh(g,mt,cs,rs)}}","g.setAttribute('color',new T3.Float32BufferAttribute(this.c,3));if(this.uv)g.setAttribute('uv',new T3.Float32BufferAttribute(this.t,2));return mesh(g,mt,cs,rs)}}")
+# makeChar (townsfolk only, not the hero): textured batches and Blender body shapes
+_i=s.find('function makeChar(L){');_h=s[:_i];_t=s[_i:]
+for _a,_b in [("g.userData.B=new Batch();parts.push(g);return g};","g.userData.B=new Batch();if(CK){g.userData.B.uv=CK.wuv;g.userData.B.t=[]}parts.push(g);return g};"),
+  ("g.userData.B.add(geo,m4(","g.userData.B.add(CK?ckGeo(geo,c===L.skin):geo,m4("),
+  ("const m=g.userData.B.build(CHM,true,false);","const m=g.userData.B.build(CK?CK.mat:CHM,true,false);")]:
+    assert _t.count(_a)>=1,_a;_t=_t.replace(_a,_b,1)
+s=_h+_t
+# Marla's stripes sit a hair further out so the Blender torso's cloth folds can't poke through
+R("r*1.14+.004,.034,r*.76+.004","r*1.14+.008,.034,r*.76+.008")

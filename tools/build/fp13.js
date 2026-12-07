@@ -23,7 +23,7 @@ addEventListener('mousemove',e=>{if(!PLK())return;CAM.yaw-=e.movementX*.0024;CAM
 scene.add(camera);
 const VM=(()=>{const g=new T3.Group(),jac=mat('#c23a2a',{roughness:.8}),cuff=mat('#8a2420'),skin=mat('#e3ad86',{roughness:.6}),wood=mat('#6a4428',{roughness:.5}),metal=mat('#c8c8d0',{roughness:.3,metalness:.6});
   const limb=(a,b,r,m)=>{const d=new T3.Vector3().subVectors(b,a),L=d.length(),o=mesh(new T3.CylinderGeometry(r*.9,r,L,10),m,false,false);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T3.Vector3(0,1,0),d.normalize());return o};
-  const hR=new T3.Group();hR.position.set(.24,-.24,-.5);g.add(hR);
+  const hR=new T3.Group();hR.position.set(.2,-.185,-.47);g.add(hR);
   const sleeve=limb(new T3.Vector3(.4,-.6,-.08),new T3.Vector3(.245,-.27,-.45),.07,jac);g.add(sleeve);g.add(limb(new T3.Vector3(.25,-.28,-.43),new T3.Vector3(.243,-.258,-.47),.074,cuff));
   const hand=mesh(new T3.SphereGeometry(.05,12,9),skin,false,false);hand.scale.set(1,.9,1.25);hR.add(hand);const thumb=mesh(new T3.CylinderGeometry(.014,.016,.06,8),skin,false,false);thumb.position.set(-.035,.018,-.02);thumb.rotation.set(-.9,0,.6);hR.add(thumb);
   const rod=new T3.Group();hR.add(rod);const rl=1.9,shaft=mesh(new T3.CylinderGeometry(.005,.012,rl,8),wood,false,false);shaft.rotation.x=-Math.PI/2;shaft.position.z=-rl/2+.12;rod.add(shaft);
