@@ -6,7 +6,7 @@ R=$(cd "$(dirname "$0")/.." && pwd)
 mkdir -p /home/claude/mob/srv/f /home/claude/mob/srv/assets /home/claude/mob/shots /home/claude/blend
 cp "$R"/tools/build/*.py "$R"/tools/build/*.js /home/claude/mob/
 cp "$R"/tools/build/base-v11.html /home/claude/Reel-Fortune-v11.html
-cp "$R"/tools/test/*.js "$R"/tools/test/*.py /home/claude/mob/
+cp "$R"/tools/test/*.js "$R"/tools/test/*.py "$R"/tools/test/*.sh /home/claude/mob/ && chmod +x /home/claude/mob/withsrv.sh
 cp "$R"/tools/test/fonts/* /home/claude/mob/srv/f/
 cp "$R"/tools/blender/*.py /home/claude/blend/
 cp "$R"/assets/* /home/claude/mob/srv/assets/
