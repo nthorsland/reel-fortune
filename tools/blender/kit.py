@@ -107,11 +107,12 @@ def join(objs,name):
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs:o.select_set(True)
     bpy.context.view_layer.objects.active=objs[0];bpy.ops.object.convert(target='MESH');bpy.ops.object.join();o=active();o.name=name;o.data.name=name
+    bpy.ops.object.transform_apply(location=False,rotation=True,scale=True)  # the game reads raw geometry, so bake the active part's rotation in
     bpy.context.scene.cursor.location=(0,0,0);bpy.ops.object.origin_set(type='ORIGIN_CURSOR');return o
 def tri_count(o):return sum(len(p.vertices)-2 for p in o.data.polygons)
 
 # ---------------- bake + export ----------------
-def bake_export(objs,out,res=2048,name='kit',keep_mats=(),margin=4,pack_margin=.006,samples=12,log=print):
+def bake_export(objs,out,res=2048,name='kit',keep_mats=(),margin=4,pack_margin=.006,samples=12,log=print,pre_export=None):
     """Pack every object's UVs into one atlas, bake color / normal / roughness from the layered materials,
     swap to one shared glTF material, export a GLB (objects keep their names)."""
     T=time.time();sc=bpy.context.scene;sc.cycles.samples=samples
@@ -151,6 +152,7 @@ def bake_export(objs,out,res=2048,name='kit',keep_mats=(),margin=4,pack_margin=.
         o.data.materials.clear();o.data.materials.append(K)
         for km in keep:o.data.materials.append(km)
     for im in imgs.values():im.filepath_raw='/home/claude/blend/'+im.name+'.png';im.file_format='PNG';im.save()
+    if pre_export:pre_export()
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs:o.select_set(True)
     bpy.ops.export_scene.gltf(filepath=out,export_format='GLB',use_selection=True,export_yup=True,export_apply=True,export_image_format='WEBP',export_image_quality=86)
