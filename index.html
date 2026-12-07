@@ -7,15 +7,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Reel Fortune">
-<meta name="theme-color" content="#0e1622">
+<meta name="theme-color" content="#2b1a12">
 <title>Reel Fortune 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#4a2812;--dim:#8a6440;--coin:#a86400;--go:#2f8a2a;--OUT:#2b1a12}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);font:500 19px/1.2 'Fredoka',ui-monospace,monospace;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-font-smoothing:none}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);font:500 19px/1.2 'Pixelify Sans',ui-monospace,monospace;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-font-smoothing:none}
 canvas{position:fixed;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges}
 img,.fr,.fs,.btn,.slot,.reel,.cell,.px{image-rendering:pixelated}
 .fr{border:18px solid transparent;border-image:var(--f-panel) 6 fill round}
@@ -32,8 +32,8 @@ img,.fr,.fs,.btn,.slot,.reel,.cell,.px{image-rendering:pixelated}
 #quest .qp{height:9px;background:#8a5a30;margin:8px 2px 2px;box-shadow:0 0 0 2px var(--OUT)}
 #quest .qp i{display:block;height:100%;background:#6cc04a;box-shadow:inset 0 2px 0 #a8e07a}
 #hint{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);pointer-events:none;font-size:20px;font-weight:600;white-space:nowrap;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
-#hint kbd{font:700 15px/1 'Fredoka',monospace;display:inline-block;min-width:24px;text-align:center;border:6px solid transparent;border-image:var(--f-btn) 3 fill stretch;padding:0 2px;margin-right:6px;color:var(--ink);vertical-align:middle}
-#msg{position:fixed;left:50%;top:15%;transform:translateX(-50%);font:700 clamp(18px,2vw,24px)/1.3 'Fredoka',monospace;text-align:center;pointer-events:none;width:max-content;max-width:90vw;filter:drop-shadow(0 4px 0 rgba(0,0,0,.45))}
+#hint kbd{font:700 15px/1 'Pixelify Sans',monospace;display:inline-block;min-width:24px;text-align:center;border:6px solid transparent;border-image:var(--f-btn) 3 fill stretch;padding:0 2px;margin-right:6px;color:var(--ink);vertical-align:middle}
+#msg{position:fixed;left:50%;top:15%;transform:translateX(-50%);font:700 clamp(18px,2vw,24px)/1.3 'Pixelify Sans',monospace;text-align:center;pointer-events:none;width:max-content;max-width:90vw;filter:drop-shadow(0 4px 0 rgba(0,0,0,.45))}
 #msg,.tbox h1{text-shadow:-2px 0 0 var(--OUT),2px 0 0 var(--OUT),0 -2px 0 var(--OUT),0 2px 0 var(--OUT),-2px -2px 0 var(--OUT),2px 2px 0 var(--OUT),-2px 2px 0 var(--OUT),2px -2px 0 var(--OUT)}
 #mbody b[style],.ol{text-shadow:-1px 0 0 var(--OUT),1px 0 0 var(--OUT),0 -1px 0 var(--OUT),0 1px 0 var(--OUT),1px 1px 0 var(--OUT)}
 #toast{position:fixed;left:50%;top:calc(15% + 92px);transform:translateX(-50%);font-size:20px;font-weight:700;pointer-events:none;color:var(--go);filter:drop-shadow(0 3px 0 rgba(0,0,0,.4));white-space:nowrap}
@@ -44,7 +44,7 @@ img,.fr,.fs,.btn,.slot,.reel,.cell,.px{image-rendering:pixelated}
 #dtext{font-size:23px;line-height:1.2;min-height:56px}
 #dopts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 #dmore{color:var(--dim);font-size:16px;margin-top:6px}
-.btn{font:700 17px/1 'Fredoka',monospace;color:var(--ink);border:6px solid transparent;border-image:var(--f-btn) 3 fill stretch;background:none;padding:3px 6px;cursor:pointer;white-space:nowrap}
+.btn{font:700 17px/1 'Pixelify Sans',monospace;color:var(--ink);border:6px solid transparent;border-image:var(--f-btn) 3 fill stretch;background:none;padding:3px 6px;cursor:pointer;white-space:nowrap}
 .btn:hover:not(:disabled){filter:brightness(1.08)}
 .btn:active:not(:disabled){transform:translateY(2px)}
 .btn:disabled{border-image-source:var(--f-off);color:#8a7458;cursor:not-allowed}
@@ -91,10 +91,10 @@ small{display:block;color:var(--dim);font-size:16px}
 .subtabs{display:flex;gap:6px;margin-bottom:10px}
 #btns{position:fixed;right:8px;bottom:8px;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:50vw;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
 #btns .btn{font-size:16px}
-#fade{position:fixed;inset:0;background:#0d0804;display:grid;place-items:center;font:700 26px 'Fredoka',monospace;color:#f6dfae;transition:opacity .35s;pointer-events:none}
+#fade{position:fixed;inset:0;background:#0d0804;display:grid;place-items:center;font:700 26px 'Pixelify Sans',monospace;color:#f6dfae;transition:opacity .35s;pointer-events:none}
 #title{position:fixed;inset:0;display:grid;place-items:center;background:rgba(20,10,4,.45);padding:12px}
 .tbox{max-width:660px;text-align:center;filter:drop-shadow(0 6px 0 rgba(0,0,0,.5))}
-.tbox h1{font:700 clamp(40px,8vw,76px)/1 'Fredoka',monospace;color:#ffcf4a;margin:6px 0 16px;letter-spacing:1px}
+.tbox h1{font:700 clamp(40px,8vw,76px)/1 'Pixelify Sans',monospace;color:#ffcf4a;margin:6px 0 16px;letter-spacing:1px}
 .tbox p{font-size:21px;margin:0 0 16px}
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 14px;margin:0 auto 20px;max-width:560px;text-align:left;font-size:18px;color:var(--dim)}
 .keys b{font-weight:700;color:#7a3a10;display:inline-block;min-width:70px}
@@ -134,16 +134,16 @@ small{display:block;color:var(--dim);font-size:16px}
 .mpbox{margin-top:16px;padding-top:10px;border-top:3px solid #d8a86a;text-align:left}
 .mpbox h3{margin:0 0 8px}
 .mprow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
-.mpin{font:600 18px 'Fredoka',monospace;color:var(--ink);background:#fff6e0;border:none;box-shadow:0 0 0 2px var(--OUT),inset 0 2px 0 #e8cc98;padding:5px 8px;width:170px;outline:none;user-select:text;-webkit-user-select:text}
+.mpin{font:600 18px 'Pixelify Sans',monospace;color:var(--ink);background:#fff6e0;border:none;box-shadow:0 0 0 2px var(--OUT),inset 0 2px 0 #e8cc98;padding:5px 8px;width:170px;outline:none;user-select:text;-webkit-user-select:text}
 .mpin.code{width:110px;text-transform:uppercase;letter-spacing:2px}
 .sw{width:26px;height:26px;border:none;padding:0;cursor:pointer;box-shadow:0 0 0 2px var(--OUT)}
 .sw.on{box-shadow:0 0 0 2px var(--OUT),0 0 0 5px #fff6d0,0 0 0 7px var(--OUT)}
-.mpcode{font:700 40px/1 'Fredoka',monospace;color:#7a3a10;letter-spacing:6px;text-align:center;margin:6px 0;user-select:text;-webkit-user-select:text}
+.mpcode{font:700 40px/1 'Pixelify Sans',monospace;color:#7a3a10;letter-spacing:6px;text-align:center;margin:6px 0;user-select:text;-webkit-user-select:text}
 .mpstat{color:var(--dim);font-size:17px;min-height:20px;margin:4px 0}
 .mpstat.err{color:#c0392b}
 .mpdot{display:inline-block;width:12px;height:12px;margin-right:6px;box-shadow:0 0 0 2px var(--OUT);vertical-align:-1px}
 #chat{position:fixed;left:8px;bottom:8px;width:min(400px,58vw);pointer-events:none;display:flex;flex-direction:column;gap:2px}
-#chatlog div{font:600 16px/1.2 'Fredoka',monospace;color:#fff6e0;background:rgba(30,16,8,.62);padding:3px 7px;width:fit-content;max-width:100%;overflow-wrap:anywhere;transition:opacity .6s}
+#chatlog div{font:600 16px/1.2 'Pixelify Sans',monospace;color:#fff6e0;background:rgba(30,16,8,.62);padding:3px 7px;width:fit-content;max-width:100%;overflow-wrap:anywhere;transition:opacity .6s}
 #chatlog div.old{opacity:0}
 #chat.open #chatlog div.old{opacity:1}
 #chatin{pointer-events:auto;width:100%;margin-top:4px}
@@ -161,7 +161,7 @@ html.touch .tkeys{display:block}
 html.touch #touch{display:block}
 #joy{position:fixed;left:calc(22px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:136px;height:136px;border-radius:50%;background:rgba(246,223,174,.22);box-shadow:0 0 0 3px rgba(43,26,18,.55),inset 0 0 0 3px rgba(255,246,208,.35);touch-action:none;z-index:3}
 #knob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#ffd98a;box-shadow:0 0 0 3px #2b1a12,inset 0 -5px 0 #c8863a;pointer-events:none}
-#bA{position:fixed;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));width:96px;height:96px;border:none;border-radius:50%;background:#7cc85a;color:#1e3a12;font:700 21px 'Fredoka',monospace;box-shadow:0 0 0 4px #2b1a12,inset 0 -7px 0 #3a7a26,0 5px 0 rgba(0,0,0,.35);touch-action:none;z-index:3}
+#bA{position:fixed;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));width:96px;height:96px;border:none;border-radius:50%;background:#7cc85a;color:#1e3a12;font:700 21px 'Pixelify Sans',monospace;box-shadow:0 0 0 4px #2b1a12,inset 0 -7px 0 #3a7a26,0 5px 0 rgba(0,0,0,.35);touch-action:none;z-index:3}
 #bA:active{transform:translateY(3px);box-shadow:0 0 0 4px #2b1a12,inset 0 -3px 0 #3a7a26}
 #bA.idle{opacity:.45}
 #bA.hot{background:#ffd23f;animation:pulse .5s ease-in-out infinite alternate}
@@ -190,7 +190,7 @@ html.touch .phead h2{font-size:21px}
 html.touch .panel{max-height:calc(100vh - 16px)}
 @media (orientation:portrait){html.touch #rot{display:flex}html.touch #quest{width:46vw}html.touch #hint{max-width:86vw}html.touch #fcv{width:86vw}}
 html.rotok #rot{display:none!important}
-#rot{position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:7;align-items:center;gap:10px;background:rgba(30,16,8,.85);color:#fff6e0;padding:10px 14px;font:600 17px 'Fredoka',monospace;box-shadow:0 0 0 3px #2b1a12;width:max-content;max-width:90vw}
+#rot{position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:7;align-items:center;gap:10px;background:rgba(30,16,8,.85);color:#fff6e0;padding:10px 14px;font:600 17px 'Pixelify Sans',monospace;box-shadow:0 0 0 3px #2b1a12;width:max-content;max-width:90vw}
 html.touch:not(.playing) #touch{display:none}
 html.ui #joy,html.ui #bMenu,html.fishing #bMenu{display:none}
 html.touch #dlg{left:calc(8px + env(safe-area-inset-left,0px));transform:none;width:calc(100% - 150px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
@@ -222,7 +222,7 @@ html.touch #savep .svbody p{font-size:15px}
 :root{--ink:#3a1d0a;--dim:#6b4826;--read:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif}
 html,body{font-family:var(--read);font-weight:700}
 b,strong{font-weight:800}
-.btn,.chip b,#msg,#fade,.tbox h1,.phead h2,.cbox h2,h3,#quest .qt,#dname,#hint kbd,.big,#bA,#bMenu,.keys b,#toast,.v,.tagx,.cell b,#ctitle,#mtitle,.bchip b{font-family:'Fredoka',ui-monospace,monospace}
+.btn,.chip b,#msg,#fade,.tbox h1,.phead h2,.cbox h2,h3,#quest .qt,#dname,#hint kbd,.big,#bA,#bMenu,.keys b,#toast,.v,.tagx,.cell b,#ctitle,#mtitle,.bchip b{font-family:'Pixelify Sans',ui-monospace,monospace}
 #dtext{font-weight:700;line-height:1.3}
 #quest .qd{font-weight:700;line-height:1.25}
 small{font-weight:700}
@@ -245,88 +245,6 @@ html.touch #msg{top:31%}
 html.touch #np{bottom:auto;top:calc(48px + env(safe-area-inset-top))}
 .chip.crew::after{content:'CREW BANK';font:900 10px var(--read);color:#fff;background:#3a8a2a;padding:2px 5px;margin-left:6px;border-radius:3px;letter-spacing:.5px}
 #svSolo{margin:4px 0 6px}
-/* ===== MODERN UI: sea-glass panels, rounded type, soft shadows ===== */
-:root{--ink:#f3f6f9;--dim:#a9b7c7;--coin:#ffc857;--go:#4fd88e;--OUT:rgba(255,255,255,.22);--acc:#ffc857;--teal:#46d6cf;
-  --glass:rgba(13,21,33,.8);--glass2:rgba(255,255,255,.07);--line:rgba(255,255,255,.13);--disp:'Fredoka',var(--read)}
-html,body{-webkit-font-smoothing:antialiased;color:var(--ink)}
-canvas,img,.fr,.fs,.btn,.slot,.reel,.cell,.px,.ico{image-rendering:auto}
-.fr,.fs,.slot,.reel,.cell,#pbox,.px.sl{border-image:none!important}
-.fr{border:1px solid var(--line);border-radius:20px;background:var(--glass);padding:16px 18px;box-shadow:0 14px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
-.fs{border:1px solid var(--line);border-radius:14px;background:var(--glass);padding:7px 12px;box-shadow:0 6px 18px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.07)}
-.chip,#quest,#hint,#msg,#toast,#btns,#dlg,.panel,.tbox,#fishui{filter:none!important}
-.chip.fs{border-radius:999px;padding:5px 13px 5px 8px}
-.chip b{font-family:var(--disp);font-weight:600;letter-spacing:.2px}
-.ico{border-radius:50%}
-#money{color:var(--acc)}
-.btn,.chip b,#fade,.tbox h1,.phead h2,.cbox h2,h3,#quest .qt,#dname,#hint kbd,.big,#bA,#bMenu,.keys b,.tagx,.cell b,#ctitle,#mtitle,.bchip b{font-family:var(--disp)!important}
-#quest .qt,#dname,.phead h2,h3,.cbox h2,.keys b,#svInfo{color:var(--acc)}
-#quest .qt{font-weight:600;letter-spacing:.2px}
-#quest .qp{height:7px;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:none;margin:9px 0 2px;overflow:hidden}
-#quest .qp i{border-radius:99px;background:linear-gradient(90deg,#46d6cf,#4fd88e);box-shadow:none}
-#hint kbd{border:1px solid var(--line)!important;border-image:none!important;border-radius:6px;background:rgba(255,255,255,.12);color:#fff;padding:3px 6px;font-size:13px}
-#msg,.tbox h1{text-shadow:none!important}
-#msg{border-radius:18px;padding:12px 22px;font-family:var(--disp)!important;font-weight:600!important;letter-spacing:.4px!important;line-height:1.35}
-#toast{border-radius:999px;color:var(--go)}
-#dlg{border-radius:20px}
-#pbox{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));overflow:hidden;padding:0}
-#dname{font-weight:600;letter-spacing:.3px}
-#dtext{color:#f3f6f9}
-#dmore{color:var(--dim)}
-.btn{font-weight:600;font-size:16px;color:#fff;border:1px solid rgba(255,255,255,.16)!important;border-image:none!important;border-radius:12px;padding:8px 14px;
-  background:linear-gradient(180deg,#3d5068,#2b394c);box-shadow:0 3px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.16);transition:filter .15s,transform .08s}
-.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.16)}
-.btn:disabled{background:rgba(255,255,255,.08)!important;color:rgba(255,255,255,.38)!important;box-shadow:none}
-.btn.go{background:linear-gradient(180deg,#4fdc92,#23a863);color:#fff;text-shadow:0 1px 1px rgba(0,60,30,.35)}
-.btn.alt{background:linear-gradient(180deg,#8a7cff,#5b48e0);color:#fff}
-.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink)}
-.btn.red{background:linear-gradient(180deg,#f2715a,#c9402a);color:#fff}
-.btn.x{width:36px;height:36px;padding:0;border-radius:50%;font-size:17px;background:rgba(255,255,255,.1);color:#fff}
-.btn.x:hover{background:#e5533d}
-#menu,#title,#msheet,#savep,#chestui{background:radial-gradient(ellipse at center,rgba(8,14,26,.35),rgba(6,10,20,.66))}
-.panel{border-radius:22px}
-.phead{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
-.phead h2{font-weight:600}
-.bar{border-bottom:1px solid var(--line)}
-.item,.row,.lrow{border-bottom:1px solid rgba(255,255,255,.07)}
-small,.sub,.pays,.okey,.empty{color:var(--dim)}
-.slot,.cell,.reel,.px.sl{border:1px solid var(--line);border-radius:14px;background:var(--glass2)}
-.cell{padding:6px 4px}
-.reel{padding:10px}
-.odds{box-shadow:none;border-radius:99px;overflow:hidden}
-.page{border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);background:#fbf6ea}
-.tbox{max-width:680px;padding:26px 28px}
-.tbox h1{font-weight:700;letter-spacing:.5px;background:linear-gradient(180deg,#ffe28a 10%,#ff9f43 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))!important}
-.tbox p{color:#dfe6ee}
-.keys{color:var(--dim)}
-.mpbox{border-top:1px solid var(--line)}
-.mpin{background:rgba(255,255,255,.08);color:#fff;border-radius:10px;box-shadow:none;border:1px solid var(--line)}
-.mpcode{background:rgba(255,255,255,.08);color:var(--acc);box-shadow:none;border:1px solid var(--line);border-radius:14px}
-.sw{border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
-.sw.on{box-shadow:0 0 0 2px #0e1622,0 0 0 4px #fff}
-.mpdot{border-radius:50%;box-shadow:none}
-#chatlog div{background:rgba(10,16,26,.66);border-radius:10px;color:#fff}
-#svTxt{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line);border-radius:10px}
-#rot{border-radius:14px;background:rgba(10,16,26,.88);box-shadow:none;font-family:var(--read)!important}
-#np{background:rgba(10,16,26,.72)}
-#np b{color:var(--acc)}
-.chip.crew::after{border-radius:99px;background:#23a863}
-/* phone controls */
-#joy{background:radial-gradient(circle,rgba(255,255,255,.08),rgba(255,255,255,.16));box-shadow:0 0 0 2px rgba(255,255,255,.35),0 8px 24px rgba(0,0,0,.25)}
-#knob{background:radial-gradient(circle at 35% 30%,#ffffff,#d6dde6);box-shadow:0 4px 12px rgba(0,0,0,.35)}
-#bA{background:radial-gradient(circle at 35% 28%,#7ff0b4,#1fae66 70%);color:#fff;font:600 22px var(--disp)!important;letter-spacing:.3px;text-shadow:0 1px 2px rgba(0,50,25,.4);
-  box-shadow:0 0 0 3px rgba(255,255,255,.85),0 8px 22px rgba(0,0,0,.35)!important}
-#bA:active{box-shadow:0 0 0 3px rgba(255,255,255,.85),0 3px 10px rgba(0,0,0,.35)!important}
-#bA.hot{background:radial-gradient(circle at 35% 28%,#ffe98a,#ffae1f 70%);color:#5a3000;text-shadow:none}
-#bA.idle{opacity:.55}
-#bMenu{border-radius:999px;padding:9px 18px;background:rgba(13,21,33,.78)}
-#fishui{border-radius:16px;padding:8px 10px}
-#fcv{image-rendering:auto;border-radius:10px}
-.cstage .rays{opacity:0}
-.cstage.open .rays{opacity:.8}
-#ccv{image-rendering:auto}
-#portrait{image-rendering:auto}
-#ccv{image-rendering:auto}
-
 </style>
 
 </head>
@@ -356,7 +274,7 @@ small,.sub,.pays,.okey,.empty{color:var(--dim)}
 </div>
 
 <div id="dlg" class="fr" hidden>
-  <div id="pbox"><canvas id="portrait" width="120" height="168"></canvas></div>
+  <div id="pbox"><canvas id="portrait" width="40" height="56"></canvas></div>
   <div>
     <div id="dname"></div>
     <div id="dtext"></div>
@@ -389,9 +307,9 @@ small,.sub,.pays,.okey,.empty{color:var(--dim)}
 
 <div id="chat" hidden><div id="chatlog"></div><input id="chatin" class="mpin" maxlength="120" placeholder="Say something, Enter to send" hidden></div>
 <div id="flash"></div>
-<div id="fishui" class="fr" hidden><canvas id="fcv" width="704" height="120"></canvas></div>
+<div id="fishui" class="fr" hidden><canvas id="fcv" width="176" height="30"></canvas></div>
 <div id="buffs"></div>
-<div id="chestui" hidden><div class="panel fr cbox"><h2 id="ctitle">Chest</h2><div class="cstage"><div class="rays"></div><canvas id="ccv" width="100" height="60"></canvas></div><div id="cloot"></div><button class="btn go big" id="cok" hidden>Collect</button></div></div>
+<div id="chestui" hidden><div class="panel fr cbox"><h2 id="ctitle">Chest</h2><div class="cstage"><div class="rays"></div><canvas id="ccv" width="20" height="12"></canvas></div><div id="cloot"></div><button class="btn go big" id="cok" hidden>Collect</button></div></div>
 <div id="fade" style="opacity:0"></div>
 
 <div id="title">
@@ -449,21 +367,16 @@ const ICO={
   isl:icon(['...GGG...','.GGgggGG.','G..gbg..G','....b....','....b....','...b.....','.ssbsss..','sssssssss','wwWwwwWww'],{G:'#2f6a24',g:'#6cc04a',b:'#8a5a2a',s:'#ecd39a',w:'#4aa0e0',W:'#a8dcff'}),
   rod:icon(['........X','.......X.','......X.l','.....X..l','....X...l','...X....l','..rr....o','.Xrr....O','X........'],{X:'#7a4a24',r:'#c8382a',l:'#f6f6f6',o:'#ff3b3b',O:'#ffffff'}),
   scroll:icon(['.XXXXXXX.','XdpppppdX','.XpLLLpX.','.XpppppX.','.XpLLLpX.','.XpppppX.','.XpLLppX.','XdpppppdX','.XXXXXXX.'],{X:'#6a3a1a',d:'#c89a5a',p:'#fbecc4',L:'#9a7a5a'})};
-{const sv=x=>'data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>"+x+"</svg>");
-  ICO.coin=sv("<circle cx='12' cy='12' r='11' fill='#ffc857'/><circle cx='12' cy='12' r='7.6' fill='none' stroke='#e39a1c' stroke-width='1.7'/><path d='M14.6 9.2c-.5-.9-1.5-1.4-2.7-1.4-1.6 0-2.6.8-2.6 1.9 0 2.6 5.6 1.5 5.6 4.3 0 1.2-1.1 2.1-2.9 2.1-1.3 0-2.4-.6-2.9-1.6M12 6.4v1.4M12 16.2v1.4' stroke='#a8650a' stroke-width='1.6' fill='none' stroke-linecap='round'/>");
-  ICO.isl=sv("<circle cx='12' cy='12' r='11' fill='#46d6cf'/><ellipse cx='12' cy='17.6' rx='7.2' ry='2.6' fill='#f6dc9a'/><path d='M12.4 17C12 13.4 12.5 10.4 13.4 8.2' stroke='#7a4a22' stroke-width='1.7' fill='none' stroke-linecap='round'/><path d='M13.4 8.2C11.3 6.3 8.4 6.9 7.1 9.2 9.2 8.3 11.2 8.1 13.4 8.2 15 6.2 17.6 6.1 19 8 17.2 7.7 15.3 7.9 13.4 8.2 14 6.3 13.1 4.7 11.4 4.1 12.5 5.4 13.1 6.8 13.4 8.2Z' fill='#2f9a48'/>");
-  ICO.rod=sv("<circle cx='12' cy='12' r='11' fill='#3d5068'/><path d='M6.2 18.6 17.8 5.2' stroke='#e0aa66' stroke-width='1.9' stroke-linecap='round'/><path d='M17.8 5.2C19.4 9 19 12.8 18.4 15.8' stroke='#fff' stroke-width='.9' fill='none'/><circle cx='18.4' cy='16.9' r='1.5' fill='#ff5a3a'/><circle cx='9.1' cy='15.3' r='1.8' fill='#c8ccd4'/>");
-  ICO.scroll=sv("<circle cx='12' cy='12' r='11' fill='#ffc857'/><rect x='7.6' y='6' width='8.8' height='12' rx='1.6' fill='#fff8e6'/><path d='M9.8 9.2h4.4M9.8 11.8h4.4M9.8 14.4h3' stroke='#b07a2a' stroke-width='1.3' stroke-linecap='round'/>")}
 $('#icoCoin').src=ICO.coin;$('#icoIsl').src=ICO.isl;$('#icoRod').src=ICO.rod;
 
 /* ================= DATA ================= */
 const RAR=[
  {n:'Common',c:'#c9ccd1',w:60,b:8,z:.36,s:.72,h:1},
- {n:'Uncommon',c:'#5fd35f',w:25,b:20,z:.31,s:.85,h:2},
- {n:'Rare',c:'#4aa3ff',w:10,b:60,z:.27,s:.98,h:2},
- {n:'Epic',c:'#b35cff',w:4,b:200,z:.2,s:1.15,h:3},
- {n:'Legendary',c:'#ffc531',w:.9,b:1000,z:.165,s:1.3,h:3},
- {n:'Mythic',c:'#ff4fa3',w:.1,b:6000,z:.135,s:1.45,h:4}];
+ {n:'Uncommon',c:'#5fd35f',w:25,b:18,z:.31,s:.85,h:2},
+ {n:'Rare',c:'#4aa3ff',w:10,b:45,z:.27,s:.98,h:2},
+ {n:'Epic',c:'#b35cff',w:4,b:120,z:.21,s:1.15,h:3},
+ {n:'Legendary',c:'#ffc531',w:.9,b:400,z:.17,s:1.32,h:4},
+ {n:'Mythic',c:'#ff4fa3',w:.1,b:1500,z:.13,s:1.5,h:5}];
 const ISL=[
  {n:'Blossom Cove',m:1,mw:44,mh:32,cx:22,cy:13,rx:17,ry:10,tree:'oak',
   pal:{deep:'#3a7fc8',shal:'#5ab0e0',sand:'#ecd39a',g1:'#6cb04a',g2:'#5e9e40',path:'#c89a64',lip:'#8a5a34'},
@@ -471,25 +384,25 @@ const ISL=[
   ['Bluegill',1,'round','#3f6fb0','#f2a23a','#1d2f5a','none',.6],['Largemouth Bass',1,'fish','#5c8a3a','#dfe8b0','#2b4418','spot',4],
   ['Channel Catfish',2,'long','#6b6f78','#cfd2d8','#3a3d44','spot',12],['Northern Pike',3,'long','#6f8f3a','#e8e6b8','#d9e08a','spot',15],
   ['Golden Carp',4,'fish','#ffb21e','#ffe27a','#b36a00','none',9],['Koi Spirit',5,'fish','#ffffff','#ffe1ec','#ff4a3d','spot',7]]},
- {n:'Neon Reef',m:3,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'palm',
+ {n:'Neon Reef',m:2.5,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'palm',
   pal:{deep:'#1fa0c0',shal:'#58d6d4',sand:'#fbe8b8',g1:'#5cc070',g2:'#4cae60',path:'#e6cc94',lip:'#a07444'},
   f:[['Sardine',0,'fish','#8fb6c9','#eef6fa','#3f6a80','none',.2],['Clownfish',0,'fish','#ff7a1a','#ffb46b','#ffffff','stripe',.3],
   ['Pufferfish',1,'round','#e8c46a','#fff5d8','#6b4a1a','spot',1],['Parrotfish',1,'fish','#3cc8a8','#9ff0d8','#ff5fa0','stripe',6],
   ['Lionfish',2,'fish','#d94a3a','#fbe0d0','#fff3ea','stripe',2],['Manta Ray',3,'ray','#2b3a55','#e8eef5','#9fb3d6','spot',900],
   ['Sailfish',4,'long','#2050c0','#d8e4ff','#7ab0ff','stripe',120],['Rainbow Leviathan',5,'long','#ff4fa3','#ffffff','#ffffff','rainbow',2000]]},
- {n:'Crystal Peaks',m:8,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'pine',
+ {n:'Crystal Peaks',m:5,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'pine',
   pal:{deep:'#3a6a98',shal:'#78acd4',sand:'#c4d2e2',g1:'#eef4fc',g2:'#dbe6f4',path:'#b4c2d4',lip:'#8a9cb8'},
   f:[['Herring',0,'fish','#7d98b3','#e6eef6','#3e5670','none',.4],['Arctic Cod',0,'fish','#8a8a6a','#ecebd8','#55553e','spot',5],
   ['Arctic Char',1,'fish','#4d6b8a','#ff8a5c','#f4d7c8','spot',6],['Halibut',1,'ray','#6d5e4a','#f2ede2','#3d3427','spot',40],
   ['King Salmon',2,'fish','#5d7fa3','#f5c2b0','#2d3f55','spot',30],['Narwhal',3,'whale','#7f8c99','#e6ecf2','#3e4852','spot',2500],
   ['Ice Wyrm',4,'long','#bfe9ff','#ffffff','#5fb6e6','stripe',600],['Aurora Whale',5,'whale','#3ad6a0','#c7b5ff','#ffffff','rainbow',40000]]},
- {n:'Inferno Atoll',m:25,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'dead',
+ {n:'Inferno Atoll',m:10,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'dead',
   pal:{deep:'#1d3550',shal:'#386680',sand:'#5a4240',g1:'#5a4040',g2:'#4c3436',path:'#7a5440',lip:'#2a1818'},
   f:[['Ash Goby',0,'fish','#6e6a6a','#bdb6b0','#2f2b2b','spot',.3],['Cinder Minnow',0,'fish','#c4552c','#f0b080','#5a2010','none',.2],
   ['Ember Trout',1,'fish','#d8602a','#ffd08a','#7a1e0a','spot',3],['Magma Snapper',1,'round','#e8402a','#ffb060','#ffe080','spot',8],
   ['Obsidian Ray',2,'ray','#241c2c','#5a4a6a','#ff6a2a','spot',60],['Fire Eel',3,'long','#ff4a1a','#ffd23f','#7a0a00','stripe',25],
   ['Phoenix Koi',4,'fish','#ff7a00','#ffe05a','#ff2a2a','stripe',20],['Lava Leviathan',5,'long','#2a0a0a','#ff6a00','#ffd23f','stripe',8000]]},
- {n:'Shroomlight Hollow',m:80,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'shroom',
+ {n:'Shroomlight Hollow',m:18,mw:32,mh:26,cx:16,cy:10,rx:12,ry:8,tree:'shroom',
   pal:{deep:'#070c24',shal:'#16244e',sand:'#342a5a',g1:'#2c2448',g2:'#251e40',path:'#40366a',lip:'#120c26'},
   f:[['Lanternfish',0,'fish','#2a3550','#5a6a90','#7affea','spot',.1],['Hatchetfish',0,'round','#a8b8c8','#e8f0f8','#4a5a6a','none',.1],
   ['Gulper Eel',1,'long','#2a2438','#4a4458','#ff4f8a','none',3],['Anglerfish',1,'round','#4a3a32','#7a6a5e','#9affff','spot',10],
@@ -511,7 +424,7 @@ const NPC={
    idle:["Step right up! The slots are hot tonight!","Every crate's a mystery. That's the fun part.","The house? Never heard of it. Spin again!"]},
  brine:{n:'Captain Brine',isl:0,hx:-6,hy:4,face:'E',role:'boats',roof:'#1d2f5a',wall:'#c8b090',sign:'anchor',
    look:{shirt:'#1d2f5a',pants:'#1d2f5a',hat:'#ffffff',hair:'#777777',skin:'#d8a070',beard:1},
-   idle:["A better boat takes you to richer water.","Every island pays more for its fish. Coral pays triple.","Board your boat at the end of the dock."]},
+   idle:["A better boat takes you to richer water.","Every island pays more for its fish. Neon Reef pays two and a half times.","Board your boat at the end of the dock."]},
  nani:{n:'Nani',isl:1,hx:-9,hy:-2,face:'E',role:'trader',roof:'#e8b23a',wall:'#c98a4a',sign:'fish',
    look:{shirt:'#ff7a9a',pants:'#3cb066',hair:'#2a1a1a',skin:'#b87850'},
    idle:["The reef gives to those who are patient.","I'll buy whatever you catch here.","Lionfish are pretty, but don't touch the spines."]},
@@ -525,11 +438,11 @@ const NPC={
    look:{shirt:'#c0652a',pants:'#2b4a8a',hat:'#ffd23f',hair:'#e0e0e0',skin:'#e8b88a',beard:1},
    idle:["Never nap under a glowing mushroom. Trust me.","The lantern's light reaches every island. Can you feel it?","I'll still buy fish. Old habits."]}};
 
-const RODS=[['Twig Rod',0,0,1,1],['Bamboo Rod',150,.3,1.2,.94],['Fiberglass Rod',900,.7,1.4,.88],['Carbon Rod',5000,1.2,1.6,.82],['Mythril Rod',25000,2,1.85,.76],['Poseidon Rod',150000,3,2.1,.7]];
-const BAIT=[['Worms',0,0,1,0],['Shrimp',40,.4,1.1,0],['Golden Grub',400,1.2,1.2,1],['Abyssal Lure',0,2.4,1.3,1]];
-const TACKLE=[['Bucket',20,0],['Tackle Box',35,300],['Big Cooler',50,2500],['Ice Chest',80,15000]];
-const BOATS=[['Rowboat',0,'Stays near Blossom Cove'],['Skiff',800,'Reaches Neon Reef'],['Trawler',5000,'Reaches Crystal Peaks'],['Steamship',20000,'Reaches Inferno Atoll'],['Submarine',80000,'Dives to Shroomlight Hollow']];
-const CRATES=[{n:'Driftwood Crate',p:60,o:[45,30,17,6.5,1.4,.1]},{n:'Golden Chest',p:250,o:[0,30,40,22,7,1]}];
+const RODS=[['Twig Rod',0,0,1,1],['Bamboo Rod',150,.3,1.12,.96],['Fiberglass Rod',900,.7,1.24,.92],['Carbon Rod',4500,1.2,1.36,.88],['Mythril Rod',15000,2,1.48,.85],['Poseidon Rod',60000,3,1.6,.82]];
+const BAIT=[['Worms',0,0,1,0],['Shrimp',25,.4,1.05,0],['Golden Grub',150,1.2,1.1,1],['Abyssal Lure',0,2.4,1.15,1]];
+const TACKLE=[['Bucket',20,0],['Tackle Box',35,300],['Big Cooler',50,2500],['Ice Chest',80,12000]];
+const BOATS=[['Rowboat',0,'Stays near Blossom Cove'],['Skiff',600,'Reaches Neon Reef'],['Trawler',4000,'Reaches Crystal Peaks'],['Steamship',15000,'Reaches Inferno Atoll'],['Submarine',45000,'Dives to Shroomlight Hollow']];
+const CRATES=[{n:'Driftwood Crate',p:35,o:[45,30,17,6.5,1.4,.1]},{n:'Golden Chest',p:100,o:[0,30,40,22,7,1]}];
 const SW=[30,22,15,8,3,22],PAY=[3,5,10,25,100];
 // treasure: name, weight, colours, reward fn(m)
 const TRE=[
@@ -537,84 +450,123 @@ const TRE=[
  {n:'Message in a Bottle',w:25,k:'bottle',r:m=>Math.random()<.5?{$:Math.round((20+Math.random()*40)*m),t:'A note and some coins inside.'}:{b:[1,3],t:'Someone left 3 Shrimp in it?'}},
  {n:'Wooden Chest',w:25,k:'chest',c:['#9a6a3a','#5a3a1a','#c8a040'],r:m=>({$:Math.round((40+Math.random()*80)*m),t:'Rusty coins!'})},
  {n:'Iron Chest',w:13,k:'chest',c:['#8a8f9a','#3a3d44','#ffd23f'],r:m=>({$:Math.round((150+Math.random()*250)*m),b:[1,3],t:'Coins and shrimp bait.'})},
- {n:'Pirate Chest',w:6,k:'chest',c:['#7a2a2a','#ffd23f','#ffffff'],r:m=>({$:Math.round((600+Math.random()*900)*m),b:[2,2],t:'Pirate gold and 2 Golden Grubs!'})},
- {n:"Kraken's Hoard",w:1,k:'chest',c:['#4a2a6a','#2affb0','#ff4fa3'],r:m=>({$:5000*m,t:'A mountain of ancient gold!'})}];
+ {n:'Pirate Chest',w:6,k:'chest',c:['#7a2a2a','#ffd23f','#ffffff'],r:m=>({$:Math.round((300+Math.random()*500)*m),b:[2,2],t:'Pirate gold and 2 Golden Grubs!'})},
+ {n:"Kraken's Hoard",w:1,k:'chest',c:['#4a2a6a','#2affb0','#ff4fa3'],r:m=>({$:2500*m,t:'A mountain of ancient gold!'})}];
 
 const PAGES=[
- "Keeper's log. The Tide Lantern flickered out tonight. Five Tide Gems feed its light, and I gave them to the sea to keep safe years ago. Time to gather them. The first gem sleeps beneath the oldest roots of Blossom Cove. Arlo",
- "Keeper's log. I gave the Reef Gem to the great conch on Palm Spit for safekeeping. Only a boat can reach it. The conch knows the gem's twin, the old blossom tree out on the water back home. Note to self: learn to steer.",
- "Keeper's log. The Frost Gem is frozen inside the Crystal Heart. Ice that old laughs at hammers. Only an Everflame can melt it, and only Ember can forge one. I paid Ember in advance with the Flame Gem. Sorry, Ember.",
- "Keeper's log. Four gems found, but the last, the Shadow Gem, was swallowed by the Old One. I'm following it into Shroomlight Hollow. The spores there sing you to sleep. If I don't come back, find the pools.",
+ "Keeper's log. The Tide Lantern flickered out tonight. Five Tide Gems feed its light, and I hid them around the islands years ago to keep them safe. Time to gather them. The first sleeps beneath the oldest roots of Blossom Cove. Arlo",
+ "Keeper's log. I gave the Reef Gem to the great conch on Palm Spit for safekeeping. The conch knows the gem's twin, the old blossom tree out on the water back home. Black sails followed me past the reef today. I don't like it.",
+ "Keeper's log. The Frost Gem is frozen inside the Crystal Heart on the ridge. Ice that old laughs at hammers. Only an Everflame can melt it, and only Ember can forge one. I paid her in advance with the Flame Gem. Sorry, Ember.",
+ "Keeper's log. Four gems are spoken for. The last, the Shadow Gem, was swallowed by the Old One. I'm following it into Shroomlight Hollow. The spores there sing you to sleep. If I don't come back, find the pools.",
  "Keeper's log. Woke up after a very long nap. I owe the apprentice everything. Lesson learned: never doze under a glowing mushroom. Also, I pawned my Abyssal Lures to Lucky Lou to pay for the trip. Oops.",
- "Keeper's log. Today my apprentice caught the Old One, took back the Shadow Gem and let the old fish go. Five gems, one lantern, and a sea that remembers its manners again."];
+ "Keeper's log. Today my apprentice landed the Old One, took back the Shadow Gem and let the old fish go. Five gems, one lantern, and a sea that remembers its manners again.",
+ "Log of the Black Gull, Captain Morwen. The old keeper is gone and his lantern is dark. Without its light the Old One rises to the surface, and one Old One scale buys a fleet. I need the gems to keep the lantern dark for good. Ember wouldn't forge me an Everflame. Then I'll take one."];
 
 const QUESTS=[
+ /* ---------------- ACT I: the dark lantern ---------------- */
  {t:'The Dark Lantern',g:'gil',type:'catch',n:3,desc:'Catch 3 fish. Face the water and press E to cast.',
-  intro:["Ah, the new keeper's apprentice! Off the ferry at last.","Bad timing, I'm afraid. The Tide Lantern up on the cliff went dark last month, and Keeper Arlo vanished with it.","Without the lantern the sea forgets its manners. Fish turn strange, storms come early, and something big stirs in the deep.","Before we talk lanterns, show me you can fish. Face the water, press E to cast, and catch me 3."],
-  done:["Not bad for a greenhorn.","Here's $50. Marla at the market will buy your catch, and she hears every rumor on this island."],rw:{$:50}},
- {t:'Market Gossip',g:'marla',type:'sell',n:100,desc:'Sell $100 worth of fish to Marla.',
-  intro:["New face! You're Gil's apprentice? Sell me $100 of fish and I'll tell you what I saw the night the lantern died."],
-  done:["Deal's a deal. That night, Arlo rowed out with a bag of glowing stones. Five of them, I swear it.","Here's 5 Shrimp, hon. Pick your bait in the Bag. Rusty will want you geared up before you go poking around."],rw:{b:[1,5]}},
+  intro:["Ah, the new keeper's apprentice! Off the ferry at last.","Bad timing, I'm afraid. See the old lighthouse on the hill? That's the Tide Lantern. It went dark last month, and Keeper Arlo vanished the same night.","Without its light the sea forgets its manners. Fish turn strange, storms come early, and something big stirs in the deep.","Before we talk lanterns, show me you can fish. Face the water, press E to cast, and catch me 3."],
+  done:["Not bad for a greenhorn.","Here's $40. Marla at the market will buy your catch, and she hears every rumor on this island."],rw:{$:40}},
+ {t:'Market Gossip',g:'marla',type:'sell',n:60,desc:'Sell $60 worth of fish to Marla.',
+  intro:["New face! You're Gil's apprentice? Sell me $60 of fish and I'll tell you what I saw the night the lantern died."],
+  done:["Deal's a deal. That night Arlo rowed out with a sack of glowing stones. Five of them.","And hon, a ship was waiting past the reef. Black sails. No lights. Gave me the shivers.","Here's 5 Shrimp. Pick your bait in the Bag. Rusty will want you geared up."],rw:{b:[1,5]}},
  {t:'Gear Up',g:'rusty',type:'rod',n:1,desc:"Buy a Bamboo Rod at Rusty's shop.",
   intro:["Arlo bought his last fishing line from me. Said he was off to 'gather the Tide Gems.' Then, poof.","You won't find a thing with that twig. Buy a Bamboo Rod. Wider catch zone, rarer bites."],
-  done:["Now you're dangerous. Here's $60 back.","Gil's been pacing outside his door. Go see him."],rw:{$:60}},
+  done:["Now you're dangerous. Here's $50 back.","Gil's been pacing outside his door. Go see him."],rw:{$:50}},
  {t:'Bottled Up',g:'gil',type:'treasure',n:1,isl:0,desc:'Fish up any treasure at Blossom Cove: a bottle, a chest, even a boot.',
   intro:["Arlo was a sentimental old crab. He wrote everything in his logbook and tossed the pages to sea in bottles.","If he left us clues, the tide will bring them home. Fish up anything here that isn't a fish."],
-  done:["That's his handwriting! Let me read it.","(Journal page added. Press Q to read it.)","'The first gem sleeps beneath the oldest roots.' I'll bet he means somewhere on this island. Go find out."],rw:{$:100,page:0}},
+  done:["That's his handwriting! Let me read it.","(Journal page added. Press Q to read it.)","'The first gem sleeps beneath the oldest roots.' Somewhere on this island. Go find out."],rw:{$:80,page:0}},
  {t:'The Oldest Roots',g:'gil',type:'dig',n:1,isl:0,desc:'Follow the golden beam on Blossom Cove and dig there (press E on the X).',
   intro:["Look around for a golden beam rising from the ground. Arlo always did love a dramatic hiding spot.","When you find the X, press E and dig."],
-  done:["The Bloom Gem! It's warm, like a fresh biscuit.","One down, four to go. But his next clue points to a sea chart, and Lucky Lou's been bragging about a fancy new map on his wall..."],rw:{$:150,item:'Bloom Gem'}},
+  done:["The Bloom Gem! It's warm, like a fresh biscuit.","Take it up to the Tide Lantern. If it still works, it'll know what to do."],rw:{$:120,item:'Bloom Gem'}},
+ {t:'First Light',g:'gil',type:'act',n:1,isl:0,at:'lantern',sc:'firstLight',lg:['Bloom'],btn:'Place',hint:'Place the Bloom Gem',desc:'Climb to the Tide Lantern on the hill and place the Bloom Gem (press E at the door).',
+  intro:["Go on, up the hill. Set the Bloom Gem in the lantern."],
+  done:["It lit! Only one gem's worth, but it lit!","...And did you see that ship? Black sails, heading west. That's the Black Gull.","Captain Morwen's ship. Smuggler, thief, and if the rumors are true, Captain Brine's little sister. Go ask him."],rw:{$:150}},
+ {t:'Black Sails',g:'gil',to:'brine',type:'talk',n:1,desc:'Ask Captain Brine about the Black Gull.',
+  intro:["Brine's at his shipyard. Go easy on him. Family's a sore subject."],
+  done:["Morwen. Aye, she's my sister. We haven't spoken in twenty years.","She's after the Old One, the great fish in the deep. With the lantern dark it rises to the surface, and one of its scales is worth a fleet.","If she's watching the lantern, she'll want those gems. Keep them close."],rw:{$:100}},
  {t:'The House Always Wins',g:'lou',type:'casino',n:1,desc:"Win a spin at Lucky Lou's slots.",
-  intro:["Arlo's chart? Sure, I won it fair and square. Mostly.","Tell you what. Win one spin on my slots and the chart is yours. The house is feeling generous tonight."],
-  done:["Ugh, beginner's luck. Fine, take the chart.","Looks like it marks a route to Neon Reef. You'll need a real boat for that. Captain Brine's your guy."],rw:{item:"Arlo's Sea Chart"}},
+  intro:["Arlo's sea chart? Sure, I won it fair and square. Mostly.","Win one spin on my slots and the chart is yours. The house is feeling generous tonight.","(Lou keeps glancing at the harbor. He seems nervous.)"],
+  done:["Ugh, beginner's luck. Fine, take the chart.","It marks a route to Neon Reef. You'll need a real boat. Captain Brine's your guy."],rw:{item:"Arlo's Sea Chart"}},
  {t:'Sea Legs',g:'brine',to:'nani',type:'visit',isl:1,desc:'Buy the Skiff from Captain Brine, board it at the end of the dock and sail to Neon Reef. Find Nani.',
-  intro:["Arlo's chart, eh? Neon Reef. Glows like a carnival after dark.","My Skiff will get you there for $800. Ask for Nani when you land. She knew Arlo better than anyone."],
-  done:["You came on Arlo's chart? Then the lantern sent you.","He stayed with me before he vanished. Take $200, you'll need it."],rw:{$:200}},
+  intro:["Neon Reef. Glows like a carnival after dark.","My Skiff will get you there for $600. Ask for Nani. She knew Arlo better than anyone."],
+  done:["You came on Arlo's chart? Then the lantern sent you.","He stayed with me before he vanished. Take $150, you'll need it."],rw:{$:150}},
+ /* ---------------- ACT II: the reef and the theft ---------------- */
  {t:'Reef Lights',g:'nani',type:'catch',n:1,isl:1,minR:2,desc:'Catch a Rare or better at Neon Reef.',
   intro:["The reef only trusts anglers who respect it. Catch something Rare or better here."],
-  done:["The reef trusts you now. So do I.","Arlo left this with me. (Journal page added.)"],rw:{$:500,page:1}},
- {t:'The Conch of Palm Spit',g:'nani',type:'islet',n:1,isl:1,k:0,desc:'Take your boat out from the dock, steer to Palm Spit, land on it and open the glowing chest.',
-  intro:["His page says Palm Spit, the little island out past the reef.","Take your boat out from the dock and steer there. Land and open the glowing chest. Then bring it back to me."],
+  done:["The reef trusts you now. So do I.","Arlo left this with me. (Journal page added.)"],rw:{$:300,page:1}},
+ {t:'The Conch of Palm Spit',g:'nani',type:'islet',n:1,isl:1,k:0,obj:'conch',desc:'Take your boat out from the dock, steer to Palm Spit, land on it and open the glowing chest.',
+  intro:["His page says Palm Spit, the little island out past the reef.","Take your boat out from the dock and steer there. Land and open the glowing chest."],
   done:["The Conch of Tides! Hold it to your ear.","Hear that hum? It's looking for its twin. The old blossom tree out on the water off Blossom Cove!"],rw:{item:'Conch of Tides'}},
  {t:'The Humming Conch',g:'nani',to:'gil',type:'sailto',n:1,isl:0,at:'bigTree',desc:'Sail your boat up to the giant blossom tree out on the water off Blossom Cove. Then tell Gil.',
   intro:["Sail home to Blossom Cove and steer your boat right up to that giant blossom tree on the water. Let the conch sing."],
-  done:["The Reef Gem fell right out of that old tree? Ha! Arlo, you sly crab.","Two gems. His next clue must be up north. Sven on Crystal Peaks traded with Arlo every winter."],rw:{$:400,item:'Reef Gem'}},
- {t:'Cold Feet',g:'gil',to:'sven',type:'visit',isl:2,desc:'Buy a Trawler from Captain Brine and sail to Crystal Peaks. Find Sven.',
-  intro:["Brine sells a Trawler that can push through the northern ice. Find Sven on Crystal Peaks."],
-  done:["Ja, Arlo's apprentice. He said you would come. He said you would be shorter.","Take 3 Golden Grubs. You will need the luck up here."],rw:{b:[2,3]}},
+  done:["The Reef Gem fell right out of that old tree? Ha! Arlo, you sly crab.","Into the lantern with it. Two gems will light half the bay."],rw:{$:300,item:'Reef Gem'}},
+ {t:'Ambush at the Lantern',g:'gil',type:'act',n:1,isl:0,at:'lantern',sc:'ambush',lg:['Bloom'],btn:'Place',hint:'Place the Reef Gem',desc:'Climb to the Tide Lantern and place the Reef Gem.',
+  intro:["Up you go. Place the Reef Gem. I'll keep watch on the harbor."],
+  done:["She was hiding behind the lighthouse the whole time! I'm sorry, keeper. Some lookout I am.","She waited for you to do the hard work. Smart. Rotten, but smart.","Lou's been twitchy since the day she showed up. Shake him a little."],rw:{$:300}},
+ {t:"Lou's Confession",g:'gil',to:'lou',type:'talk',n:1,desc:'Ask Lucky Lou what he knows about Morwen.',
+  intro:["Go see Lou. Ask him about the Black Gull. Watch his hands when he answers."],
+  done:["Okay, okay! She paid me for a copy of Arlo's chart. Real gold, it was. I didn't know she'd rob the lantern!","Here, 3 Golden Grubs. On the house. Guilt-free.","She asked a lot about the Crystal Heart, up north on Crystal Peaks. Sven lives up there."],rw:{b:[2,3]}},
+ {t:'Cold Feet',g:'lou',to:'sven',type:'visit',isl:2,desc:'Buy a Trawler from Captain Brine and sail north to Crystal Peaks. Find Sven.',
+  intro:["Brine sells a Trawler that can push through the northern ice. Tell Sven I said hi. Actually, don't."],
+  done:["Ja, Arlo's apprentice. He said you would come. He said you would be shorter.","A ship with black sails was here two days ago. They camped on the ice floe out west, then left in a hurry."],rw:{$:400}},
+ /* ---------------- ACT III: ice and fire ---------------- */
  {t:'Through the Ice',g:'sven',type:'catch',n:3,isl:2,ice:1,desc:'Walk out onto the ice, drill a hole (press E) and catch 3 fish through it.',
-  intro:["The best fish here hide under the ice. Walk out onto it, drill a hole, and catch me 3 through the ice."],
-  done:["Strong arms. Arlo hid a letter for you in my woodpile.","(Journal page added.)"],rw:{$:1500,page:2}},
- {t:'Fire Needed',g:'sven',to:'ember',type:'visit',isl:3,desc:'Buy a Steamship from Captain Brine and sail to Inferno Atoll. Find Ember.',
-  intro:["An Everflame! Only Ember on Inferno Atoll can forge such a thing.","Bring a Steamship. The water there boils."],
-  done:["Arlo's apprentice! That old crab still owes me for scrap.","An Everflame, huh? I'll need ingredients. Here, 5 Golden Grubs to get you started."],rw:{b:[2,5]}},
+  intro:["First, show me you can fish the north. Walk out onto the ice, drill a hole, and catch me 3 through it."],
+  done:["Strong arms. Arlo hid a letter for you in my woodpile.","(Journal page added.) The Frost Gem is inside the Crystal Heart on the ridge. You see it up there, glowing?","Morwen's crew chipped at it for a whole day. Not a scratch."],rw:{$:700,page:2}},
+ {t:'Gull Tracks',g:'sven',type:'islet',n:1,isl:2,k:0,obj:'log',desc:"Sail out to Morwen's old camp on the ice floe, land and search her chest.",
+  intro:["Her crew left a chest on the floe. Go see what the Black Gull forgot. Take your boat out from the dock."],
+  done:["Her logbook! Read it. Then read it again.","(Journal page added.) She means to steal an Everflame from Ember. We must get to Inferno Atoll first."],rw:{$:500,page:6,item:"Morwen's Logbook"}},
+ {t:'Race to the Fire',g:'sven',to:'ember',type:'visit',isl:3,desc:'Buy a Steamship from Captain Brine and race to Inferno Atoll. Find Ember.',
+  intro:["Brine sells a Steamship. The water there boils, so a Trawler won't do. Go, fast."],
+  done:["You're Arlo's apprentice? Good timing. Morwen showed up yesterday wanting an Everflame. I threw a wrench at her.","Her ship is still anchored off the north shore, waiting for me to fall asleep. Ha.","I'll forge YOU one instead. But I need ingredients."],rw:{$:1000}},
  {t:'Ash Ore',g:'ember',type:'shake',n:3,isl:3,desc:'Shake 3 burnt trees on Inferno Atoll to knock loose Ash Ore (press E next to a tree).',
   intro:["The burnt trees here grow Ash Ore in their bark. Shake 3 of them and bring me what falls."],
-  done:["Perfect ore. Now for the hard part."],rw:{$:1000}},
+  done:["Perfect ore. Now for the hard part."],rw:{$:800}},
  {t:'Fire Heart',g:'ember',type:'catch',n:1,isl:3,lava:1,minR:2,desc:'Cast into a lava pool on Inferno Atoll and catch a Rare or better.',
   intro:["An Everflame needs a fire heart, and only a lava fish has one.","Cast into the lava pools and land something Rare or better."],
-  done:["That's a fire heart if I've ever seen one. Give me a second at the forge...","The Everflame. Careful, it's hot.","And here, Arlo left this as payment ages ago. The Flame Gem. Consider his tab settled."],rw:{items:['Everflame','Flame Gem']}},
- {t:'Melt the Heart',g:'ember',to:'sven',type:'visit',isl:2,desc:'Sail the Everflame back to Sven on Crystal Peaks.',
-  intro:["Sail it back to Sven before it burns a hole in your pocket. Literally."],
-  done:["The Everflame! Stand back...","...There. The Frost Gem, free at last. That makes four.","Arlo's last letter was frozen in there too. (Journal page added.) He went to Shroomlight Hollow. Nobody comes back from there quite the same."],rw:{$:3000,item:'Frost Gem',page:3}},
- {t:'Into the Glow',g:'sven',to:'arlo',type:'visit',isl:4,desc:'Buy the Submarine from Captain Brine and dive to Shroomlight Hollow. Find Arlo.',
-  intro:["Brine sells a Submarine. Go to the Hollow and bring the old keeper home."],
+  done:["That's a fire heart if I've ever seen one. Watch me work, keeper."],rw:{$:1200}},
+ {t:'The Forge',g:'ember',type:'act',n:1,isl:3,at:'forge',sc:'forge',btn:'Watch',hint:'Watch Ember forge the Everflame',desc:'Stand by Ember\'s forge and watch her work (press E near Ember).',
+  intro:["Stand by the anvil. Don't blink."],
+  done:["The Everflame. Careful, it's hot.","And the Flame Gem you saw? Arlo paid me with it ages ago. Consider his tab settled.","Now, about that Reef Gem Morwen stole. Her crew sleeps through the afternoon heat..."],rw:{$:1500,items:['Everflame','Flame Gem']}},
+ {t:'Steal It Back',g:'ember',type:'sailto',n:1,isl:3,at:'gull',desc:"Take your boat out and sneak up to the Black Gull off Inferno Atoll's north shore. Snag the Reef Gem with your line.",
+  intro:["The Black Gull is anchored off the north shore. Sail up close and quiet.","The Reef Gem sits on her deck like a trophy. Hook it with your line and run."],
+  done:["You hooked it right off her deck? I'd have paid to see her face!","She sailed toward Shroomlight Hollow. Now get that Everflame up to Sven before it burns through your pocket."],rw:{$:2000,item:'Reef Gem'}},
+ {t:'Back to the Ice',g:'ember',to:'sven',type:'visit',isl:2,desc:'Sail the Everflame back to Sven on Crystal Peaks.',
+  intro:["Go. Crystal Peaks. And keep it away from your pants."],
+  done:["The Everflame! I can feel it from here. Ja, now we melt the Heart."],rw:{$:500}},
+ {t:'The Crystal Heart',g:'sven',type:'act',n:1,isl:2,at:'heart',sc:'melt',btn:'Melt',hint:'Melt the Crystal Heart with the Everflame',desc:'Walk to the Crystal Heart on the ridge and melt it with the Everflame (press E next to it).',
+  intro:["Hold the Everflame up to the Heart. Then stand back."],
+  done:["The Frost Gem, free at last! Four gems, keeper.","Arlo's last letter was frozen in there too. (Journal page added.) He went to Shroomlight Hollow after the Old One.","Take the gems home first. Light that lantern before Morwen tries again."],rw:{$:2500,item:'Frost Gem',page:3}},
+ {t:'Homecoming',g:'sven',to:'gil',type:'act',n:1,isl:0,at:'lantern',sc:'home',lg:['Bloom','Reef','Flame','Frost'],btn:'Place',hint:'Place the Reef, Flame and Frost Gems',desc:'Sail home to Blossom Cove and place the Reef, Flame and Frost Gems in the Tide Lantern. Then tell Gil.',
+  intro:["Home, keeper. Four gems in the lantern will light all the near islands."],
+  done:["Four lights! I haven't seen the bay this bright in years.","But the Shadow Gem is still out there, inside the Old One. And Arlo went after it.","Brine has a Submarine that can dive to Shroomlight Hollow. Bring Arlo home."],rw:{$:3000}},
+ /* ---------------- ACT IV: the deep ---------------- */
+ {t:'Into the Glow',g:'gil',to:'arlo',type:'visit',isl:4,desc:'Buy the Submarine from Captain Brine and dive to Shroomlight Hollow. Find Arlo.',
+  intro:["Go. And watch out for the mushrooms. Arlo never did."],
   done:["Zzz... mmm... five gems... five...","(Arlo is fast asleep, glowing spores drifting around him. He won't wake up.)"],rw:{}},
- {t:'Wake the Keeper',g:'arlo',type:'bless',n:3,isl:4,desc:'Touch 3 spirit pools on Shroomlight Hollow to clear the spores.',
+ {t:'Wake the Keeper',g:'arlo',type:'bless',n:3,isl:4,fx:'wake',desc:'Touch 3 spirit pools on Shroomlight Hollow to clear the spores.',
   intro:["(The spores around Arlo pulse with the same light as the spirit pools nearby. Maybe the pools can clear them.)"],
-  done:["Gah! Who... you! Gil's new apprentice?","How long was I out? A YEAR? Those mushrooms have a lot to answer for.","Four gems? Incredible. The last is inside the Old One, deep below us.","(Journal page added.)"],rw:{$:5000,page:4}},
+  done:["Gah! Who... you! Gil's apprentice?","How long was I out? A YEAR? Those mushrooms have a lot to answer for.","Four gems in the lantern? Incredible. The last is inside the Old One, deep below us.","(Journal page added.)"],rw:{$:4000,page:4}},
  {t:"Lou's Collateral",g:'arlo',to:'lou',type:'talk',n:1,desc:"Sail back to Blossom Cove and get Arlo's Abyssal Lures back from Lucky Lou.",
   intro:["Only Abyssal Lures can pull the Old One up, and I pawned mine to Lucky Lou to pay for the trip.","Go get them back. Tell him Arlo says the house owes him one."],
-  done:["Arlo's alive?! The house owes him, does it? Ha. Fine, fine.","Five Abyssal Lures. Tell that old crab he still owes me a game of cards."],rw:{b:[3,5]}},
- {t:'The Old One',g:'lou',to:'arlo',type:'catch',n:1,fish:'The Old One',desc:'Equip the Abyssal Lures in your Bag and catch The Old One at Shroomlight Hollow.',
-  intro:["Now go get that fish. Equip the lures in your Bag and fish the deep water at Shroomlight Hollow."],
-  done:["You... you actually landed it! And look, the Shadow Gem, right there in its glowing mouth!","We'll let the old fish go. It was only ever guarding the gem.","(Journal page added.) Five gems. Let's go light that lantern."],rw:{$:50000,item:'Shadow Gem',page:5}},
- {t:'Light the Lantern',g:'arlo',to:'gil',type:'visit',isl:0,desc:'Sail home to Blossom Cove and bring the five Tide Gems to Gil.',
-  intro:["Sail home. Gil will want to see this with his own eyes."],
-  done:["Arlo! You old crab! And the apprentice, with all five gems!","Place them in the lantern... there. Look at that light across the water!","The sea is safe again, keeper. Yes, keeper. The job's yours now."],rw:{$:100000}},
+  done:["Arlo's alive?! Ha. Fine, fine. After what I did with that chart, it's the least I can do.","Five Abyssal Lures. And keeper? Morwen bought a pile of lures too. She's at the Hollow, fishing for it right now."],rw:{b:[3,5]}},
+ {t:'The Angler\'s Duel',g:'lou',to:'arlo',type:'catch',n:1,isl:4,minR:4,desc:'Beat Morwen to the deep water. Land a Legendary or better at Shroomlight Hollow.',
+  intro:["Morwen's crew is spooking the whole Hollow. Show them who fishes these waters.","Land a Legendary or better at Shroomlight Hollow. That'll get her attention."],
+  done:["A Legendary! Morwen saw that from her deck and went white as a sail.","She's still out there, but the Old One won't come to her now. It knows a real keeper when it smells one."],rw:{$:5000}},
+ {t:'The Old One',g:'arlo',type:'catch',n:1,fish:'The Old One',fx:'oldone',desc:'Equip the Abyssal Lures in your Bag and catch The Old One at Shroomlight Hollow.',
+  intro:["Now go get that fish. Equip the lures in your Bag and fish the deep water here."],
+  done:["You landed it! And you let it go. Good. It was only ever guarding the gem.","(Journal page added.) Five gems. Let's go light that lantern."],rw:{$:8000,item:'Shadow Gem',page:5}},
+ {t:'Light the Lantern',g:'arlo',to:'gil',type:'act',n:1,isl:0,at:'lantern',sc:'finale',lg:['Bloom','Reef','Flame','Frost','Shadow'],btn:'Place',hint:'Place the Shadow Gem',desc:'Sail home to Blossom Cove and place the Shadow Gem in the Tide Lantern. Then tell Gil.',
+  intro:["Sail home. Gil will want to see this with his own eyes. So will I."],
+  done:["Arlo! You old crab! And the apprentice, with all five gems!","Look at that light across the water. The sea is safe again, keeper.","Yes, keeper. The job's yours now. One more thing: Brine looked like he wanted a word."],rw:{$:15000}},
+ {t:'The Black Gull',g:'gil',to:'brine',type:'talk',n:1,desc:'Talk to Captain Brine about his sister.',
+  intro:["Go on. Brine's waiting at the shipyard."],
+  done:["You saw her sails turn white? First time in twenty years. Morwen came ashore last night.","She says thank you. And sorry. Mostly sorry. She's fishing honest now, off Neon Reef.","Here. Every keeper needs a nest egg."],rw:{$:10000}},
  {t:'Master Angler',g:'gil',type:'dex',n:40,desc:'Fill all 40 slots in the Fishdex.',
   intro:["One more thing, if you're up for it. Fill every page of the Fishdex. All 40. No keeper has ever done it."],
-  done:["Every fish in every sea. You're a true Master Angler.","The ocean is yours, keeper."],rw:{$:250000}}];
+  done:["Every fish in every sea. You're a true Master Angler.","The ocean is yours, keeper."],rw:{$:50000}}];
+
 
 /* ================= UTIL ================= */
 const pickW=w=>{let s=w.reduce((a,b)=>a+b,0)*Math.random();for(let i=0;i<w.length;i++){s-=w[i];if(s<0)return i}return w.length-1};
@@ -624,81 +576,40 @@ const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const dk=(a,t)=>mix(a,'#000000',t);
 const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
-const odds=L=>{const w=RAR.map((r,i)=>r.w*(1+L)**(i*.6));const s=w.reduce((a,b)=>a+b,0);return w.map(x=>x/s)};
+const odds=L=>{const w=RAR.map((r,i)=>r.w*(1+L)**(i*.45));const s=w.reduce((a,b)=>a+b,0);return w.map(x=>x/s)};
 const fd=c=>ISL[c.i].f[c.f];
 
 /* ================= SPRITES ================= */
-/* ================= SPRITES: smooth, shaded fish art drawn from each fish's shape and colors ================= */
 const EYE={fish:[3,4],round:[3,4],long:[2,5],ray:[4,4],whale:[3,6],squid:[9,4]};
-const FSHAPE=(sh,cy)=>(X,Y)=>{
-  if(sh=='fish'){if(((X-8)/7)**2+((Y-cy)/4)**2<=1)return 1;if(X>14&&X<20&&Math.abs(Y-cy)<=(X-14)*.85)return 2;if(X>5&&X<10&&Y<cy-3.2&&Y>cy-5.2+(X-5)*.25)return 2;return 0}
-  if(sh=='round'){if(((X-8)/6.2)**2+((Y-cy)/5)**2<=1)return 1;if(X>13.5&&X<18&&Math.abs(Y-cy)<=(X-13.5)*.9)return 2;return 0}
-  if(sh=='long'){if(((X-9)/9)**2+((Y-cy)/2.4)**2<=1)return 1;if(X>17&&X<20&&Math.abs(Y-cy)<=(X-17)*1.2)return 2;return 0}
-  if(sh=='ray'){if(Math.abs(X-8)/7.5+Math.abs(Y-cy)/5.5<=1)return 1;if(X>15&&X<20&&Math.abs(Y-cy)<.6)return 2;return 0}
-  if(sh=='whale'){if(((X-8)/8)**2+((Y-cy-.5)/(Y<cy?3.6:4.2))**2<=1)return 1;if(X>15&&X<19.6&&Math.abs(Y-(cy-1-(X-15)*.6))<=(X-15)*.5+.5)return 2;return 0}
-  if(sh=='squid'){if(X>7&&((X-13)/6.5)**2+((Y-cy)/3.2)**2<=1)return 1;if(X>=18&&X<20&&Math.abs(Y-cy)<=(20-X)*1.6+.4)return 1;
-    if(X<8.5&&X>0)for(const k of[-2.6,-.9,.9,2.6])if(Math.abs(Y-(cy+k*(.5+(8.5-X)/8)+Math.sin(X*1.3+k)*.6))<.55)return 2;return 0}
-  return 0};
-const h2r=h=>{h=h.replace('#','');if(h.length==3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
-const hsl2r=(H,S,L)=>{S/=100;L/=100;const k=n=>(n+H/30)%12,a=S*Math.min(L,1-L),f=n=>L-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return[f(0)*255,f(8)*255,f(4)*255]};
-function fishCanvas(d,sil){const S=5,W=20*S,H=12*S,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),id=x.createImageData(W,H),D=id.data;
-  const sh=d[2],pat=d[6],cy=5.5,ins=FSHAPE(sh,cy),B=h2r(d[3]),Be=h2r(d[4]),A=h2r(d[5]),Fn=h2r(dk(d[3],.2)),[ex,ey]=EYE[sh],EX=ex+1,EY=ey+.5;
-  const col=(X,Y)=>{const k=ins(X,Y);if(!k)return null;if(sil)return[12,14,22];
-    let r;const t=Math.min(1,Math.max(0,(Y-cy-.2)/1.6));r=[B[0]+(Be[0]-B[0])*t,B[1]+(Be[1]-B[1])*t,B[2]+(Be[2]-B[2])*t];
-    if(pat=='rainbow')r=hsl2r((X*22+Y*6)%360,90,62);
-    else if(k==2)r=Fn.slice();
-    else if(pat=='stripe'&&X>3.5&&((X-1)%4+4)%4<1.1)r=A.slice();
-    else if(pat=='spot'){const cx=Math.floor(X),cyy=Math.floor(Y);if((cx*7+cyy*13)%9==0&&Math.hypot(X-cx-.5,Y-cyy-.5)<.48)r=A.slice()}
-    const e=.4;if(!ins(X-e,Y)||!ins(X+e,Y)||!ins(X,Y-e)||!ins(X,Y+e))return[r[0]*.38,r[1]*.38,r[2]*.42];
-    const sh2=1.14-.26*(Y/12)+(k==1&&Y<cy-1&&Y>cy-2.4&&X>5&&X<12?.08:0);return[r[0]*sh2,r[1]*sh2,r[2]*sh2]};
-  for(let j=0;j<H;j++)for(let i=0;i<W;i++){let R=0,G=0,Bl=0,n=0;
-    for(let sy=0;sy<2;sy++)for(let sx=0;sx<2;sx++){const X=(i+(sx+.5)/2)/S,Y=(j+(sy+.5)/2)/S;let r=col(X,Y);if(!r)continue;
-      if(!sil){const de=Math.hypot(X-EX,Y-EY);if(de<.95)r=de>.78?[25,20,30]:Math.hypot(X-EX-.28,Y-EY)<.42?[16,14,20]:[255,255,255];if(Math.hypot(X-EX-.1,Y-EY+.22)<.16)r=[255,255,255]}
-      R+=r[0];G+=r[1];Bl+=r[2];n++}
-    if(!n)continue;const o=(j*W+i)*4;D[o]=R/n;D[o+1]=G/n;D[o+2]=Bl/n;D[o+3]=n*63.75}
-  x.putImageData(id,0,0);return c}
-function grid(d){return{fish:d}}
-function toCanvas(g,sil){if(g&&g.fish)return fishCanvas(g.fish,sil);const S=5,c=document.createElement('canvas');c.width=20*S;c.height=12*S;const x=c.getContext('2d');
-  g.forEach((row,y)=>row.forEach((col,xx)=>{if(col){x.fillStyle=sil?'#0c0e16':col;x.fillRect(xx*S,y*S,S,S)}}));return c}
-
+function grid(d){
+  const sh=d[2],body=d[3],belly=d[4],acc=d[5],pat=d[6],cy=5.5,g=[];
+  const ins=(x,y)=>{const X=x+.5,Y=y+.5;
+    if(sh=='fish'){if(((X-8)/7)**2+((Y-cy)/4)**2<=1)return 1;if(X>14&&X<20&&Math.abs(Y-cy)<=(X-14)*.85)return 2;return 0}
+    if(sh=='round'){if(((X-8)/6.2)**2+((Y-cy)/5)**2<=1)return 1;if(X>13.5&&X<18&&Math.abs(Y-cy)<=(X-13.5)*.9)return 2;return 0}
+    if(sh=='long'){if(((X-9)/9)**2+((Y-cy)/2.4)**2<=1)return 1;if(X>17&&X<20&&Math.abs(Y-cy)<=(X-17)*1.2)return 2;return 0}
+    if(sh=='ray'){if(Math.abs(X-8)/7.5+Math.abs(Y-cy)/5.5<=1)return 1;if(X>15&&X<20&&Math.abs(Y-cy)<.6)return 2;return 0}
+    if(sh=='whale'){if(((X-8)/8)**2+((Y-cy-.5)/(Y<cy?3.6:4.2))**2<=1)return 1;if(X>15&&X<19.6&&Math.abs(Y-(cy-1-(X-15)*.6))<=(X-15)*.5+.5)return 2;return 0}
+    if(sh=='squid'){if(X>7&&((X-13)/6.5)**2+((Y-cy)/3.2)**2<=1)return 1;if(X>=18&&X<20&&Math.abs(Y-cy)<=(20-X)*1.6+.4)return 1;
+      if(X<8.5&&X>0)for(const k of[-2.6,-.9,.9,2.6])if(Math.abs(Y-(cy+k*(.5+(8.5-X)/8)+Math.sin(X*1.3+k)*.6))<.55)return 2;return 0}
+    return 0};
+  for(let y=0;y<12;y++){const row=[];for(let x=0;x<20;x++){const k=ins(x,y);if(!k){row.push(null);continue}
+    const edge=!ins(x-1,y)||!ins(x+1,y)||!ins(x,y-1)||!ins(x,y+1);
+    let c=y+.5>cy+1?belly:body;
+    if(pat=='stripe'&&k==1&&x%4==1&&x>3)c=acc;
+    if(pat=='spot'&&k==1&&(x*7+y*13)%9==0)c=acc;
+    if(pat=='rainbow')c=`hsl(${(x*22+y*6)%360} 90% 62%)`;
+    if(k==2&&pat!='rainbow')c=dk(body,.2);
+    if(edge)c=c[0]=='#'?dk(c,.45):'#2a1a3a';
+    row.push(c)}g.push(row)}
+  const[ex,ey]=EYE[sh];if(g[ey][ex]){g[ey][ex]='#ffffff';if(g[ey][ex+1])g[ey][ex+1]='#111111'}
+  return g}
+function toCanvas(g,sil){const c=document.createElement('canvas');c.width=20;c.height=12;const x=c.getContext('2d');
+  g.forEach((row,y)=>row.forEach((col,xx)=>{if(col){x.fillStyle=sil?'#07050b':col;x.fillRect(xx,y,1,1)}}));return c}
 const asc=(rows,map)=>rows.map(r=>[...r].map(ch=>map[ch]||null));
 const BOOT=['......XXXX..........','......XooX..........','......XooX..........','......XooX..........','......XooX..........','......XooX..........','......XoooXXXXX.....','......XoooooooooX...','......XooooooooooX..','......XXXXXXXXXXXX..','.......w.....w......','........w...........'];
 const BOTTLE=['....................','........XX..........','.......XccX.........','.......XggX.........','......XggggX........','.....XgggpggX.......','.....XggpppgX.......','.....XgggpggX.......','.....XggggggX.......','.....XggggggX.......','......XXXXXX........','....................'];
 const CHEST=['...XXXXXXXXXXXXXX...','..XwwwwwwwwwwwwwwX..','..XwmwwwwwwwwwwmwX..','..XmmmmmmmmmmmmmmX..','..XwmwwwwggwwwwmwX..','..XwmwwwwggwwwwmwX..','..XwmwwwwwwwwwwmwX..','..XwmwwwwwwwwwwmwX..','..XmmmmmmmmmmmmmmX..','...XXXXXXXXXXXXXX...','....................','....................'];
-/* ===== smooth item icons and treasure art ===== */
-const SVGI=x=>'data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>"+x+"</svg>");
-const IURL={
- cash:SVGI("<circle cx='16' cy='16' r='13' fill='#ffc857'/><circle cx='16' cy='16' r='9.6' fill='none' stroke='#e39a1c' stroke-width='2'/><path d='M19.3 12.4c-.6-1.1-1.9-1.8-3.4-1.8-2 0-3.3 1-3.3 2.4 0 3.3 7 1.9 7 5.4 0 1.5-1.4 2.6-3.6 2.6-1.6 0-3-.7-3.6-2M16 9v1.7M16 21.2V23' stroke='#a8650a' stroke-width='2' fill='none' stroke-linecap='round'/>"),
- charm:SVGI("<path d='M16 17c3-6 9-6 9-1.5S19 20 16 17zM16 17c-3-6-9-6-9-1.5S13 20 16 17zM16 17c6-3 6-9 1.5-9S13 14 16 17zM16 17c-6 3-6 9-1.5 9S19 20 16 17z' fill='#3fb35a' stroke='#1f6a32' stroke-width='1.2'/><path d='M16 17c2 4 3 7 6 9' stroke='#1f6a32' stroke-width='2' fill='none' stroke-linecap='round'/><circle cx='16' cy='17' r='2' fill='#8ae06a'/>"),
- line:SVGI("<rect x='7' y='6' width='18' height='4' rx='2' fill='#8a5a30'/><rect x='7' y='22' width='18' height='4' rx='2' fill='#8a5a30'/><rect x='9' y='10' width='14' height='12' fill='#e8ecf2'/><path d='M9 12.5h14M9 15h14M9 17.5h14M9 20h14' stroke='#aab3c2' stroke-width='1'/><path d='M23 15c4 0 4 6 1 9' stroke='#e8ecf2' stroke-width='1.2' fill='none'/>"),
- ghook:SVGI("<path d='M17 4v15a5 5 0 0 1-10 0v-3l3 3' stroke='#e8a820' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='17' cy='5' r='2.4' fill='none' stroke='#fff3a8' stroke-width='1.6'/><path d='M22 9l2-2M24 13h3M22 17l2 2' stroke='#ffe066' stroke-width='1.6' stroke-linecap='round'/>"),
- sonar:SVGI("<circle cx='16' cy='16' r='12.5' fill='#123a34' stroke='#2a5a50' stroke-width='2'/><circle cx='16' cy='16' r='8' fill='none' stroke='#4affb0' stroke-opacity='.45'/><circle cx='16' cy='16' r='4' fill='none' stroke='#4affb0' stroke-opacity='.6'/><path d='M16 16L25 10' stroke='#4affb0' stroke-width='1.6'/><circle cx='21' cy='20' r='1.8' fill='#ffffff'/>"),
- magnet:SVGI("<path d='M8 6v10a8 8 0 0 0 16 0V6h-5v10a3 3 0 0 1-6 0V6z' fill='#e0413a' stroke='#8a1a14' stroke-width='1.2' stroke-linejoin='round'/><rect x='8' y='5' width='5' height='4' fill='#d8dde6'/><rect x='19' y='5' width='5' height='4' fill='#d8dde6'/>"),
- shine:SVGI("<ellipse cx='13' cy='17' rx='6.5' ry='4.5' transform='rotate(-25 13 17)' fill='#ff6fb0' stroke='#b02a6a' stroke-width='1.2'/><circle cx='10' cy='16' r='1.3' fill='#fff'/><path d='M18 21l4 4-2 2' stroke='#c8ccd4' stroke-width='1.6' fill='none' stroke-linecap='round'/><path d='M24 4l1.2 3.3L28.5 8.5l-3.3 1.2L24 13l-1.2-3.3L19.5 8.5l3.3-1.2z' fill='#ffe066'/>"),
- map:SVGI("<path d='M5 8l7-3 8 3 7-3v19l-7 3-8-3-7 3z' fill='#f4dcaa' stroke='#a8763a' stroke-width='1.2' stroke-linejoin='round'/><path d='M12 5v19M20 8v19' stroke='#d8b47a'/><path d='M8 20c3-1 4-5 7-5s4 3 6 1' stroke='#9a7a5a' stroke-width='1.2' stroke-dasharray='2 2' fill='none'/><path d='M20 12l4 4M24 12l-4 4' stroke='#d8342a' stroke-width='2.2' stroke-linecap='round'/>"),
- boots:SVGI("<path d='M9 5h8v12l7 2c2 .6 3 2 3 4v3H9z' fill='#3a6ed8' stroke='#1d3c80' stroke-width='1.2' stroke-linejoin='round'/><rect x='9' y='24' width='18' height='3' rx='1.2' fill='#2a1a10'/><path d='M4 10h4M3 14h5M5 18h3' stroke='#ffffff' stroke-width='1.6' stroke-linecap='round'/>"),
- bait:SVGI("<path d='M6 22c3-6 6 2 9-4s6 0 8-5 3-4 3-4' stroke='#e88a9a' stroke-width='4' fill='none' stroke-linecap='round'/><path d='M6 22c3-6 6 2 9-4s6 0 8-5 3-4 3-4' stroke='#ffc0cc' stroke-width='1.2' fill='none' stroke-linecap='round' stroke-dasharray='1 3'/><circle cx='25.6' cy='9.2' r='.9' fill='#3a1a20'/>")};
-/* treasure art on a 100x60 canvas: boot, bottle and chests (closed or open) */
-function artCan(fn){const c=document.createElement('canvas');c.width=100;c.height=60;const x=c.getContext('2d');x.lineJoin='round';x.lineCap='round';fn(x);return c}
-function chestArt(col,open){const[w,m,g]=col;return artCan(x=>{const O='#1a1010',L=mix(w,'#ffffff',.22),D=dk(w,.25);
-  x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(50,56,34,4,0,0,7);x.fill();
-  if(open){x.fillStyle=dk(w,.35);x.strokeStyle=O;x.lineWidth=2;x.beginPath();x.moveTo(20,26);x.lineTo(24,6);x.quadraticCurveTo(50,-3,76,6);x.lineTo(80,26);x.closePath();x.fill();x.stroke();
-    x.fillStyle='#2a1a10';x.fillRect(20,24,60,8);const gl=x.createRadialGradient(50,26,2,50,26,30);gl.addColorStop(0,'rgba(255,230,120,.95)');gl.addColorStop(1,'rgba(255,200,60,0)');x.fillStyle=gl;x.fillRect(10,4,80,30);
-    for(let k=0;k<9;k++){x.fillStyle=k%3?'#ffd23f':'#fff3a8';x.strokeStyle='#b0700a';x.lineWidth=1;x.beginPath();x.ellipse(26+k*6,28-Math.sin(k*1.3)*2,4,2.4,0,0,7);x.fill();x.stroke()}}
-  const gb=x.createLinearGradient(0,28,0,56);gb.addColorStop(0,L);gb.addColorStop(1,D);x.fillStyle=gb;x.strokeStyle=O;x.lineWidth=2.2;rrect(x,18,28,64,27,4);x.fill();x.stroke();
-  x.strokeStyle=dk(w,.35);x.lineWidth=1;for(const y of[37,46]){x.beginPath();x.moveTo(20,y);x.lineTo(80,y);x.stroke()}
-  x.fillStyle=m;x.strokeStyle=O;x.lineWidth=1.4;for(const bx of[24,71]){rrect(x,bx,28,5,27,1.2);x.fill();x.stroke()}
-  if(!open){const gl=x.createLinearGradient(0,10,0,30);gl.addColorStop(0,mix(w,'#ffffff',.35));gl.addColorStop(1,w);x.fillStyle=gl;x.strokeStyle=O;x.lineWidth=2.2;x.beginPath();x.moveTo(18,30);x.lineTo(18,20);x.quadraticCurveTo(50,2,82,20);x.lineTo(82,30);x.closePath();x.fill();x.stroke();
-    x.fillStyle=m;x.lineWidth=1.4;x.beginPath();x.moveTo(24,30);x.lineTo(24,15.6);x.lineTo(29,13.4);x.lineTo(29,30);x.closePath();x.fill();x.stroke();x.beginPath();x.moveTo(71,30);x.lineTo(71,13.4);x.lineTo(76,15.6);x.lineTo(76,30);x.closePath();x.fill();x.stroke()}
-  x.fillStyle=m;x.strokeStyle=O;x.lineWidth=1.6;rrect(x,44,24,12,13,2.5);x.fill();x.stroke();x.fillStyle=g;x.beginPath();x.arc(50,30,3,0,7);x.fill();x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc(49,29,1,0,7);x.fill()})}
-const bootArt=()=>artCan(x=>{x.strokeStyle='#2a160a';x.lineWidth=2.2;const g=x.createLinearGradient(0,4,0,50);g.addColorStop(0,'#a8703c');g.addColorStop(1,'#6a4020');x.fillStyle=g;
-  x.beginPath();x.moveTo(34,4);x.lineTo(52,4);x.lineTo(52,32);x.lineTo(76,36);x.quadraticCurveTo(84,38,84,46);x.lineTo(84,50);x.lineTo(32,50);x.closePath();x.fill();x.stroke();
-  x.fillStyle='#3a2414';x.fillRect(32,46,52,5);x.fillStyle='#7ac8ff';for(const[a,b]of[[40,54],[56,57],[70,55]]){x.beginPath();x.ellipse(a,b,1.6,2.4,0,0,7);x.fill()}});
-const bottleArt=()=>artCan(x=>{x.save();x.translate(50,30);x.rotate(-.35);x.strokeStyle='#1a3a2a';x.lineWidth=2;const g=x.createLinearGradient(0,-14,0,14);g.addColorStop(0,'rgba(140,240,190,.95)');g.addColorStop(1,'rgba(60,160,110,.95)');x.fillStyle=g;
-  x.beginPath();x.moveTo(-26,-11);x.lineTo(14,-11);x.quadraticCurveTo(20,-11,22,-5);x.lineTo(30,-4);x.lineTo(30,4);x.lineTo(22,5);x.quadraticCurveTo(20,11,14,11);x.lineTo(-26,11);x.quadraticCurveTo(-31,0,-26,-11);x.closePath();x.fill();x.stroke();
-  x.fillStyle='#c8a070';x.fillRect(30,-3.5,6,7);x.fillStyle='#f6ecd0';x.fillRect(-18,-5,26,10);x.strokeStyle='#b0956a';x.lineWidth=1;x.strokeRect(-18,-5,26,10);x.fillStyle='rgba(255,255,255,.5)';x.fillRect(-22,-8,30,2.4);x.restore()});
-
-const TSPR=TRE.map(t=>t.k=='boot'?bootArt():t.k=='bottle'?bottleArt():chestArt(t.c,0));
+const TSPR=TRE.map(t=>t.k=='boot'?toCanvas(asc(BOOT,{X:'#3a2414',o:'#8a5a30',w:'#7ac8ff'})):t.k=='bottle'?toCanvas(asc(BOTTLE,{X:'#1a3a2a',c:'#c8a070',g:'#6ad8a0',p:'#f2e8c8'})):toCanvas(asc(CHEST,{X:'#1a1010',w:t.c[0],m:t.c[1],g:t.c[2]})));
 const TURI=TSPR.map(c=>c.toDataURL());
 const SPR={},URI={};
 const spr=(i,f)=>SPR[i+'-'+f]||(SPR[i+'-'+f]=toCanvas(grid(ISL[i].f[f])));
@@ -709,7 +620,7 @@ SYM.push(TURI[0]);
 /* ================= STATE ================= */
 const KEY='reel-fortune-3d-v1';
 let S,G={ph:'idle',t:0,flash:0,red:0},M=null,MT='bag',D=null,busy=false,lastSlot=[4,4,4],slotNote='Pick a bet and pull the lever.',crateNote='',fading=false,started=false;
-function fresh(){return{v:1,story:2,money:20,isl:0,boat:0,rod:0,tk:0,bait:[0,0,0,0],baitSel:0,inv:{},chests:[],buf:{},boots:false,dig:null,bag:[],dex:{},st:{c:0,e:0,best:null,tr:0},q:0,qs:'offer',qp:{n:0},pages:[],uid:0,mute:false,px:null,py:null}}
+function fresh(){return{v:1,story:3,money:20,isl:0,boat:0,rod:0,tk:0,bait:[0,0,0,0],baitSel:0,inv:{},chests:[],buf:{},boots:false,dig:null,bag:[],dex:{},st:{c:0,e:0,best:null,tr:0},q:0,qs:'offer',qp:{n:0},pages:[],uid:0,mute:false,px:null,py:null}}
 function save(){if(!S)return;S.px=P.x;S.py=P.z;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');return j&&j.v===1?j:null}catch(e){return null}}
 const cap=()=>TACKLE[S.tk][1];
@@ -859,12 +770,9 @@ const texStripe=c=>TEXC['t'+c]||(TEXC['t'+c]=ptex(12,4,x=>{for(let k=0;k<12;k++)
 const tmat=t=>new T3.MeshPhongMaterial({map:t,shininess:8,specular:0x0d0d0d});
 const ROUND=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.45,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return new T3.CanvasTexture(c)})();
 const STAR=ptex(9,9,x=>{pp(x,'#ffffff',4,0,1,9);pp(x,'#ffffff',0,4,9,1);pp(x,'#ffffff',3,3,3,3)});
-const mkTex=col=>{const c=document.createElement('canvas');c.width=64;c.height=112;const x=c.getContext('2d');x.lineJoin='round';
-  const pill=(y0,y1,w)=>{x.beginPath();x.moveTo(32-w,y0+w);x.arc(32,y0+w,w,Math.PI,0);x.lineTo(32+w*.7,y1);x.arc(32,y1,w*.7,0,Math.PI);x.closePath()};
-  x.fillStyle='rgba(10,16,26,.85)';pill(4,66,18);x.fill();x.beginPath();x.arc(32,92,16,0,7);x.fill();x.fillStyle=col;pill(9,64,13);x.fill();x.beginPath();x.arc(32,92,11,0,7);x.fill();
-  x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.ellipse(27,24,4,9,-.2,0,7);x.fill();const t=new T3.CanvasTexture(c);t.minFilter=T3.LinearFilter;return t};
+const mkTex=col=>ptex(8,14,x=>{pp(x,OUT,2,0,4,9);pp(x,OUT,2,10,4,4);pp(x,col,3,1,2,7);pp(x,col,3,11,2,2);pp(x,'#ffffff',3,1,1,2)});
 const MK={y:new T3.SpriteMaterial({map:mkTex('#ffd23f'),depthTest:false}),g:new T3.SpriteMaterial({map:mkTex('#6cdc4a'),depthTest:false})};
-const FTX={};const ftex=(k,c)=>FTX[k]||(FTX[k]=(()=>{const t=new T3.CanvasTexture(c);t.magFilter=T3.LinearFilter;t.minFilter=T3.LinearFilter;return t})());
+const FTX={};const ftex=(k,c)=>FTX[k]||(FTX[k]=(()=>{const t=new T3.CanvasTexture(c);t.magFilter=T3.NearestFilter;t.minFilter=T3.NearestFilter;return t})());
 const SYMC=RAR.map((r,i)=>toCanvas(grid(['',i,'fish',r.c,mix(r.c,'#ffffff',.5),dk(r.c,.4),i>=3?'stripe':'none',1])));
 
 /* ================= ENVIRONMENTS ================= */
@@ -1318,7 +1226,7 @@ function buildIsland3D(W){const i=W.i,I=ISL[i],C=I.pal,grp=new T3.Group(),rnd=rn
       const m=1+rk()*2|0;for(let j=0;j<m;j++){const sz=(.3+rk()*.65)*(j?.6:1),o=(rk()-.3)*1.1,ox=Math.cos(a)*o+(rk()-.5)*.8,oz=Math.sin(a)*o+(rk()-.5)*.8;
         B.add(GEO.dode,m4(x+ox,-.12+sz*.32,z+oz,rk()*3,rk()*3,rk()*3,sz,sz*(.6+rk()*.3),sz*(.8+rk()*.3)),rk()<.5?RC:dk(RC,.1),.1)}}
     for(const p of landSpots(W,5,i*7+3,6)){const sz=.4+p.R()*.4;B.add(GEO.dode,m4(p.x,p.y+sz*.2,p.z,p.R()*3,p.R()*3,0,sz,sz*.7,sz*.9),RC,.1);B.add(GEO.dode,m4(p.x+sz*.8,p.y+.05,p.z+sz*.3,p.R()*3,p.R()*3,0,sz*.45),dk(RC,.12),.1);W.props.push({x:p.x,z:p.z,r:sz*.8})}}
-  buildSky(W,grp);upgradeIsland(W,grp);
+  buildSky(W,grp);upgradeIsland(W,grp);storyProps(W,grp);
   grp.add(B.build(VCM,true,true),Bs.build(VCM,false,true));if(E.p.length)grp.add(E.build(VCB,false,false));if(Cr.p.length){const cm=Cr.build(VCC,true,false);cm.renderOrder=2;grp.add(cm)}
   for(const n of W.npcs){const ch=makeChar(Object.assign({},NPC[n.id].look,MODERN[n.id]));n.wx=n.tx+.5+Math.sin(n.face||0)*.1;n.wz=n.ty+.5+Math.cos(n.face||0)*.1;n.rot=n.face||0;ch.root.position.set(n.wx,.5,n.wz);grp.add(ch.root);n.ch=ch;n.ga=Math.random()*6;
     const mk=new T3.Sprite(MK.y);mk.scale.set(.3,.52,1);mk.renderOrder=10;grp.add(mk);n.mk=mk}
@@ -1404,10 +1312,10 @@ function cast(ov){if(S.bag.length>=cap()){msg('BAG FULL!<br>Sell fish at a marke
   const q=qCur();let trc=q&&S.qs=='active'&&q.type=='treasure'?.18:.045;if(use('magnet'))trc*=3;if(G.ice||BM.on)trc*=1.5;G.sonar=use('sonar');G.shineX=use('shine')?4:1;
   G.tr=G.lava?-1:Math.random()<trc?pickW(TRE.map(t=>t.w)):-1;
   if(G.tr<0){G.r=pickW(odds(L).map(x=>x*1000));const fs=ISL[S.isl].f.map((d,i)=>d[1]==G.r?i:-1).filter(i=>i>=0);G.fi=fs[Math.random()*fs.length|0]}
-  G.ph='cast';G.t=0;bp(320,.1,'triangle');setTimeout(()=>bp(200,.15,'triangle'),120);hud()}
+  {const q=qCur();if(q&&S.qs=='active'&&q.fish=='The Old One'&&S.isl==4&&G.bt==3&&G.tr<0&&!G.lava&&Math.random()<.15){G.r=5;G.fi=ISL[4].f.findIndex(f=>f[0]=='The Old One')}}G.ph='cast';G.t=0;bp(320,.1,'triangle');setTimeout(()=>bp(200,.15,'triangle'),120);hud()}
 function hook(){const tr=G.tr>=0,R=tr?{z:.26,s:1.05,h:2,c:'#e8b25a'}:RAR[G.r],B=S.buf||{},hb=B.hook>0,lb=B.line>0;if(hb)B.hook--;if(lb)B.line--;
   const bt=BAIT[G.bt||0],lv=2+(lb?1:0)+(!tr&&G.r>=3?1:0)+bt[4];
-  Object.assign(G,{ph:'reel',t:0,need:R.h,hits:0,lives:lv,maxL:lv,zw:Math.min(.62,R.z*RODS[S.rod][3]*bt[3]*(hb?1.3:1)),spd:R.s*RODS[S.rod][4],p:0,dir:1,zc:.5,zb:.5,
+  Object.assign(G,{ph:'reel',t:0,need:R.h,hits:0,lives:lv,maxL:lv,zw:Math.min(.5,R.z*RODS[S.rod][3]*bt[3]*(hb?1.25:1)),spd:R.s*RODS[S.rod][4],p:0,dir:1,zc:.5,zb:.5,
     drift:tr?0:Math.max(0,G.r-1)*.03,zcol:tr?'#e8b25a':R.c,icon:tr?TSPR[G.tr]:SYMC[G.r],perf:0});newZone();
   $('#fishui').hidden=false;bp(700,.08);splashAt(G.bx,G.bz,1);msg(tr?'Something heavy...':G.r>=3?'Something HUGE is pulling!':'Fish on!',G.zcol,1300);drawReelUI(0)}
 function newZone(){G.zb=G.zw/2+Math.random()*(1-G.zw);G.zc=G.zb}
@@ -1418,17 +1326,14 @@ function reelPress(){const lag=(TOUCH?.06:.03)*G.spd,pb=Math.max(0,Math.min(1,G.
     if(G.hits>=G.need){$('#fishui').hidden=true;return land()}newZone();G.spd*=1.06}
   else{G.lives--;G.red=1;shake=.1;bp(150,.18,'sawtooth');if(G.lives<=0)lose('SNAP!<br>It broke the line')}}
 const fcv=$('#fcv'),fxc=fcv.getContext('2d');fxc.imageSmoothingEnabled=false;
-function rrect(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-function drawReelUI(){const c=fxc,x0=26,w=144,y0=7,h=11;c.setTransform(4,0,0,4,0,0);c.clearRect(0,0,176,30);c.imageSmoothingEnabled=true;
-  c.drawImage(G.icon,1,6+Math.sin(clockT*14),21,12.6);
-  rrect(c,x0-1.6,y0-1.6,w+3.2,h+3.2,7);c.fillStyle='rgba(255,255,255,.2)';c.fill();
-  const gr=c.createLinearGradient(0,y0,0,y0+h);gr.addColorStop(0,'#223248');gr.addColorStop(1,'#0e1622');rrect(c,x0,y0,w,h,5.5);c.fillStyle=gr;c.fill();
-  c.save();rrect(c,x0,y0,w,h,5.5);c.clip();
-  const zx=x0+(G.zc-G.zw/2)*w,zw=Math.max(2,G.zw*w),zg=c.createLinearGradient(0,y0,0,y0+h);zg.addColorStop(0,mix(G.zcol,'#ffffff',.45));zg.addColorStop(1,G.zcol);rrect(c,zx,y0,zw,h,3.5);c.fillStyle=zg;c.fill();
-  const pw=Math.max(1.2,G.zw*.32*w);rrect(c,x0+G.zc*w-pw/2,y0+2.6,pw,h-5.2,2);c.fillStyle=mix(G.zcol,'#ffffff',.55+G.perf*.4);c.fill();c.restore();
-  const nx=x0+G.p*w;rrect(c,nx-1.7,y0-2.6,3.4,h+6,1.7);c.fillStyle='rgba(0,0,0,.4)';c.fill();rrect(c,nx-1.2,y0-3.2,2.4,h+6,1.2);c.fillStyle='#fff';c.fill();
-  for(let k=0;k<G.need;k++){c.beginPath();c.arc(x0+3+k*7.5,y0+h+6.2,2.5,0,7);c.fillStyle=k<G.hits?'#4fd88e':'rgba(255,255,255,.22)';c.fill()}
-  for(let k=0;k<G.maxL;k++){const hx=x0+w-3-k*8,hy=y0+h+6;c.fillStyle=k<G.lives?'#ff5a4a':'rgba(255,255,255,.22)';c.beginPath();c.moveTo(hx,hy+2.6);c.bezierCurveTo(hx-4.2,hy-.4,hx-2.2,hy-3.6,hx,hy-1.4);c.bezierCurveTo(hx+2.2,hy-3.6,hx+4.2,hy-.4,hx,hy+2.6);c.fill()}}
+function drawReelUI(){const c=fxc,x0=24,w=148,y0=6,h=12;c.clearRect(0,0,176,30);
+  c.drawImage(G.icon,1,7+Math.round(Math.sin(clockT*14)),20,12);
+  pp(c,OUT,x0-1,y0-1,w+2,h+2);for(let k=0;k<h;k++)pp(c,mix('#4a2a18','#2a1810',k/h),x0,y0+k,w,1);
+  const zx=Math.round(x0+(G.zc-G.zw/2)*w),zw=Math.max(2,Math.round(G.zw*w));pp(c,G.zcol,zx,y0,zw,h);pp(c,mix(G.zcol,'#ffffff',.5),zx,y0,zw,2);pp(c,dk(G.zcol,.35),zx,y0+h-1,zw,1);
+  const pw=Math.max(1,Math.round(G.zw*.32*w));pp(c,mix(G.zcol,'#ffffff',.35+G.perf*.5),Math.round(x0+G.zc*w-pw/2),y0+2,pw,h-3);
+  const nx=Math.round(x0+G.p*w);pp(c,OUT,nx-2,y0-4,4,h+8);pp(c,'#fff6d0',nx-1,y0-3,2,h+6);
+  for(let k=0;k<G.need;k++){pp(c,OUT,x0+k*9,y0+h+3,8,6);pp(c,k<G.hits?'#6cdc4a':'#5a3a24',x0+k*9+1,y0+h+4,6,4)}
+  for(let k=0;k<G.maxL;k++){const hx=x0+w-8-k*9;pp(c,OUT,hx,y0+h+3,8,6);pp(c,k<G.lives?'#e8382f':'#5a3a24',hx+1,y0+h+4,6,4)}}
 function land(){
   if(G.tr>=0){const T=TRE[G.tr],m=ISL[S.isl].m;let r;S.st.tr++;
     if(G.tr>=2){(S.chests||(S.chests=[])).push({id:nid(),t:G.tr-2,m});r={t:'Open it from your Bag (I), under Items.'}}
@@ -1803,7 +1708,7 @@ function qDone(q){if(!q)return false;
 function qProg(q){if(q.type=='rod')return[Math.min(S.rod,q.n),q.n];if(q.type=='visit')return[S.isl==q.isl?1:0,1];if(q.type=='dex')return[Object.keys(S.dex).length,q.n];return[Math.min(S.qp.n,q.n),q.n]}
 function qEvent(kind,d){const q=qCur();if(!q||S.qs!='active')return;const was=qDone(q);
   if(kind=='catch'&&q.type=='catch'&&(q.isl==null||d.i==q.isl)&&(q.minR==null||d.r>=q.minR)&&(!q.fish||d.name==q.fish)&&(!q.ice||d.ice)&&(!q.lava||d.lava)&&(!q.boat||d.boat))S.qp.n++;
-  if(['dig','islet','sailto','casino'].includes(kind)&&q.type==kind)S.qp.n++;if((kind=='shake'||kind=='bless')&&q.type==kind&&(q.isl==null||d.i==q.isl))S.qp.n++;
+  if(['dig','islet','sailto','casino','act'].includes(kind)&&q.type==kind)S.qp.n++;if((kind=='shake'||kind=='bless')&&q.type==kind&&(q.isl==null||d.i==q.isl))S.qp.n++;
   if(kind=='sell'&&q.type=='sell')S.qp.n+=d;
   if(kind=='treasure'&&q.type=='treasure'&&(q.isl==null||(d&&d.i==q.isl)))S.qp.n++;
   if(!was&&qDone(q)){setTimeout(()=>msg(`QUEST COMPLETE<br>Return to ${NPC[q.to||q.g].n}`,'#3ddc84',3000),kind=='catch'||kind=='treasure'||kind=='sailto'?3300:kind=='islet'||kind=='dig'?1800:0);tune([784,988,1175,1568])}
@@ -1830,11 +1735,12 @@ function portrait3D(key,look){if(PRT.cache[key])return PRT.cache[key];
   R3.setRenderTarget(PRT.rt);R3.setClearColor(0x000000,0);R3.clear();R3.render(PRT.scene,PRT.cam);const W=120,H=168,px=new Uint8Array(W*H*4);R3.readRenderTargetPixels(PRT.rt,0,0,W,H,px);
   R3.setRenderTarget(null);R3.setClearColor(cc,ca);R3.shadowMap.autoUpdate=se;PRT.scene.remove(ch.root);
   const big=document.createElement('canvas');big.width=W;big.height=H;const bx=big.getContext('2d'),id=bx.createImageData(W,H);for(let y=0;y<H;y++)id.data.set(px.subarray((H-1-y)*W*4,(H-y)*W*4),y*W*4);bx.putImageData(id,0,0);
-  return PRT.cache[key]=big}
+  const c=document.createElement('canvas');c.width=40;c.height=56;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(big,0,0,40,56);
+  return PRT.cache[key]=c}
 function sayLook(id){const N=NPC[id];if(N)return[id,Object.assign({},N.look,MODERN[id])];const col=(typeof MPP!='undefined'&&MPP.col)||'';return['me'+col,col&&col!=COLS[0]?lookFor(col):Object.assign({},PLOOK,PSTYLE)]}
 
 function say(id,lines,opts){D={id,lines,i:0,opts:opts||[],shown:0};const N=NPC[id];$('#dname').textContent=N?N.n:'';
-  {const[pk,pl]=sayLook(id),pc=portrait3D(pk,pl);pctx.clearRect(0,0,120,168);pctx.drawImage(pc,0,0)}$('#dlg').hidden=false;$('#hint').hidden=true;showLine()}
+  {const[pk,pl]=sayLook(id),pc=portrait3D(pk,pl);pctx.clearRect(0,0,40,56);pctx.drawImage(pc,0,0)}$('#dlg').hidden=false;$('#hint').hidden=true;showLine()}
 function showLine(){D.shown=0;D.full=D.lines[D.i];$('#dopts').innerHTML='';$('#dmore').hidden=false}
 function dlgTick(dt){if(!D)return;if(D.shown<D.full.length){D.shown=Math.min(D.full.length,D.shown+dt*70);$('#dtext').textContent=D.full.slice(0,Math.floor(D.shown));if(Math.floor(D.shown)%3==0)bp(500+Math.random()*120,.02,'square',.012)}
   else if(D.i==D.lines.length-1&&D.opts.length&&!$('#dopts').children.length){$('#dmore').hidden=true;$('#dopts').innerHTML=D.opts.map((o,k)=>`<button class="btn${o.t=='Bye'?' ghost':''}" data-o=${k}>${k+1}. ${o.t}</button>`).join('')}}
@@ -1850,14 +1756,14 @@ function roleOpts(id){const r=NPC[id].role,bye={t:'Bye'};
   if(r=='boats')return[{t:'Boats',f:()=>menu('boats')},bye];
   if(r=='casino')return[{t:'Play',f:()=>menu('casino')},bye];
   if(r=='mentor')return[{t:'Any tips?',f:()=>say(id,[TIPS[Math.random()*TIPS.length|0]],roleOpts(id))},bye];return[bye]}
-const TIPS=["The fish on your catch bar is tinted by rarity. Grey is common, pink is mythic. Hold to lift the green bar under it.","Cast into deep, dark water for a small luck bonus.","Shiny fish sell for five times the price. One in forty.","Each island's fish are worth more. Neon Reef pays triple, the Abyss pays 80 times.","Treasure only bites about one cast in twenty-five. Keep at it.","A bigger cooler from Rusty lets you carry more fish between islands."];
+const TIPS=["The fish on your catch bar is tinted by rarity. Grey is common, pink is mythic. Hold to lift the green bar under it.","Cast into deep, dark water for a small luck bonus.","Shiny fish sell for five times the price. One in forty.","Each island's fish are worth more. Neon Reef pays 2.5 times as much, Shroomlight Hollow 18 times.","Treasure only bites about one cast in twenty-five. Keep at it.","A bigger cooler from Rusty lets you carry more fish between islands."];
 function talk(id){const q=qCur(),lines=[];
   if(q&&S.qs=='active'&&q.type=='talk'&&(q.to||q.g)==id)S.qp.n=1;
   if(q){const to=q.to||q.g;
     if(S.qs=='active'&&to==id&&qDone(q)){lines.push(...q.done);reward(q);S.q++;S.qs='offer';const nq=qCur();if(nq&&nq.g==id){lines.push(...nq.intro);startQ(nq)}renderQuest();hud();save()}
     else if(S.qs=='offer'&&q.g==id){lines.push(...q.intro);startQ(q);save()}
     else if(S.qs=='active'&&to==id)lines.push('Still working on it? '+q.desc)}
-  if(!lines.length){const N=NPC[id];if(id=='arlo'&&S.q<18)lines.push(['Zzz... five gems... zzz...','(Arlo snores. Spores drift around his head.)','Mmm... not the mushrooms... zzz...'][Math.random()*3|0]);else lines.push(N.idle[Math.random()*N.idle.length|0])}
+  if(!lines.length){const N=NPC[id];if(id=='arlo'&&S.q<=QI('Wake the Keeper'))lines.push(['Zzz... five gems... zzz...','(Arlo snores. Spores drift around his head.)','Mmm... not the mushrooms... zzz...'][Math.random()*3|0]);else lines.push(N.idle[Math.random()*N.idle.length|0])}
   P.dir=P.dir;say(id,lines,roleOpts(id))}
 
 /* ================= HUD / MESSAGES ================= */
@@ -1983,12 +1889,12 @@ const IC={
  boots:[['.......ww','..bbb..w.','..bbb.w..','..bbb....','..bbbb...','..bbbbbb.','..bBBBBBb','..XXXXXXX','.........'],{b:'#3a6ed8',B:'#8ab8ff',X:'#2a1a10',w:'#ffffff'}],
  bait:[['.........','...ppp...','..p...p..','..p......','...pp....','.....p...','......p..','..ppp.p..','.........'],{p:'#e88a9a'}],
  cash:[['..XXXXX..','.XYYyyyX.','XYYyyyyoX','XYyyXyyoX','XyyyXyyoX','XyyyXyooX','XyyyyyooX','.XyoooOX.','..XXXXX..'],{X:'#5a3010',Y:'#fff3a8',y:'#ffd23f',o:'#d8901a',O:'#b0700a'}]};
-
+const IURL={};for(const k in IC)IURL[k]=icon(IC[k][0],IC[k][1]);
 const CHEST_N=['Wooden Chest','Iron Chest','Pirate Chest',"Kraken's Hoard"];
 const CHEST_OPEN=['...XXXXXXXXXXXXXX...','..XwwwwwwwwwwwwwwX..','..XmmmmmmmmmmmmmmX..','...XXXXXXXXXXXXXX...','..XyYyyyYyyyyYyyyX..','..XyyyYyyyyYyyyYyX..','..XmmmmmmmmmmmmmmX..','..XwmwwwwggwwwwmwX..','..XwmwwwwwwwwwwmwX..','..XmmmmmmmmmmmmmmX..','...XXXXXXXXXXXXXX...','....................'];
-const chestCan=(t,open)=>chestArt(TRE[t+2].c,open);
+const chestCan=(t,open)=>{const c=TRE[t+2].c;return toCanvas(asc(open?CHEST_OPEN:CHEST,{X:'#1a1010',w:c[0],m:c[1],g:c[2],y:'#ffd23f',Y:'#fff6b0'}))};
 function giveItem(k,n=1){S.inv=S.inv||{};S.inv[k]=(S.inv[k]||0)+n}
-function chestLoot(t,m){const L=[],R=Math.random,rg=[[40,120],[150,400],[600,1500],[4000,7000]][t],cash=Math.round((rg[0]+R()*(rg[1]-rg[0]))*m);S.money+=cash;L.push({cash});
+function chestLoot(t,m){const L=[],R=Math.random,rg=[[30,80],[100,250],[300,700],[1200,2500]][t],cash=Math.round((rg[0]+R()*(rg[1]-rg[0]))*m);S.money+=cash;L.push({cash});
   const pools=[['charm','line'],['charm','line','ghook','sonar','magnet'],['ghook','sonar','magnet','shine','charm','line'],['shine','ghook','magnet','sonar']],pool=pools[t];
   const n=[R()<.55?1:0,1,2,3][t];for(let k=0;k<n;k++){const it=pool[R()*pool.length|0];giveItem(it);L.push({item:it})}
   if(!S.boots&&!(S.inv&&S.inv.boots)&&R()<[0,0,.1,.45][t]){giveItem('boots');L.push({item:'boots'})}
@@ -1998,7 +1904,7 @@ function crateLoot(k){const ci=Math.min(S.boat,4),C=CRATES[k],L=[],r=pickW(C.o),
   const key=ci+'-'+f,e=S.dex[key]||(S.dex[key]={n:0,b:0});e.n++;e.b=Math.max(e.b,c.lb);L.push({fish:c});
   const ip=k?['ghook','sonar','magnet','shine','charm']:['charm','line','sonar'];if(Math.random()<(k?.6:.35)){const it=ip[Math.random()*ip.length|0];giveItem(it);L.push({item:it})}return{L,r}}
 const ccv=$('#ccv'),cctx=ccv.getContext('2d');cctx.imageSmoothingEnabled=false;
-function drawChest(cv2){cctx.clearRect(0,0,100,60);cctx.drawImage(cv2,0,0,100,60)}
+function drawChest(cv2){cctx.clearRect(0,0,20,12);cctx.drawImage(cv2,0,0)}
 function openChest(title,closedCv,openCv,lootFn,big){if(CH)return;CH={ready:false};const ui=$('#chestui');ui.hidden=false;$('#ctitle').textContent=title;$('#cloot').innerHTML='';$('#cok').hidden=true;
   const st=$('.cstage');st.classList.remove('open');st.classList.add('shake');drawChest(closedCv);[0,250,500,750].forEach((d,k)=>setTimeout(()=>bp(180+k*40,.08,'square',.04),d));
   setTimeout(()=>{st.classList.remove('shake');st.classList.add('open');drawChest(openCv);tune(big?FAN[4]:[523,659,784,1047]);const L=lootFn();
@@ -2024,7 +1930,7 @@ function placeDig(){if(digG){scene.remove(digG);digG=null}if(!S||!S.dig||S.dig.i
   g.position.set(S.dig.x,0,S.dig.z);scene.add(g);digG=g}
 function tickDig(dt){if(!digG)return;const b=digG.userData.beam;b.material.opacity=.22+Math.sin(clockT*3)*.12;b.rotation.y+=dt;if(Math.random()<dt*3)burst(S.dig.x,finalH(Wd,S.dig.x,S.dig.z)+.2,S.dig.z,'#ffd23f',1,1.5,1)}
 function digUp(){if(!S.dig)return;const x=S.dig.x,z=S.dig.z,y=finalH(Wd,x,z);for(let k=0;k<8;k++)setTimeout(()=>puff(x,y+.1,z,'#8a6a4a',.7,1,.8,1.5),k*60);[0,150,300].forEach(d=>setTimeout(()=>bp(140,.08,'triangle',.05),d));
-  if(S.dig.story){S.dig=null;placeDig();burst(x,y+.5,z,'#ffd23f',26,4,1.5);tune(FAN[4]);msg('YOU FOUND IT!<br>Something glowing in the dirt...','#ffd23f',2400);qEvent('dig');save();return}
+  if(S.dig.story){S.dig=null;placeDig();SCF.dig(x,z);return}
   S.dig=null;placeDig();const t=Math.random()<.2?3:2,m=ISL[S.isl].m;S.st.tr++;qEvent('treasure',{i:S.isl});
   setTimeout(()=>openChest(CHEST_N[t],chestCan(t,0),chestCan(t,1),()=>chestLoot(t,m),true),500)}
 function renderBuffs(){if(!S)return;const B=S.buf||{},chips=[];const nm={luck:'charm',line:'line',hook:'ghook',sonar:'sonar',magnet:'magnet',shine:'shine'};
@@ -2203,7 +2109,7 @@ function mpApply(m){const id=m.id;if(id==MP.id)return;
 
 /* ---------- other players' avatars ---------- */
 function nameTag(name,col){const c=document.createElement('canvas');c.width=256;c.height=60;const x=c.getContext('2d');
-  x.font="700 34px 'Fredoka', monospace";x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=8;x.strokeStyle=OUT;x.strokeText(name,128,26);x.fillStyle='#fff6e0';x.fillText(name,128,26);
+  x.font="700 34px 'Pixelify Sans', monospace";x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=8;x.strokeStyle=OUT;x.strokeText(name,128,26);x.fillStyle='#fff6e0';x.fillText(name,128,26);
   const w=Math.min(240,x.measureText(name).width);x.fillStyle=OUT;x.fillRect(128-w/2-2,47,w+4,9);x.fillStyle=col;x.fillRect(128-w/2,49,w,5);
   const t=new T3.CanvasTexture(c),s=new T3.Sprite(new T3.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.scale.set(1.9,.45,1);s.renderOrder=11;return s}
 function mpAvatar(id){const p=MP.info[id];if(!p)return null;const ch=makeChar(lookFor(p.col)),rod=new T3.Group();rod.position.set(0,ch.handY,0);ch.armR.add(rod);
@@ -2429,7 +2335,7 @@ function landIslet(l){if(fading||!BM.on)return;BM.park={isl:Wd.i,x:BM.x,z:BM.z,r
   msg(`${l.name.toUpperCase()}<br>${iltReady(l)?'Something is glinting on the shore...':'A quiet little island'}`,'#7ad7ff',2200)}
 function boardIslet(){const l=P.ilt;P.ilt=null;BM.on=true;BM.park=null;BM.x=boatG.position.x;BM.z=boatG.position.z;BM.v=0;BM.rot=Math.atan2(BM.x-l.x,BM.z-l.z);P.vx=P.vz=0;G.ph='idle';
   CAM.dist=Math.max(CAM.dist,14);CAM.pitch=Math.min(CAM.pitch,.6);bp(160,.3,'sawtooth',.03)}
-function openIslet(l){if(CH||(!iltReady(l)&&!qIslet(l)))return;const qi=qIslet(l);if(qi){setTimeout(()=>{msg('THE CONCH OF TIDES<br>It hums softly in your hands','#7ad7ff',2600);qEvent('islet')},1600)}(S.iltT||(S.iltT={}))[iltKey(l)]=Date.now()+15*60e3;l.chest.visible=false;burst(l.cx,.9,l.cz,'#ffd23f',14,2.5,1);
+function openIslet(l){if(CH||(!iltReady(l)&&!qIslet(l)))return;const qi=qIslet(l);if(qi){SCF.islet(l);return}(S.iltT||(S.iltT={}))[iltKey(l)]=Date.now()+15*60e3;l.chest.visible=false;burst(l.cx,.9,l.cz,'#ffd23f',14,2.5,1);
   const t=Math.random()<.3?1:0;P.rot=Math.atan2(l.cx-P.x,l.cz-P.z);openChest(CHEST_N[t],chestCan(t,0),chestCan(t,1),()=>chestLoot(t,ISL[Wd.i].m),t>0);save()}
 function updateIslet(dt){const l=P.ilt,can=started&&!D&&!M&&!fading&&!fishing()&&!CH&&!svOpen();let ix=0,iz=0;
   if(can){const f=(KEYS.KeyW?1:0)-(KEYS.KeyS?1:0)-JOY.y,r=(KEYS.KeyD?1:0)-(KEYS.KeyA?1:0)+JOY.x,jm=Math.min(1,Math.hypot(f,r));if(jm>.14){const sy=Math.sin(CAM.yaw),cy=Math.cos(CAM.yaw);ix=-sy*f+cy*r;iz=-cy*f-sy*r;const q=Math.hypot(ix,iz);ix=ix/q*jm;iz=iz/q*jm}}
@@ -2535,7 +2441,8 @@ function upgradeIsland(W,grp){const i=W.i,I=ISL[i],B=new Batch(),E=new Batch();W
   /* ---------- BLOSSOM COVE: an ancient giant blossom tree out on the water ---------- */
   if(i==0){const sp=ringSpots(W,1,24,32,4,81)[0];if(sp){B.add(GEO.ico,m4(sp.x,-.4,sp.z,0,0,0,4.2,1.4,3.8),'#6a8a4a');B.add(GEO.hemi,m4(sp.x,.6,sp.z,0,0,0,3.8,.5,3.4),'#7cc04a');
       B.add(GEO.trunk,m4(sp.x,3.4,sp.z,0,.4,.05,.9,6,.9),'#5a3a2a');for(let k=0;k<4;k++){const a=k*1.57+.3;B.add(GEO.trunk,m4d(sp.x+Math.cos(a)*1.3,5.6,sp.z+Math.sin(a)*1.3,Math.cos(a),1.1,Math.sin(a),.35,3.4,.35),'#5a3a2a')}
-      const pk=['#ffb3d1','#ff9ac2','#ffc9de','#ffe0ec'],R=sp.R;for(let k=0;k<14;k++){const a=R()*6.28,d=R()*3.4;B.add(GEO.ico,m4(sp.x+Math.cos(a)*d,7.2+R()*2.4,sp.z+Math.sin(a)*d,k,k*2,0,1.6+R()*1.2),pk[k%4])}
+      const pk=['#ffb3d1','#ff9ac2','#ffc9de','#ffe0ec'],R=sp.R,Bt=new Batch();for(let k=0;k<14;k++){const a=R()*6.28,d=R()*3.4;Bt.add(GEO.ico,m4(sp.x+Math.cos(a)*d,7.2+R()*2.4,sp.z+Math.sin(a)*d,k,k*2,0,1.6+R()*1.2),pk[k%4])}
+      {const tg=new T3.Group(),tm=Bt.build(VCM,true,true);tg.position.set(sp.x,3,sp.z);tm.position.set(-sp.x,-3,-sp.z);addOutline(tm,.05);tg.add(tm);grp.add(tg);sp.g=tg}
       W.obs.push({x:sp.x,z:sp.z,r:4.4});W.bigTree=sp}}
   if(B.p.length){const m=B.build(VCM,true,true);grp.add(m);addOutline(m,.05)}if(E.p.length)grp.add(E.build(VCB,false,false))}
 /* ambient showpieces: volcano erupts on its own, giant mushrooms breathe with the beat */
@@ -2547,20 +2454,241 @@ function tickUpgrades(dt){const W=Wd;if(!W)return;const b=MUS.beat*Math.max(.3,M
 {const _t=tickWorld;tickWorld=function(dt){_t(dt);tickUpgrades(dt)}}
 
 {const _b2=buildIsland3D;buildIsland3D=function(W){const g=_b2(W);outlineTree(g,.035,o=>/Plane|Shape|Circle/.test(o.geometry.type));return g}}
+/* ================= STORY SCENES: the story plays out in the world, not just in text boxes ================= */
+const QI=t=>QUESTS.findIndex(q=>q.t==t);
+const GEMC={Bloom:'#ff6fb8',Reef:'#2affd0',Flame:'#ff7a1a',Frost:'#8ad8ff',Shadow:'#b46aff'};
+const GEMN=['Bloom','Reef','Flame','Frost','Shadow'];
+const V3=(x,y,z)=>new T3.Vector3(x,y,z),ez=k=>k<.5?2*k*k:1-(-2*k+2)**2/2;
+const lerpV=(a,b,k,h=0)=>V3(a.x+(b.x-a.x)*k,a.y+(b.y-a.y)*k+Math.sin(k*Math.PI)*h,a.z+(b.z-a.z)*k);
+const pChest=()=>V3(P.x,P.y+1.25,P.z);
+const yawFrom=(fx,fz,tx,tz)=>Math.atan2(fx-tx,fz-tz);
+document.body.insertAdjacentHTML('beforeend','<div id="lbT"></div><div id="lbB"></div><div id="cap" class="fs" hidden></div>');
+{const st=document.createElement('style');st.textContent=`#lbT,#lbB{position:fixed;left:0;right:0;height:0;background:#000;z-index:60;transition:height .45s;pointer-events:none}#lbT{top:0}#lbB{bottom:0}
+body.cut #lbT,body.cut #lbB{height:10vh}
+body.cut #msg,body.cut #hud,body.cut #quest,body.cut #btns,body.cut #touch,body.cut #hint,body.cut #buffs,body.cut #np,body.cut #toast,body.cut #chatlog{visibility:hidden!important}
+#cap{position:fixed;left:50%;bottom:calc(10vh + 12px);transform:translateX(-50%);z-index:61;width:max-content;max-width:min(760px,92vw);text-align:center;font-size:20px;line-height:1.35;pointer-events:none}
+#cap b{color:#7a3a10;margin-right:6px}`;document.head.appendChild(st)}
+function caption(who,t){const c=$('#cap');if(!t){c.hidden=true;return}c.innerHTML=(who?`<b>${who}:</b>`:'')+t;c.hidden=false}
+
+/* ---- engine: steps of {t, go(), up(k,dt), cap:[who,text]} with a free camera ---- */
+let CUT=null,ARMS=0,LANT_OVER=null;const CC={pos:V3(0,0,0),look:V3(0,0,0),tp:V3(0,0,0),tl:V3(0,0,0),sp:2.4};const SOBJ=[];
+function camTo(px,py,pz,lx,ly,lz,sp){CC.tp.set(px,py,pz);CC.tl.set(lx,ly,lz);CC.sp=sp||2.4}
+function orbit(x,y,z,dist,yaw,pitch,sp){camTo(x+Math.sin(yaw)*Math.cos(pitch)*dist,y+Math.sin(pitch)*dist,z+Math.cos(yaw)*Math.cos(pitch)*dist,x,y,z,sp)}
+const _rc=new T3.Raycaster();
+function orbitC(x,y,z,dist,yaw,pitch,sp){const occ=(Wd&&Wd.occ)||[],o=V3(x,y,z);for(const d of[0,.6,-.6,1.2,-1.2,1.8,-1.8,2.5,-2.5,3.14]){const yw=yaw+d,dir=V3(Math.sin(yw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yw)*Math.cos(pitch));_rc.set(o,dir);_rc.far=dist;_rc.camera=camera;
+  const hit=_rc.intersectObjects(occ,true).find(h=>h.distance>.4);if(!hit)return orbit(x,y,z,dist,yw,pitch,sp)}return orbit(x,y,z,dist,yaw,Math.min(1.2,pitch+.6),sp)}
+function sAdd(o){scene.add(o);SOBJ.push(o);return o}
+function playScene(steps,done){if(CUT)return false;if(D)closeDlg();if(M)closeMenu();CUT={steps,i:-1,t:0,done};CC.pos.copy(camera.position);CC.look.copy(camLook);CC.tp.copy(CC.pos);CC.tl.copy(CC.look);
+  document.body.classList.add('cut');$('#fishui').hidden=true;BM.v=0;P.vx=P.vz=0;nextStep();return true}
+function nextStep(){CUT.i++;CUT.t=0;const st=CUT.steps[CUT.i];if(!st)return endScene();if(st.cap)caption(st.cap[0],st.cap[1]);if(st.go)st.go()}
+function endScene(){const d=CUT.done,qd=CUT.q||[];CUT=null;setTimeout(()=>{for(const a of qd)say(...a)},300);ARMS=0;caption('');document.body.classList.remove('cut');for(const o of SOBJ.splice(0))scene.remove(o);camPos.copy(CC.pos);camLook.copy(CC.look);hud();renderQuest();if(d)d()}
+function cutTick(dt){if(!CUT)return;const st=CUT.steps[CUT.i];CUT.t+=dt;if(st&&st.up)st.up(Math.min(1,CUT.t/st.t),dt);if(CUT&&st===CUT.steps[CUT.i]&&CUT.t>=st.t)nextStep()}
+function cutSkip(){if(!CUT)return;const st=CUT.steps[CUT.i];if(st&&CUT.t<st.t-.05)CUT.t=st.t-.02}
+
+/* ---- props ---- */
+const GEMG=new T3.OctahedronGeometry(.16,0);
+function gemObj(col,s=1){const g=new T3.Group(),m=new T3.Mesh(GEMG,new T3.MeshBasicMaterial({color:col}));m.scale.set(s,s*1.45,s);g.add(m);
+  const w=new T3.Mesh(GEMG,new T3.MeshBasicMaterial({color:'#ffffff'}));w.scale.set(s*.45,s*.65,s*.45);w.position.set(-.03*s,.05*s,.08*s);g.add(w);
+  const h=new T3.Sprite(new T3.SpriteMaterial({map:ROUND,color:col,transparent:true,opacity:.75,blending:T3.AdditiveBlending,depthWrite:false}));h.scale.setScalar(1.3*s);g.add(h);g.userData.m=m;g.userData.h=h;return g}
+function chestObj(c1='#9a6a3a',c2='#c8a040'){const g=new T3.Group(),b=mesh(new T3.BoxGeometry(.7,.42,.48),mat(c1));b.position.y=.21;g.add(b);
+  for(const x of[-.26,.26]){const s=mesh(new T3.BoxGeometry(.07,.44,.5),mat(c2));s.position.set(x,.21,0);g.add(s)}
+  const lid=new T3.Group();lid.position.set(0,.42,-.24);const l=mesh(new T3.BoxGeometry(.72,.16,.5),mat(dk(c1,.1)));l.position.set(0,.08,.24);lid.add(l);const lk=mesh(new T3.BoxGeometry(.12,.14,.05),mat(c2));lk.position.set(0,0,.5);lid.add(lk);g.add(lid);g.userData.lid=lid;return g}
+function conchObj(){const g=new T3.Group(),c=mesh(new T3.ConeGeometry(.16,.46,9),mat('#ffb3c6'));c.rotation.z=Math.PI/2;g.add(c);const s=mesh(new T3.SphereGeometry(.15,10,8),mat('#ffd6e0'));s.position.x=.16;s.scale.set(.7,1,1);g.add(s);
+  const h=new T3.Sprite(new T3.SpriteMaterial({map:ROUND,color:'#7ad7ff',transparent:true,opacity:.6,blending:T3.AdditiveBlending,depthWrite:false}));h.scale.setScalar(1.4);g.add(h);return g}
+function bookObj(){const g=new T3.Group(),b=mesh(new T3.BoxGeometry(.4,.08,.3),mat('#3a1a1a'));g.add(b);const p=mesh(new T3.BoxGeometry(.37,.06,.27),mat('#f2e8c8'));p.position.y=.02;g.add(p);
+  const s=mesh(new T3.BoxGeometry(.06,.02,.06),mat('#c8382a'));s.position.set(0,.05,0);g.add(s);return g}
+const MORWEN_L={shirt:'#6a1a2a',pants:'#2a2328',hair:'#1a1012',skin:'#d9a07a',top:'coat',inner:'#141414',legs:'jeans',boots:'#141414',hatT:'tricorn',hat:'#141414',hairT:'long',ear:1,btn:'#c8a040',patch:1};
+let MOR=null;function morwen(){if(!MOR){MOR=makeChar(MORWEN_L);MOR.userData={walk:0}}return MOR}
+function walkActor(a,from,to,k,dt,sp){const p=lerpV(from,to,k);a.root.position.copy(p);a.root.rotation.y=Math.atan2(to.x-from.x,to.z-from.z);a.walk=(a.walk||0)+dt*sp*2.9;animChar(a,a.walk,k<1?sp:0,clockT,null,0,dt)}
+const GULLSAIL=new T3.MeshPhongMaterial({color:'#18161c',side:T3.DoubleSide});
+function makeGull(){const g=new T3.Group(),B=new Batch();
+  B.add(GEO.box,m4(0,.25,0,0,0,0,1.9,.95,5),'#2e2420',.02);B.add(GEO.box,m4(0,.25,2.6,0,Math.PI/4,0,1.3,.93,1.3),'#2e2420',.02);
+  B.add(GEO.box,m4(0,.75,0,0,0,0,1.7,.1,5),'#6a4a30',.03);B.add(GEO.box,m4(0,1.15,-1.9,0,0,0,1.3,.8,1.2),'#3a2a22',.02);
+  B.add(GEO.box,m4(0,.72,0,0,0,0,1.95,.12,5.05),'#c8a040',0);
+  B.add(GEO.cyl,m4(0,3.6,.5,0,0,0,.09,5.8,.09),'#4a3020',0);B.add(GEO.cyl,m4(0,3,-1.1,0,0,0,.08,4.6,.08),'#4a3020',0);B.add(GEO.cyl,m4(0,1.1,3.3,1.2,0,0,.06,2.4,.06),'#4a3020',0);
+  const m=B.build(VCM,true,true);g.add(m);addOutline(m,.03);
+  for(const[z,y,w,h]of[[.62,3.9,2.6,2.6],[-1,3.1,2.1,2]]){const s=new T3.Mesh(new T3.PlaneGeometry(w,h,4,4),GULLSAIL);const p=s.geometry.attributes.position;for(let k=0;k<p.count;k++)p.setZ(k,Math.cos(p.getX(k)/w*3)*.25);s.geometry.computeVertexNormals();s.position.set(0,y,z);s.rotation.y=Math.PI/2;s.castShadow=true;g.add(s)}
+  const f=new T3.Mesh(new T3.PlaneGeometry(.8,.45),new T3.MeshBasicMaterial({color:'#c8382a',side:T3.DoubleSide}));f.position.set(0,6.4,.1);f.rotation.y=Math.PI/2;g.add(f);g.userData.flag=f;return g}
+let GULL=null;const gullObj=()=>GULL||(GULL=makeGull());
+
+/* ---- the Tide Lantern on Blossom Cove, the Crystal Heart on Crystal Peaks, the Black Gull off Inferno Atoll ---- */
+function findSpot(W,px,pz,rad){const C=[];for(let z=2;z<W.h-2;z++)for(let x=2;x<W.w-2;x++)C.push([x,z,Math.hypot(x+.5-px,z+.5-pz)]);C.sort((a,b)=>a[2]-b[2]);
+  for(const[x,z]of C){let ok=true;for(let dz=-rad;dz<=rad&&ok;dz++)for(let dx=-rad;dx<=rad&&ok;dx++){const t=W.get(x+dx,z+dz);if(t!=GRASS&&t!=SAND)ok=false}if(!ok)continue;const cx=x+.5,cz=z+.5;
+    if((W.trees||[]).some(t=>Math.hypot(t.x-cx,t.z-cz)<rad+1.3)||(W.props||[]).some(p=>Math.hypot(p.x-cx,p.z-cz)<rad+1)||W.npcs.some(n=>Math.hypot(n.tx-cx,n.ty-cz)<rad+3)||W.houses.some(h=>Math.hypot(h.cx-cx,h.cz-cz)<rad+3.5))continue;return{x:cx,z:cz,y:finalH(W,cx,cz)}}return null}
+function buildLantern(W,grp){const I=ISL[0],sp=findSpot(W,I.cx+12,I.cy-5,1);if(!sp)return;const g=new T3.Group(),B=new Batch(),y=sp.y;g.position.set(sp.x,0,sp.z);g.rotation.y=Math.atan2(I.cx-sp.x,I.cy-sp.z);
+  B.add(GEO.cyl,m4(0,y+.2,0,0,0,0,1.45,.5,1.45),'#8f887a',.05);B.add(rug(new T3.CylinderGeometry(.8,1,1,12,3),.03,2),m4(0,y+2.75,0,0,0,0,1.05,5,1.05),'#f1ebdd',.02);
+  B.add(GEO.cyl,m4(0,y+1.6,0,0,0,0,1.05,.45,1.05),'#c8382a',0);B.add(GEO.cyl,m4(0,y+3.65,0,0,0,0,.97,.45,.97),'#c8382a',0);
+  B.add(GEO.box,m4(0,y+.85,1.0,0,0,0,.6,1.1,.14),'#5a3a24',0);B.add(GEO.box,m4(0,y+1.45,1.04,0,0,0,.7,.1,.1),'#3a3a44',0);
+  for(const h of[2.6,4.3])B.add(GEO.box,m4(0,y+h,.93-(h-2.6)*.05,0,0,0,.3,.42,.08),'#2a3a4a',0);
+  B.add(GEO.cyl,m4(0,y+5.35,0,0,0,0,1.2,.2,1.2),'#3a3a44',0);for(let k=0;k<10;k++){const a=k/10*6.283;B.add(GEO.cyl,m4(Math.cos(a)*1.12,y+5.62,Math.sin(a)*1.12,0,0,0,.03,.4,.03),'#3a3a44',0)}
+  for(let k=0;k<6;k++){const a=k/6*6.283;B.add(GEO.box,m4(Math.cos(a)*.6,y+6,Math.sin(a)*.6,0,-a,0,.06,1.05,.06),'#2a2a30',0)}
+  B.add(GEO.cyl,m4(0,y+6.55,0,0,0,0,.72,.12,.72),'#2a2a30',0);
+  const m=B.build(VCM,true,true);g.add(m);addOutline(m,.04);
+  const rail=new T3.Mesh(new T3.TorusGeometry(1.12,.03,5,30),bmat('#3a3a44'));rail.rotation.x=Math.PI/2;rail.position.y=y+5.8;g.add(rail);
+  const roof=mesh(new T3.ConeGeometry(.86,.9,10),mat('#c8382a'),true);roof.position.y=y+7.05;g.add(roof);const fin=mesh(new T3.SphereGeometry(.12,8,6),mat('#ffd23f'));fin.position.y=y+7.6;g.add(fin);
+  const glass=new T3.Mesh(new T3.CylinderGeometry(.62,.62,1.05,12,1,true),new T3.MeshPhongMaterial({color:'#bfe8ff',transparent:true,opacity:.28,shininess:120,side:T3.DoubleSide,depthWrite:false}));glass.position.y=y+6;g.add(glass);
+  const lamp=new T3.Mesh(new T3.SphereGeometry(.28,14,10),new T3.MeshBasicMaterial({color:'#3a3a44'}));lamp.position.y=y+6;g.add(lamp);
+  const halo=new T3.Sprite(new T3.SpriteMaterial({map:ROUND,color:'#ffffff',transparent:true,opacity:0,blending:T3.AdditiveBlending,depthWrite:false}));halo.position.y=y+6;halo.scale.setScalar(4);g.add(halo);
+  const socks=[];for(let k=0;k<5;k++){const a=k/5*6.283+.3,s=gemObj('#3a3a44',.8);s.position.set(Math.cos(a)*.92,y+5.62,Math.sin(a)*.92);s.userData.h.visible=false;g.add(s);
+    const ped=mesh(new T3.CylinderGeometry(.09,.12,.16,6),mat('#3a3a44'));ped.position.set(Math.cos(a)*.92,y+5.48,Math.sin(a)*.92);g.add(ped);socks.push(s)}
+  const beam=new T3.Group();beam.position.y=y+6;for(const s of[1,-1]){const b=new T3.Mesh(new T3.CylinderGeometry(.2,2.2,22,14,1,true),new T3.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0,blending:T3.AdditiveBlending,depthWrite:false,side:T3.DoubleSide,fog:false}));b.rotation.z=s*Math.PI/2;b.position.x=s*11;beam.add(b)}g.add(beam);
+  grp.add(g);(W.occ||(W.occ=[])).push(g);W.props.push({x:sp.x,z:sp.z,r:1.55});W.lant={x:sp.x,z:sp.z,y,g,lamp,halo,socks,beam,glass,top:V3(sp.x,y+6,sp.z)}}
+function lanternGems(){if(LANT_OVER)return LANT_OVER;let g=[];for(let k=0;k<Math.min(S.q,QUESTS.length);k++)if(QUESTS[k].lg)g=QUESTS[k].lg;return g}
+const _lc=new T3.Color(),_lc2=new T3.Color();
+function tickLantern(dt){const L=Wd&&Wd.lant;if(!L||!S)return;const gs=lanternGems(),n=gs.length;
+  L.socks.forEach((s,k)=>{const nm=GEMN[k],on=gs.includes(nm);s.userData.m.material.color.set(on?GEMC[nm]:'#3a3a44');s.userData.h.visible=on;s.rotation.y+=dt*(on?1.5:.2)});
+  if(n){_lc.set('#000000');for(const nm of gs)_lc.add(_lc2.set(GEMC[nm]));_lc.multiplyScalar(1/n).lerp(_lc2.set('#ffffff'),.25+n*.08)}else _lc.set('#3a3a44');
+  L.lamp.material.color.copy(_lc);L.glass.material.color.copy(n?_lc:_lc2.set('#bfe8ff'));L.glass.material.emissive.copy(n?_lc:_lc2.set('#000000')).multiplyScalar(n?.55:0);L.glass.material.opacity=n?.5+n*.06:.28;L.halo.material.color.copy(_lc);L.halo.material.opacity=n?.55+n*.09+Math.sin(clockT*3)*.05:0;L.halo.scale.setScalar(3+n*1.1);
+  L.beam.visible=n>0;L.beam.rotation.y+=dt*(.35+n*.08);for(const b of L.beam.children){b.material.color.copy(_lc);b.material.opacity=n?.05+n*.03:0}}
+function buildHeart(W,grp){const I=ISL[2],sp=findSpot(W,I.cx-8,I.cy,1);if(!sp)return;const g=new T3.Group();g.position.set(sp.x,sp.y,sp.z);
+  const im=new T3.MeshPhongMaterial({color:'#a8ecff',emissive:'#1a5a7a',transparent:true,opacity:.72,shininess:160,specular:0xffffff,flatShading:true});
+  const parts=[[0,1.6,0,1.05,3.3,1.05,0,0],[.75,.8,.3,.5,1.7,.5,.35,.2],[-.7,.75,-.2,.55,1.6,.55,-.3,-.25],[.2,.6,-.75,.45,1.3,.45,-.2,.35],[-.3,.55,.7,.4,1.2,.4,.3,-.3]];
+  const C=[];for(const[x,y,z,a,b,c,rx,rz]of parts){const m=new T3.Mesh(rug(new T3.ConeGeometry(1,1,6),.06,x*7),im);m.position.set(x,y,z);m.scale.set(a,b,c);m.rotation.set(rx,0,rz);m.castShadow=true;g.add(m);C.push(m)}
+  const gem=gemObj(GEMC.Frost,1.3);gem.position.y=1.3;g.add(gem);grp.add(g);W.props.push({x:sp.x,z:sp.z,r:1.3});W.heart={x:sp.x,z:sp.z,y:sp.y,g,mat:im,gem,C}}
+function heartGone(){const k=QI('The Crystal Heart');return S.q>k||(S.q==k&&S.qs=='active'&&S.qp.n>=1)}
+function placeGull(W){W.obs=W.obs||[];const I=ISL[3];let dx=0,dz=-1;if(W.volc){dx=I.cx-W.volc[0];dz=I.cy-W.volc[2];const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l}let d=2;while(heightAt(3,I.cx+dx*d,I.cy+dz*d)>-1.3&&d<60)d+=.5;d+=5;W.gull={x:I.cx+dx*d,z:I.cy+dz*d,r:3.5,ox:dx,oz:dz,ry:Math.atan2(dx,dz)+Math.PI/2};W.obs.push({x:W.gull.x,z:W.gull.z,r:2.6})}
+function gullHere(){const k=QI('Steal It Back');return Wd&&Wd.i==3&&Wd.gull&&(S.q<k||(S.q==k&&!(S.qs=='active'&&S.qp.n>=1)))}
+function storyProps(W,grp){if(W.i==0)buildLantern(W,grp);if(W.i==2)buildHeart(W,grp);if(W.i==3)placeGull(W)}
+function tickProps(dt){if(!S||!Wd)return;tickLantern(dt);if(Wd.heart&&!CUT)Wd.heart.g.visible=!heartGone();if(Wd.heart&&Wd.heart.g.visible){Wd.heart.gem.rotation.y+=dt;Wd.heart.mat.emissive.setHSL(.54,.6,.12+Math.sin(clockT*2)*.04)}
+  const want=gullHere();if(want&&!CUT){const g=gullObj();if(!g.parent)scene.add(g);g.position.set(Wd.gull.x,waveY(Wd.gull.x,Wd.gull.z,clockT)-.05,Wd.gull.z);g.rotation.set(Math.sin(clockT*.9)*.03,Wd.gull.ry,Math.sin(clockT*1.1)*.04)}
+  else if(GULL&&GULL.parent&&!CUT)scene.remove(GULL);
+  if(!CUT){const mo=MOR,on=want;if(on){const m=morwen();if(!m.root.parent)scene.add(m.root);const g=GULL;{const c=Math.cos(g.rotation.y),sn=Math.sin(g.rotation.y);m.root.position.set(g.position.x-.4*c-1.2*sn,g.position.y+.82,g.position.z+.4*sn-1.2*c);m.root.rotation.y=g.rotation.y+Math.PI}animChar(m,0,0,clockT,null,0,dt,true)}else if(mo&&mo.root.parent)scene.remove(mo.root)}
+  if(Wd.i==4&&!CUT){const k=QI('Wake the Keeper'),n=Wd.npcs.find(n=>n.id=='arlo');if(n&&(S.q<k||(S.q==k&&!qDone(QUESTS[k])))){animChar(n.ch,0,0,clockT,null,0,dt,true);n.ch.head.rotation.x=.35+Math.sin(clockT*1.2)*.05;if(Math.random()<dt*2.5)burst(n.wx+(Math.random()-.5),.9+Math.random()*.8,n.wz+(Math.random()-.5),Math.random()<.5?'#b88aff':'#3affd0',1,.6,1.6)}}}
+
+/* ---- the scenes ---- */
+const SCF={};
+function receiveSteps(o,col,label){let a;return[{t:1,go(){a=o.position.clone();ARMS=1},up(k){o.position.copy(lerpV(a,pChest(),ez(k),.8));o.scale.setScalar(1-.7*k)}},
+  {t:.7,go(){o.visible=false;burst(P.x,P.y+1.4,P.z,col,22,2.6,1.1);tune(FAN[4]);if(label)caption('',label)}}]}
+SCF.dig=function(x,z){const y=finalH(Wd,x,z),ch=chestObj('#9a6a3a','#c8a040'),gem=gemObj(GEMC.Bloom,1.2);let dg=0;{const a=Math.atan2(P.x-x,P.z-z);if(free(x+Math.sin(a)*1.3,z+Math.cos(a)*1.3)){P.x=x+Math.sin(a)*1.3;P.z=z+Math.cos(a)*1.3}}const yw=yawFrom(P.x,P.z,x,z)+1.3;
+  ch.rotation.y=Math.atan2(P.x-x,P.z-z);
+  playScene([{t:1.5,cap:['','You dig where the golden beam shines...'],go(){P.rot=Math.atan2(x-P.x,z-P.z);orbitC(x,y+.6,z,6,yw,.45)},up(k,dt){if(Math.floor(k*5)!=dg){dg=Math.floor(k*5);bp(140,.08,'triangle',.05);for(let j=0;j<3;j++)puff(x,y+.1,z,'#8a6a4a',.7,1,.8,1.5)}}},
+    {t:1.6,go(){ch.position.set(x,y-.6,z);sAdd(ch)},up(k){ch.position.y=y-.6+ez(k)*.62;ch.rotation.z=Math.sin(k*44)*.05*(1-k);if(Math.random()<.3)puff(x+(Math.random()-.5),y+.05,z+(Math.random()-.5),'#8a6a4a',.5,1,.6,.8)}},
+    {t:.7,go(){tune([523,659,784]);burst(x,y+.5,z,'#ffd23f',24,3,1.2)},up(k){ch.userData.lid.rotation.x=-ez(k)*1.9}},
+    {t:1.8,cap:['','The Bloom Gem!'],go(){gem.position.set(x,y+.4,z);sAdd(gem);orbitC(x,y+1.2,z,5,yw,.32)},up(k){gem.position.y=y+.4+ez(k)*1.6;gem.rotation.y+=.07;gem.scale.setScalar(.4+k*.8)}},
+    ...receiveSteps(gem,GEMC.Bloom,'The Bloom Gem is yours.')],()=>{msg('BLOOM GEM<br>Warm as a fresh biscuit','#ff6fb8',2600);qEvent('dig');save()})};
+SCF.islet=function(l){const q=qCur(),x=l.cx,z=l.cz,y=.75,ch=chestObj(q.obj=='log'?'#3a2a22':'#9a6a3a',q.obj=='log'?'#8a8f9a':'#c8a040'),it=q.obj=='log'?bookObj():conchObj(),yw=yawFrom(P.x,P.z,x,z)+.5;
+  ch.position.set(x,y,z);ch.rotation.y=Math.atan2(P.x-x,P.z-z);l.chest.visible=false;P.rot=Math.atan2(x-P.x,z-P.z);
+  const nm=q.obj=='log'?"Morwen's Logbook":'The Conch of Tides';
+  playScene([{t:1.3,go(){sAdd(ch);orbit(x,y+.4,z,5,yw,.4)}},
+    {t:.8,go(){tune([523,659,784]);burst(x,y+.5,z,q.obj=='log'?'#c8c8d0':'#7ad7ff',20,2.6,1.1)},up(k){ch.userData.lid.rotation.x=-ez(k)*1.9}},
+    {t:1.9,cap:['',q.obj=='log'?'A leather logbook, stamped with a black gull...':'A pink conch, humming softly...'],go(){it.position.set(x,y+.3,z);sAdd(it)},up(k){it.position.y=y+.3+ez(k)*1.3;it.rotation.y+=.05;if(q.obj!='log'&&Math.random()<.15)bp(660+Math.random()*200,.06,'sine',.02)}},
+    ...receiveSteps(it,'#7ad7ff',nm+' is yours.')],()=>{msg((q.obj=='log'?"MORWEN'S LOGBOOK":'THE CONCH OF TIDES')+'<br>'+(q.obj=='log'?'Her plans, in her own hand':'It hums softly in your hands'),'#7ad7ff',2600);qEvent('islet');save()})};
+SCF.tree=function(){const T=Wd.bigTree,bx=BM.x,bz=BM.z,dx=bx-T.x,dz=bz-T.z,dl=Math.hypot(dx,dz)||1,w=V3(T.x+dx/dl*5.6,0,T.z+dz/dl*5.6),gem=gemObj(GEMC.Reef,1.3),rings=[],ys=Math.atan2(dx/dl,dz/dl)+Math.PI/2;let rk=0;
+  playScene([{t:2.2,cap:['','The Conch of Tides begins to hum...'],go(){orbit((T.x+bx)/2,3.5,(T.z+bz)/2,26,ys,.24)},
+      up(k,dt){rk+=dt;if(rk>.35){rk=0;const r=sAdd(new T3.Mesh(new T3.TorusGeometry(1,.05,5,40),new T3.MeshBasicMaterial({color:'#7ad7ff',transparent:true,opacity:.8,blending:T3.AdditiveBlending,depthWrite:false})));r.rotation.x=Math.PI/2;r.position.set(bx,.7,bz);rings.push(r);bp(523+rings.length*60,.12,'sine',.03)}
+        for(const r of rings){const s=r.scale.x+dt*7;r.scale.set(s,s,s);r.material.opacity=Math.max(0,.8-s/14)}}},
+    {t:2,cap:['','The old blossom tree answers!'],go(){orbit(T.x+dx/dl*2,5,T.z+dz/dl*2,24,ys,.2)},up(k){if(T.g){T.g.rotation.z=Math.sin(k*70)*.11*(1-k*.4);T.g.rotation.x=Math.cos(k*53)*.08*(1-k*.4)}if(Math.random()<.5){const a=Math.random()*6.28,d=Math.random()*3.5;burst(T.x+Math.cos(a)*d,7.5+Math.random()*2,T.z+Math.sin(a)*d,'#ffb3d1',3,2.2,1.6)}if(Math.random()<.1)bp(90+Math.random()*40,.06,'triangle',.05)}},
+    {t:1.4,go(){if(T.g)T.g.rotation.set(0,0,0);gem.position.set(T.x,8.6,T.z);sAdd(gem);orbit((T.x+w.x)/2,3,(T.z+w.z)/2,16,ys,.2,1.6)},up(k){const a=V3(T.x,8.6,T.z);gem.position.copy(lerpV(a,V3(w.x,0,w.z),k*k,1.5));gem.rotation.y+=.1}},
+    {t:1.3,go(){orbit(w.x,1.2,w.z,10,ys+.4,.25,2);splashAt(w.x,w.z,2.2);splashAt(w.x,w.z,1.2);burst(w.x,.3,w.z,'#ffffff',22,3,1);bp(200,.2,'sawtooth',.04)},up(k){gem.position.y=-.4+ez(k)*1.3+Math.sin(clockT*4)*.06;gem.rotation.y+=.05}},
+    {t:.6,cap:['','The Reef Gem!']},...receiveSteps(gem,GEMC.Reef,'The Reef Gem is yours.')],()=>{msg('REEF GEM<br>Shaken loose by the conch','#2affd0',2600);qEvent('sailto');save()})};
+SCF.snag=function(){const g=gullObj(),Gp=V3(Wd.gull.x,0,Wd.gull.z),mo=morwen(),gem=gemObj(GEMC.Reef,1.1),line=new T3.Line(new T3.BufferGeometry().setFromPoints([V3(0,0,0),V3(0,0,0)]),new T3.LineBasicMaterial({color:'#ffffff'})),yw=Math.atan2(Wd.gull.ox,Wd.gull.oz)+.5;
+  const deck=V3(Gp.x,1.05,Gp.z),rod=()=>V3(P.x+Math.sin(P.rot)*.9,P.y+2.2,P.z+Math.cos(P.rot)*.9);let a;
+  playScene([{t:2.2,cap:['','The Reef Gem glints on the Black Gull\'s deck. The crew is snoring...'],go(){scene.add(g);g.position.set(Gp.x,0,Gp.z);g.rotation.set(0,Wd.gull.ry,0);mo.root.position.set(Gp.x,.8,Gp.z);mo.root.rotation.y=Wd.gull.ry+Math.PI;sAdd(mo.root);gem.position.copy(deck);sAdd(gem);P.rot=Math.atan2(Gp.x-P.x,Gp.z-P.z);orbit((P.x+Gp.x)/2,2,(P.z+Gp.z)/2,14,yw,.38)},up(k,dt){gem.rotation.y+=.04;animChar(mo,0,0,clockT,null,0,dt,true)}},
+    {t:1.1,cap:['','Easy... easy...'],go(){sAdd(line);bp(320,.1,'triangle')},up(k){const r=rod(),e=lerpV(r,deck,ez(k),1);line.geometry.setFromPoints([r,e])}},
+    {t:1.2,cap:['','Got it!'],go(){a=deck.clone();bp(700,.08)},up(k){const p=lerpV(a,pChest(),ez(k),2);gem.position.copy(p);line.geometry.setFromPoints([rod(),p])}},
+    {t:1.6,cap:['Morwen','HEY! Come back here, you barnacle!'],go(){line.visible=false;gem.visible=false;burst(P.x,P.y+1.4,P.z,GEMC.Reef,20,2.5,1);tune(FAN[4]);mo.root.rotation.y=Math.atan2(P.x-Gp.x,P.z-Gp.z)},up(k,dt){mo.root.position.y=.8+Math.abs(Math.sin(k*18))*.25;animChar(mo,0,0,clockT,'show',0,dt)}},
+    {t:3.2,cap:['','The Black Gull hauls anchor and flees toward Shroomlight Hollow.'],go(){orbit(Gp.x,2,Gp.z,22,yw,.35)},up(k,dt){const d=V3(Wd.gull.ox,0,Wd.gull.oz).multiplyScalar(ez(k)*28);g.position.set(Gp.x+d.x,waveY(Gp.x,Gp.z,clockT)-.05,Gp.z+d.z);g.rotation.y=Wd.gull.ry+ez(Math.min(1,k*2))*(-Math.PI/2);mo.root.position.set(g.position.x,.8,g.position.z)}}],
+    ()=>{scene.remove(g);msg('REEF GEM<br>Stolen back!','#2affd0',2600);qEvent('sailto');save()})};
+function placeSteps(list){const L=Wd.lant,yw=yawFrom(P.x,P.z,L.x,L.z)+.5,steps=[{t:1.4,go(){LANT_OVER=lanternGems().slice();P.rot=Math.atan2(L.x-P.x,L.z-P.z);orbitC(L.x,L.y+5.4,L.z,11,yw,.12)}}];
+  for(const nm of list){let gem;steps.push({t:1.4,go(){gem=sAdd(gemObj(GEMC[nm],1.2));gem.position.copy(pChest());ARMS=1;bp(440,.08,'sine')},
+    up(k){const s=L.socks[GEMN.indexOf(nm)],to=s.getWorldPosition(V3(0,0,0));gem.position.copy(lerpV(pChest(),to,ez(k),2.4));gem.rotation.y+=.1;if(k>=1){gem.visible=false;if(!LANT_OVER.includes(nm)){LANT_OVER.push(nm);burst(to.x,to.y,to.z,GEMC[nm],18,2,1);tune([659,784,988])}}}})}
+  return steps}
+SCF.act=function(q){({firstLight:SCF.firstLight,ambush:SCF.ambush,home:SCF.home,finale:SCF.finale,forge:SCF.forge,melt:SCF.melt})[q.sc]()};
+const actDone=()=>{LANT_OVER=null;qEvent('act');save()};
+function seaward(){const L=Wd.lant,I=ISL[0],dx=L.x-I.cx,dz=L.z-I.cy,d=Math.hypot(dx,dz)||1;return{o:V3(dx/d,0,dz/d),p:V3(-dz/d,0,dx/d)}}
+SCF.firstLight=function(){const L=Wd.lant,{o,p}=seaward(),g=gullObj(),c=V3(L.x+o.x*34,0,L.z+o.z*34);
+  playScene([...placeSteps(['Bloom']),
+    {t:2.4,cap:['','The Tide Lantern flickers to life!'],go(){burst(L.top.x,L.top.y,L.top.z,GEMC.Bloom,40,4,1.4);tune(FAN[5])},up(k){orbit(L.x,L.y+4,L.z,12+k*6,yawFrom(P.x,P.z,L.x,L.z)+.5+k*.8,.2)}},
+    {t:4.6,cap:['','...and far out to sea, a ship with black sails turns away from the light.'],go(){scene.add(g);camTo(L.x-o.x*8,L.y+10.5,L.z-o.z*8,c.x,1.5,c.z,1.8)},up(k){const q=V3(c.x-p.x*24+p.x*34*k,0,c.z-p.z*24+p.z*34*k);g.position.set(q.x,waveY(q.x,q.z,clockT)-.05,q.z);g.rotation.y=Math.atan2(p.x,p.z)}},
+    {t:.6,go(){scene.remove(g)}}],actDone)};
+SCF.ambush=function(){const L=Wd.lant,{o,p}=seaward(),mo=morwen(),side=V3(L.x+p.x*2.4,L.y,L.z+p.z*2.4),door=V3(L.x+(P.x-L.x)*.25+p.x*1.6,L.y,L.z+(P.z-L.z)*.25+p.z*1.6);
+  let shore=V3(L.x,0,L.z);for(let d=1;d<30;d+=.5){const x=L.x+o.x*d,z=L.z+o.z*d;if(heightAt(0,x,z)<.05){shore=V3(x,0,z);break}}shore.y=finalH(Wd,shore.x,shore.z);
+  let gem,row;
+  playScene([...placeSteps(['Reef']),
+    {t:1.4,cap:['','Two lights! The lantern brightens...'],up(k){orbit(L.x,L.y+3,L.z,13,yawFrom(P.x,P.z,L.x,L.z)+.3,.2)}},
+    {t:1.6,cap:['???','Well, well. Thanks for doing the heavy lifting, keeper.'],go(){mo.root.position.copy(side);sAdd(mo.root);orbitC(L.x,L.y+1.5,L.z,9,yawFrom(P.x,P.z,L.x,L.z)+.9,.25)},up(k,dt){walkActor(mo,side,door,ez(k),dt,2.4)}},
+    {t:1.3,cap:['Morwen','Captain Morwen of the Black Gull. I\'ll be taking that.'],go(){LANT_OVER=LANT_OVER.filter(n=>n!='Reef');const s=L.socks[1];gem=sAdd(gemObj(GEMC.Reef,1.1));gem.position.copy(s.getWorldPosition(V3(0,0,0)));bp(200,.15,'sawtooth',.04)},
+      up(k,dt){const hand=mo.elR.getWorldPosition(V3(0,0,0));hand.y-=.25;gem.position.lerp(hand,ez(k));animChar(mo,0,0,clockT,'show',0,dt)}},
+    {t:2.4,cap:['','Morwen bolts for the shore!'],up(k,dt){walkActor(mo,door,shore,k,dt,6);const hand=mo.elR.getWorldPosition(V3(0,0,0));gem.position.copy(hand);orbitC(mo.root.position.x,1.5,mo.root.position.z,10,yawFrom(L.x,L.z,shore.x,shore.z)+1.2,.35,4)}},
+    {t:3.2,cap:['Morwen','Give my regards to my brother!'],go(){mo.root.visible=false;gem.visible=false;row=sAdd(makeBoat(0));row.position.set(shore.x+o.x*1.5,0,shore.z+o.z*1.5);row.rotation.y=Math.atan2(o.x,o.z);const m2=morwen();},
+      up(k){const q=V3(shore.x+o.x*(1.5+ez(k)*16),0,shore.z+o.z*(1.5+ez(k)*16));row.position.set(q.x,waveY(q.x,q.z,clockT)-.02,q.z);orbitC(shore.x+o.x*6,1.5,shore.z+o.z*6,15,yawFrom(L.x,L.z,shore.x,shore.z)+.6,.3,2)}},
+    {t:.4,go(){mo.root.visible=true}}],()=>{msg('THE REEF GEM<br>was stolen!','#ff6b6b',2800);actDone()})};
+SCF.home=function(){const L=Wd.lant;playScene([...placeSteps(['Reef','Flame','Frost']),
+  {t:3,cap:['','Four gems! The lantern\'s light reaches the near islands.'],go(){burst(L.top.x,L.top.y,L.top.z,'#ffffff',50,4,1.5);tune(FAN[5])},up(k){orbit(L.x,L.y+4,L.z,12+k*8,yawFrom(P.x,P.z,L.x,L.z)+.5+k*1.2,.18+k*.1)}}],actDone)};
+SCF.finale=function(){const L=Wd.lant,{o,p}=seaward(),g=gullObj(),a=V3(L.x+o.x*30-p.x*16,0,L.z+o.z*30-p.z*16),b=V3(L.x+o.x*17,0,L.z+o.z*17);let fw=0;
+  playScene([...placeSteps(['Shadow']),
+    {t:3.6,cap:['','All five Tide Gems shine together!'],go(){burst(L.top.x,L.top.y,L.top.z,'#ffffff',60,5,1.6);tune(FAN[5])},up(k,dt){fw+=dt;if(fw>.35){fw=0;firework()}orbit(L.x,L.y+4,L.z,13+k*9,yawFrom(P.x,P.z,L.x,L.z)+.5+k*2,.2+k*.12)}},
+    {t:4,cap:['','The Black Gull sails into the light...'],go(){GULLSAIL.color.set('#18161c');scene.add(g);camTo(L.x-o.x*8,L.y+10.5,L.z-o.z*8,b.x,1.5,b.z,1.6)},up(k){const q=lerpV(a,b,ez(k));g.position.set(q.x,waveY(q.x,q.z,clockT)-.05,q.z);g.rotation.y=Math.atan2(b.x-a.x,b.z-a.z)}},
+    {t:3,cap:['','...and lowers its black sails for good.'],up(k){GULLSAIL.color.set('#18161c').lerp(_lc2.set('#f4f0e6'),ez(k));g.userData.flag.material.color.set('#c8382a').lerp(_lc2.set('#ffffff'),ez(k));g.position.y=waveY(g.position.x,g.position.z,clockT)-.05}},
+    {t:1.5,go(){for(let k=0;k<6;k++)setTimeout(firework,k*150)}},{t:.3,go(){scene.remove(g)}}],actDone)};
+SCF.forge=function(){const n=Wd.npcs.find(n=>n.id=='ember'),f=n.face||0,A=V3(n.wx+Math.sin(f)*1.1,0,n.wz+Math.cos(f)*1.1);A.y=finalH(Wd,A.x,A.z);
+  const anv=new T3.Group();{const b=mesh(new T3.BoxGeometry(.5,.35,.35),mat('#3a3a44'));b.position.y=.18;anv.add(b);const t=mesh(new T3.BoxGeometry(.8,.18,.32),mat('#4a4a56'));t.position.y=.44;anv.add(t);const h=mesh(new T3.ConeGeometry(.12,.3,6),mat('#4a4a56'));h.rotation.z=Math.PI/2;h.position.set(.52,.44,0);anv.add(h)}
+  anv.position.copy(A);anv.rotation.y=f+Math.PI/2;const orb=gemObj('#ff7a1a',1.6),fg=gemObj(GEMC.Flame,1.1);let hit=-1;const yw=yawFrom(P.x,P.z,A.x,A.z)+.8;
+  playScene([{t:1.2,cap:['Ember','Ore, fire heart, and a whole lot of hitting.'],go(){sAdd(anv);P.rot=Math.atan2(A.x-P.x,A.z-P.z);n.ch.root.rotation.y=Math.atan2(A.x-n.wx,A.z-n.wz);orbitC(A.x,A.y+.9,A.z,5.5,yw,.3)}},
+    {t:2.8,up(k){const ph=(k*6)%1,h=Math.floor(k*6);n.ch.armR.rotation.x=ph<.55?-2.7+ph/.55*.3:-2.4+((ph-.55)/.45)*1.9;n.ch.armL.rotation.x=-.6;n.ch.elR.rotation.x=-.3;n.rot=n.ch.root.rotation.y=Math.atan2(A.x-n.wx,A.z-n.wz);
+      if(h!=hit&&ph>.6){hit=h;burst(A.x,A.y+.6,A.z,'#ffb060',16,3.2,.6);burst(A.x,A.y+.6,A.z,'#ff5a1a',8,2,.5);bp(1200+Math.random()*200,.05,'square',.05);shake=.06}}},
+    {t:1.8,cap:['','The Everflame!'],go(){orb.position.set(A.x,A.y+.7,A.z);sAdd(orb);tune([392,523,659,784])},up(k){orb.position.y=A.y+.7+ez(k)*1.1;orb.scale.setScalar(.4+k*.7+Math.sin(clockT*20)*.05);if(Math.random()<.4)burst(orb.position.x,orb.position.y,orb.position.z,'#ffb060',2,1.4,.5)}},
+    ...receiveSteps(orb,'#ff7a1a','The Everflame is yours.'),
+    {t:1.4,cap:['Ember','And this. Arlo paid me with it years ago.'],go(){const h=n.ch.elR.getWorldPosition(V3(0,0,0));fg.position.copy(h);sAdd(fg);n.ch.armR.rotation.x=-1.4}},
+    ...receiveSteps(fg,GEMC.Flame,'The Flame Gem is yours.')],()=>{msg('EVERFLAME + FLAME GEM','#ff7a1a',2600);actDone()})};
+SCF.melt=function(){const H=Wd.heart,orb=gemObj('#ff7a1a',1.4),yw=yawFrom(P.x,P.z,H.x,H.z)+.6,c=V3(H.x,H.y+1.3,H.z);let a,g2;
+  playScene([{t:1.2,cap:['','You hold the Everflame up to the Crystal Heart...'],go(){P.rot=Math.atan2(H.x-P.x,H.z-P.z);orbitC(H.x,H.y+1.6,H.z,7,yw,.25);orb.position.copy(pChest());sAdd(orb);ARMS=1}},
+    {t:1.2,go(){a=pChest()},up(k){orb.position.copy(lerpV(a,c,ez(k),1))}},
+    {t:3,cap:['','The ancient ice hisses and melts away!'],up(k){H.mat.emissive.set('#1a5a7a').lerp(_lc2.set('#ff7a1a'),Math.min(1,k*2));for(const m of H.C)m.scale.y=Math.max(.05,m.scale.y*(1-k*.04));H.mat.opacity=.72*(1-k*.8);orb.scale.setScalar(1.4*(1-k));
+      if(Math.random()<.6)puff(H.x+(Math.random()-.5)*1.6,H.y+.3+Math.random()*1.5,H.z+(Math.random()-.5)*1.6,'#ffffff',.6,1.6,1.4,2);if(Math.random()<.08)bp(1500+Math.random()*800,.03,'sine',.02)}},
+    {t:1.5,cap:['','The Frost Gem, free at last!'],go(){for(const m of H.C)m.visible=false;orb.visible=false;tune([659,784,988,1319])},up(k){H.gem.position.y=1.3+ez(k)*.8;H.gem.rotation.y+=.08}},
+    {t:1,go(){a=H.gem.getWorldPosition(V3(0,0,0));H.gem.visible=false;g2=sAdd(gemObj(GEMC.Frost,1.3));g2.position.copy(a)},up(k){g2.position.copy(lerpV(a,pChest(),ez(k),.8));g2.scale.setScalar(1-.6*k)}},
+    {t:.7,go(){g2.visible=false;burst(P.x,P.y+1.4,P.z,GEMC.Frost,22,2.6,1.1);tune(FAN[4])}}],
+    ()=>{for(const m of H.C){m.visible=true;m.scale.y=1}H.mat.opacity=.72;H.gem.visible=true;H.gem.position.y=1.3;msg('FROST GEM<br>Four gems found','#8ad8ff',2600);actDone()})};
+SCF.wake=function(){const n=Wd.npcs.find(n=>n.id=='arlo');if(!n)return;const sp=[];
+  playScene([{t:1.6,cap:['','The spirit pools pulse... and the spores around Arlo lift away!'],go(){orbitC(n.wx,1.4,n.wz,6,yawFrom(P.x,P.z,n.wx,n.wz)+.4,.3);for(let k=0;k<26;k++){const s=sAdd(new T3.Sprite(new T3.SpriteMaterial({map:ROUND,color:k%2?'#b88aff':'#3affd0',transparent:true,opacity:.9,blending:T3.AdditiveBlending,depthWrite:false})));s.scale.setScalar(.25);s.userData={a:Math.random()*6.28,r:.4+Math.random()*.5,h:.5+Math.random()*1.5};sp.push(s)}},
+      up(k){for(const s of sp){const u=s.userData;u.a+=.05;s.position.set(n.wx+Math.cos(u.a)*u.r,u.h,n.wz+Math.sin(u.a)*u.r)}}},
+    {t:2,up(k){for(const s of sp){const u=s.userData;u.a+=.08;u.r+=.03;u.h+=.03;s.position.set(n.wx+Math.cos(u.a)*u.r,u.h,n.wz+Math.sin(u.a)*u.r);s.material.opacity=.9*(1-k)}if(Math.random()<.1)bp(900+Math.random()*400,.04,'sine',.02)}},
+    {t:1,go(){tune([392,523,659]);n.rot=Math.atan2(P.x-n.wx,P.z-n.wz)},up(k){n.ch.root.position.y=.5+Math.sin(k*Math.PI)*.7;n.ch.root.rotation.y=n.rot}},
+    {t:2.2,cap:['Arlo','GAH! What... who... what YEAR is it?']}],()=>{n.ch.root.position.y=.5;save()})};
+SCF.oldone=function(d){const bx=d&&d.bx!=null?d.bx:P.x+Math.sin(P.rot)*4,bz=d&&d.bz!=null?d.bz:P.z+Math.cos(P.rot)*4,c=S.bag.find(f=>fd(f)[0]=='The Old One');
+  const fi=Math.max(0,ISL[4].f.findIndex(f=>f[0]=='The Old One')),sp=new T3.Sprite(new T3.SpriteMaterial({map:ftex('f4-'+fi,spr(4,fi)),transparent:true,alphaTest:.5,fog:false}));sp.scale.set(9,5.4,1);const gem=gemObj(GEMC.Shadow,1.3),yw=yawFrom(P.x,P.z,bx,bz)+.9;
+  const from=V3(bx-2.5,-2,bz),to=V3(bx+2.5,-2,bz);let a;
+  playScene([{t:1.4,cap:['','The deep water boils...'],go(){orbit(bx,2.2,bz,11,yw,.2)},up(){if(Math.random()<.5)burst(bx+(Math.random()-.5)*3,.1,bz+(Math.random()-.5)*3,'#b46aff',2,1.5,.8)}},
+    {t:1.1,cap:['','The Old One rises!'],go(){sAdd(sp);splashAt(bx,bz,2.5);shake=.25;bp(70,.4,'sawtooth',.06)},up(k){sp.position.copy(lerpV(from,V3(bx,4.5,bz),ez(k)));sp.material.rotation=.6-k*.6}},
+    {t:.5,go(){gem.position.set(bx,4.6,bz);sAdd(gem);tune([392,494,587,784])}},
+    {t:1.2,cap:['','It spits out the Shadow Gem!'],go(){a=gem.position.clone()},up(k){sp.position.copy(lerpV(V3(bx,4.5,bz),to,ez(k)));sp.material.rotation=-k*.8;gem.position.copy(lerpV(a,pChest(),ez(k),1.5));gem.scale.setScalar(1.3-.8*k)}},
+    {t:1.6,cap:['','You let the Old One go. It dives home, free.'],go(){gem.visible=false;burst(P.x,P.y+1.4,P.z,GEMC.Shadow,22,2.6,1.1);splashAt(bx+2.5,bz,3);splashAt(bx+2.5,bz,1.6);sp.visible=false;shake=.3;bp(60,.5,'sawtooth',.06);
+      if(c){S.bag=S.bag.filter(f=>f!==c);hud()}}}],()=>{msg('SHADOW GEM<br>Five gems found!','#b46aff',3000);save()})};
+
+/* ---- hooks: camera, input lock, arms, act targets ---- */
+{const _u=updateCam;updateCam=function(dt,snap){_u(dt,snap);if(!CUT)return;const k=1-Math.exp(-dt*CC.sp);CC.pos.lerp(CC.tp,k);CC.look.lerp(CC.tl,1-Math.exp(-dt*CC.sp*1.3));
+  camera.position.copy(CC.pos);if(shake>0){camera.position.x+=(Math.random()-.5)*shake;camera.position.y+=(Math.random()-.5)*shake}camera.lookAt(CC.look);sun.position.set(CC.look.x+10,CC.look.y+18,CC.look.z+8);sun.target.position.copy(CC.look)}}
+{const _t=tick;tick=function(dt){if(CUT){for(const k in KEYS)KEYS[k]=false;JOY.x=JOY.y=0;BM.v*=.9}_t(dt);tickProps(dt);cutTick(dt);
+  if(ARMS){P.ch.armL.rotation.x=P.ch.armR.rotation.x=-2.8;P.ch.armL.rotation.z=.25;P.ch.armR.rotation.z=-.25}}}
+{const _a=action;action=function(){if(CUT)return cutSkip();if(started&&!fading&&!CH&&!D&&!M&&!fishing()){const t=target();if(t&&t.k=='act'){SCF.act(t.q);return}}return _a()}}
+function actPos(q){if(q.at=='lantern'&&Wd.lant)return{x:Wd.lant.x,z:Wd.lant.z,r:3.4};if(q.at=='heart'&&Wd.heart)return{x:Wd.heart.x,z:Wd.heart.z,r:3};
+  if(q.at=='forge'){const n=Wd.npcs.find(n=>n.id=='ember');if(n)return{x:n.wx,z:n.wz,r:2.8}}return null}
+function actQ(){const q=qCur();if(!q||!S||S.qs!='active'||q.type!='act'||qDone(q)||!Wd||Wd.i!=q.isl)return null;return q}
+{const _tg=target;target=function(){if(!CUT&&!BM.on&&!P.ilt){const q=actQ();if(q){const p=actPos(q);if(p&&Math.hypot(P.x-p.x,P.z-p.z)<p.r)return{k:'act',q}}}return _tg()}}
+HINT.act=t=>`<kbd>E</kbd>${t.q.hint}`;
+let ACTB=null;function tickActBeam(dt){const q=actQ(),p=q&&actPos(q);if(!p){if(ACTB)ACTB.visible=false;return}
+  if(!ACTB){ACTB=new T3.Mesh(new T3.CylinderGeometry(.3,.6,16,16,1,true),new T3.MeshBasicMaterial({color:'#ffd23f',transparent:true,opacity:.3,blending:T3.AdditiveBlending,depthWrite:false,side:T3.DoubleSide}));scene.add(ACTB)}
+  ACTB.visible=!CUT;const y=q.at=='lantern'?Wd.lant.y:finalH(Wd,p.x,p.z);ACTB.position.set(p.x,y+8,p.z);ACTB.material.opacity=.18+Math.sin(clockT*3)*.08;ACTB.rotation.y+=dt}
+{const _q=qEvent;qEvent=function(kind,d){const q=qCur(),was=q&&qDone(q),bx=G.bx,bz=G.bz;_q(kind,d);if(q&&q===qCur()&&!was&&qDone(q)&&q.fx&&SCF[q.fx])setTimeout(()=>SCF[q.fx]({bx,bz}),q.fx=='oldone'?2600:700)}}
+
+{const _s=say;say=function(...a){if(CUT){(CUT.q||(CUT.q=[])).push(a);return}return _s(...a)}}
+
 /* ================= STORY ENGINE: quest types for the Tide Lantern story ================= */
-const storyItems=()=>{const out=[];for(const q of QUESTS.slice(0,S.q)){const r=q.rw||{};if(r.item)out.push(r.item);if(r.items)out.push(...r.items)}return out};
+const storyItems=()=>{const out=[];for(const q of QUESTS.slice(0,S.q)){const r=q.rw||{};if(r.item)out.push(r.item);if(r.items)out.push(...r.items)}return[...new Set(out)]};
 function qIslet(l){const q=qCur();if(!q||S.qs!='active'||q.type!='islet'||!Wd||Wd.i!=q.isl||S.qp.n>=1)return false;const L=Wd.ilts||[],k=L.some(x=>x.k==q.k)?q.k:(L[0]&&L[0].k);return l.k==k}
-function storyTarget(q){if(q.at=='bigTree'&&Wd.bigTree)return Wd.bigTree;const L=Wd.ilts||[];return L[0]||null}
+function storyTarget(q){if(q.at=='bigTree'&&Wd.bigTree)return Wd.bigTree;if(q.at=='gull'&&Wd.gull)return Wd.gull;const L=Wd.ilts||[];return L[0]||null}
 let stT=0,stMsg='';
-function storyTick(dt){stT-=dt;if(stT>0||!S||!started)return;stT=.4;const q=qCur();if(!q||S.qs!='active'||!Wd)return;
+function storyTick(dt){tickActBeam(dt);stT-=dt;if(stT>0||!S||!started||CUT)return;stT=.4;const q=qCur();if(!q||S.qs!='active'||!Wd)return;
   if(q.type=='dig'&&S.qp.n<1&&S.isl==q.isl&&Wd.i==q.isl&&!(S.dig&&S.dig.isl==q.isl)){
     const T=(Wd.trees||[]).slice().sort((a,b)=>Math.hypot(b.x-Wd.spawn3.x,b.z-Wd.spawn3.z)-Math.hypot(a.x-Wd.spawn3.x,a.z-Wd.spawn3.z));let spot=null;
     for(const t of T){for(const a of[0,1.6,3.1,4.7]){const x=t.x+Math.cos(a)*1.1,z=t.z+Math.sin(a)*1.1,tt=Wd.get(Math.floor(x),Math.floor(z));if(tt==GRASS||tt==PATH){spot={x,z};break}}if(spot)break}
     if(!spot)spot={x:Wd.spawn3.x+3,z:Wd.spawn3.z-6};S.dig={isl:q.isl,x:spot.x,z:spot.z,story:1};placeDig();if(stMsg!='dig'+S.q){stMsg='dig'+S.q;msg('A GOLDEN BEAM<br>rises somewhere on the island','#ffd23f',2600)}}
   if(q.type=='islet'&&S.qp.n<1&&Wd.i==q.isl){const l=(Wd.ilts||[]).find(qIslet);if(l){l.chest.visible=true;burst(l.cx,1.6,l.cz,'#ffd23f',3,2,1.2);if(Math.random()<.5)burst(l.cx,4+Math.random()*3,l.cz,'#fff6b0',2,1,1)}}
-  if(q.type=='sailto'&&S.qp.n<1&&Wd.i==q.isl){const t=storyTarget(q);if(t){burst(t.x,6+Math.random()*3,t.z,'#ffd8ec',3,2,1.5);
-    if(BM.on&&Math.hypot(P.x-t.x,P.z-t.z)<(t.r||4)+9){for(let k=0;k<4;k++)setTimeout(()=>burst(t.x,7,t.z,'#ff9ac2',18,4,1.6),k*200);tune([659,880,1175,1568]);msg('THE CONCH SINGS<br>A gem tumbles from the ancient tree!','#ff9ac2',3200);qEvent('sailto')}}}}
+  if(q.type=='sailto'&&S.qp.n<1&&Wd.i==q.isl){const t=storyTarget(q);if(t){if(q.at=='gull')burst(t.x,2+Math.random()*2,t.z,'#2affd0',2,1.4,1);else burst(t.x,6+Math.random()*3,t.z,'#ffd8ec',3,2,1.5);
+    if(BM.on&&!fishing()&&Math.hypot(P.x-t.x,P.z-t.z)<(t.r||4)+(q.at=='gull'?5:9))(q.at=='gull'?SCF.snag:SCF.tree)()}}}
 {const _t=tickWorld;tickWorld=function(dt){_t(dt);storyTick(dt)}}
+
 
 /* ===== boat parking: dock at any shore, the boat waits where you left it ===== */
 function shoreSpot(){const a0=BM.rot;for(const da of[0,.5,-.5,1.1,-1.1,1.57,-1.57])for(const s of[1.5,2.1,2.7,3.3]){const a=a0+da,x=BM.x+Math.sin(a)*s,z=BM.z+Math.cos(a)*s,t=Wd.get(Math.floor(x),Math.floor(z));if(t!=DOCK&&walkable(t)&&free(x,z))return{x,z}}return null}
@@ -2594,7 +2722,7 @@ addEventListener('pointermove',e=>{if(!TP.has(e.pointerId))return;TP.set(e.point
 /* the big action button says what it will do */
 let actTxt='-';
 function actLabel(){const de=document.documentElement;de.classList.toggle('playing',!!started);de.classList.toggle('ui',!!(D||M||CH));de.classList.toggle('mopen',!!M||svOpen()||!$('#msheet').hidden);de.classList.toggle('fishing',fishing());let t='';if(CH)t=CH.ready?'OK':'';else if(D)t='Next';else if(M||fading||!started)t='';else if(G.ph=='bite')t='HOOK!';else if(G.ph=='reel')t='REEL!';else if(G.ph=='wait'||G.ph=='cast')t='Wait';
-  else{const g=target();t=g?({npc:'Talk',boat:'Board',dig:'Dig',dock:'Dock',sea:'Cast',tree:'Shake',pool:'Touch',lava:'Cast',ice:'Drill',water:'Cast',land:'Land',board:'Board',ichest:'Open',iwater:'Cast',shore:'Dock',call:'Call'}[g.k]||'Go'):''}
+  else{const g=target();t=g?({npc:'Talk',boat:'Board',dig:'Dig',dock:'Dock',sea:'Cast',tree:'Shake',pool:'Touch',lava:'Cast',ice:'Drill',water:'Cast',land:'Land',board:'Board',ichest:'Open',iwater:'Cast',shore:'Dock',call:'Call',act:(g.q&&g.q.btn)||'Go'}[g.k]||'Go'):''}
   if(t!==actTxt){actTxt=t;const b=$('#bA');b.textContent=t||'E';b.classList.toggle('hot',t=='HOOK!'||t=='REEL!');b.classList.toggle('idle',!t)}}
 /* menu sheet replaces the desktop button row */
 function sheetOpen(){const it=[['Bag','bBag'],['Quests','bQuest'],['Online co-op','bOnline'],...(MP.on?[['Chat','chat']]:[]),['Save file','bSave'],[MUS.on?'Music on':'Music off','bMus'],['Next song','bNext'],['Return to dock','bHome'],[S&&S.mute?'Sound off':'Sound on','bSnd'],['Full screen','bFull']];
@@ -2609,7 +2737,7 @@ function goFull(){const el=document.documentElement;if(!el.requestFullscreen||do
 if(TOUCH)$('#dmore').textContent='Tap to continue';
 
 /* ================= BOOT ================= */
-function begin(){started=true;P.ilt=null;BM.park=null;if(S&&S.story!==2){const had=S.q>0||S.qs!='offer';S.story=2;S.q=0;S.qs='offer';S.qp={n:0};S.pages=[];if(had)setTimeout(()=>msg('A NEW STORY BEGINS<br>Talk to Old Gil','#ffd23f',3200),1200)}if(TOUCH)goFull();BM.on=false;S.inv=S.inv||{};S.chests=S.chests||[];S.buf=S.buf||{};if(CO.on&&!MP.host&&CO.base)Object.assign(S,clone(CO.base));S.feat=S.feat||[];for(let k=0;k<Math.max(S.isl,S.boat);k++)unlockFeat(k,true);$('#title').hidden=true;['#hud','#quest','#btns'].forEach(q=>$(q).hidden=false);showIsland(S.isl);
+function begin(){started=true;P.ilt=null;BM.park=null;if(S&&S.story!==3){if(S.story===2){const OLD=[0,1,2,3,4,7,8,9,10,11,14,15,17,18,19,22,25,26,27,29,30,32],had=S.q>0;S.q=OLD[Math.min(S.q,OLD.length-1)];S.qs='offer';S.qp={n:0};S.story=3;if(had)setTimeout(()=>msg('THE STORY GREW<br>New chapters await','#ffd23f',3200),1200)}else{const had=S.q>0||S.qs!='offer';S.story=3;S.q=0;S.qs='offer';S.qp={n:0};S.pages=[];if(had)setTimeout(()=>msg('A NEW STORY BEGINS<br>Talk to Old Gil','#ffd23f',3200),1200)}}if(TOUCH)goFull();BM.on=false;S.inv=S.inv||{};S.chests=S.chests||[];S.buf=S.buf||{};if(CO.on&&!MP.host&&CO.base)Object.assign(S,clone(CO.base));S.feat=S.feat||[];for(let k=0;k<Math.max(S.isl,S.boat);k++)unlockFeat(k,true);$('#title').hidden=true;['#hud','#quest','#btns'].forEach(q=>$(q).hidden=false);showIsland(S.isl);
   if(S.px!=null&&free(S.px,S.py)){P.x=S.px;P.z=S.py}else{P.x=Wd.spawn3.x;P.z=Wd.spawn3.z}P.rot=Math.PI;P.y=groundAt(P.x,P.z);CAM.yaw=0;snapCam();
   MUS.on=S.music!==false;$('#bMus').textContent=MUS.on?'Music on':'Music off';audioKick();if(MUS.master)MUS.master.gain.setTargetAtTime(MUS.on?MVOL:0,AC.currentTime,.05);hud();renderQuest();if(MP.on&&MP.host){CO.on=true;CO.base=shareOf(S);mpSend({t:'w',s:shareOf(S)})}applyPrices()}
 function newGame(){S=fresh();begin();msg('BLOSSOM COVE<br>Find Old Gil. Look for the !','#ffd23f',3500);save();tune([392,523,659,784])}
