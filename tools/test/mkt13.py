@@ -1,0 +1,6 @@
+s=open('/home/claude/Reel-Fortune-v13-preview.html').read()
+a="requestAnimationFrame(gameFrame);\n\n}"
+assert s.count(a)==1
+s=s.replace(a,"requestAnimationFrame(gameFrame);window.__rf={get S(){return S},set S(v){S=v},P,G,MUS,MP,CO,BM,JOY,get W(){return Wd},travel,CAM,target,save,load,boatOut,landIslet,boardIslet,hasF,unlockFeat,get CH(){return CH},closeChest,get boatG(){return boatG},get AC(){return AC},menu,mpRender,talk,makeChar,NPC,MODERN,scene,chestLoot,crateLoot,ITEMS,mpHost,mpJoin,crewMult,PLAY,musNext,startSong,QUESTS,qCur,qDone,qEvent,openIslet,digUp,spin,shakeTree,blessPool,storyItems,action,boardBoat,dockShore,returnToDock,placeBoat,coRefresh,PLOOK,PSTYLE,callBoat,shoreSpot,TURI,chestCan,SCF,QI,lanternGems,actPos,findSpot,scene,R3,set REALFX(v){REALFX=v},arkSpot,arkState,past,yachtHere,ico,spr,ISL,BOATS,makeBoat,GLB,showIsland,playScene,orbit,get CUT(){return CUT},get flags(){return{st:started,fd:fading,CH:!!CH,D:!!D,M:!!M,fi:fishing()}}};\n\n}")
+s=s.replace('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','three.min.js').replace('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js','GLTFLoader.js')
+open('/home/claude/mob/srv/t13.html','w').write(s)
