@@ -331,7 +331,7 @@ html.touch #np{bottom:auto;top:calc(48px + env(safe-area-inset-top))}
       <span><b>O</b> online co-op · <b>T</b> chat</span>
     </div>
     <div class="gap" style="justify-content:center">
-      <button class="btn big go" id="bNew">New game</button><div style="position:fixed;right:10px;bottom:8px;font:600 11px system-ui;color:#fff;opacity:.75;pointer-events:none;text-shadow:0 1px 2px #0008">Remaster preview 13.1 &middot; separate save</div><button hidden></button>
+      <button class="btn big go" id="bNew">New game</button><div style="position:fixed;right:10px;bottom:8px;font:600 11px system-ui;color:#fff;opacity:.75;pointer-events:none;text-shadow:0 1px 2px #0008">Remaster preview 13.2 &middot; separate save</div><button hidden></button>
       <button class="btn big" id="bCont" hidden>Continue</button>
     </div>
     <div class="gap" style="justify-content:center;margin-top:8px"><button class="btn ghost" id="tLoad" style="font-size:15px">Load a save file</button></div>
@@ -1447,7 +1447,7 @@ let OCCF=new Set();
 function fadeObj(o,on){o.traverse(m=>{if(m.userData.isOl){m.visible=!on;return}if(!m.isMesh)return;if(on){if(!m.userData.fm){m.userData.om=m.material;const f=m.material.clone();f.transparent=true;f.opacity=Math.min(f.opacity,.22);f.depthWrite=false;m.userData.fm=f}m.material=m.userData.fm}else if(m.userData.om)m.material=m.userData.om})}
 function occFade(dir,dist){RC.far=dist-.4;RC.camera=camera;RC.set(camTgt,dir);const now=new Set();for(const h of RC.intersectObjects(Wd.occ,true)){let o=h.object;while(o&&!Wd.occ.includes(o))o=o.parent;if(o)now.add(o)}
   for(const o of OCCF)if(!now.has(o))fadeObj(o,false);for(const o of now)if(!OCCF.has(o))fadeObj(o,true);OCCF=now}
-const BUILD='13.1';
+const BUILD='13.2';
 (async()=>{try{if(location.protocol=='file:')return;const t=await fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(r=>r.text()),m=t.match(/const BUILD='([^']+)'/);
   if(m&&m[1]!==BUILD){let n=0;try{n=+(sessionStorage.getItem('rf-reload-'+m[1])||0);sessionStorage.setItem('rf-reload-'+m[1],n+1)}catch(e){}if(n<1)location.replace(location.pathname+'?v='+m[1])}}catch(e){}})();
 const storyIsl=()=>{if(!S)return 0;let m=0;for(let i=1;i<ISL.length;i++){const k=QUESTS.findIndex(q=>q.type=='visit'&&q.isl==i);if(k<0||S.q>=k)m=i;else break}return m};
@@ -3064,7 +3064,7 @@ addEventListener('mousemove',e=>{if(!PLK())return;CAM.yaw-=e.movementX*.0024;CAM
 scene.add(camera);
 const VM=(()=>{const g=new T3.Group(),jac=mat('#c23a2a',{roughness:.8}),cuff=mat('#8a2420'),skin=mat('#e3ad86',{roughness:.6}),wood=mat('#6a4428',{roughness:.5}),metal=mat('#c8c8d0',{roughness:.3,metalness:.6});
   const limb=(a,b,r,m)=>{const d=new T3.Vector3().subVectors(b,a),L=d.length(),o=mesh(new T3.CylinderGeometry(r*.9,r,L,10),m,false,false);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T3.Vector3(0,1,0),d.normalize());return o};
-  const hR=new T3.Group();hR.position.set(.24,-.24,-.5);g.add(hR);
+  const hR=new T3.Group();hR.position.set(.2,-.185,-.47);g.add(hR);
   const sleeve=limb(new T3.Vector3(.4,-.6,-.08),new T3.Vector3(.245,-.27,-.45),.07,jac);g.add(sleeve);g.add(limb(new T3.Vector3(.25,-.28,-.43),new T3.Vector3(.243,-.258,-.47),.074,cuff));
   const hand=mesh(new T3.SphereGeometry(.05,12,9),skin,false,false);hand.scale.set(1,.9,1.25);hR.add(hand);const thumb=mesh(new T3.CylinderGeometry(.014,.016,.06,8),skin,false,false);thumb.position.set(-.035,.018,-.02);thumb.rotation.set(-.9,0,.6);hR.add(thumb);
   const rod=new T3.Group();hR.add(rod);const rl=1.9,shaft=mesh(new T3.CylinderGeometry(.005,.012,rl,8),wood,false,false);shaft.rotation.x=-Math.PI/2;shaft.position.z=-rl/2+.12;rod.add(shaft);
@@ -3204,6 +3204,24 @@ function landSwap(name,parent,hide,pos,ry){glbUse('land0',src=>{let o=null;src.t
       if(tf){const im=new T3.InstancedMesh(tf.geometry,tf.material.clone(),14);im.material.side=T3.DoubleSide;const m=new T3.Matrix4();
         for(let k=0;k<14;k++){const a=k*2.4,d=.6+(k%5)*.3;m.compose(_kv.set(Math.cos(a)*d,.17,Math.sin(a)*d),_kq.setFromEuler(_ke.set(0,a,0)),_ks.set(1.3,1.3,1.3));im.setMatrixAt(k,m)}im.frustumCulled=false;g.add(im)}
       rock.visible=tr.visible=cn.visible=false;top.material=top.material.clone();top.scale.set(.98,1,.98)})}}}
+/* first-person hands, sleeves, rod and reel from Blender; the existing viewmodel animation drives them */
+glbLoad('fp','assets/fp_kit.glb');
+glbUse('fp',src=>{const get=n=>{let o=null;src.traverse(x=>{if(x.isMesh&&x.name==n)o=x});return o};
+  VM.g.traverse(o=>{if(o.isMesh)o.visible=false});
+  const add=(n,parent)=>{const s=get(n);if(!s){console.warn('fp piece missing',n);return}const m=new T3.Mesh(s.geometry,s.material);m.renderOrder=5;m.frustumCulled=false;m.name='fp_'+n;parent.add(m)};
+  add('arm_r',VM.hR);add('rod',VM.rod);add('crank',VM.crank);add('arm_l',VM.hL)});
+/* the angler from Blender: one piece per joint, so walking, casting and reeling animations drive it unchanged; jacket tinted per player */
+glbLoad('hero','assets/hero.glb');
+{const _mh=makeHero;makeHero=function(L){const h=_mh(L);const J=L.shirt||'#e8382f';
+  glbUse('hero',src=>{const M={};src.traverse(o=>{if(o.isMesh)M[o.name]=o});let jm=null;
+    const swap=(g,names)=>{if(!g)return;for(const c of g.children)if(c.isMesh)c.visible=false;
+      for(const n of names){const s=M[n];if(!s)continue;let mt=s.material;if(/_j$/.test(n)){if(!jm){jm=s.material.clone();jm.color.set(J)}mt=jm}
+        const m=new T3.Mesh(s.geometry,mt);m.castShadow=true;m.receiveShadow=true;m.userData.noOl=1;m.name='hero_'+n;g.add(m)}};
+    swap(h.body.children[0],['core','core_j','buttons']);swap(h.legL,['thigh_l']);swap(h.knL,['shin_l']);swap(h.legR,['thigh_r']);swap(h.knR,['shin_r']);
+    swap(h.armL,['uarm_l_j']);swap(h.elL,['farm_l','farm_l_j']);swap(h.armR,['uarm_r_j']);swap(h.elR,['farm_r','farm_r_j']);swap(h.head,['head'])});
+  return h}}
+/* the local player was built at startup, before this loaded: rebuild their look once so it picks up the Blender angler */
+glbUse('hero',()=>{try{if(P.ch&&P.ch.head&&!P.ch.head.getObjectByName('hero_head'))setLocalLook((typeof MPP!='undefined'&&MPP.col)||COLS[0])}catch(e){console.warn('hero swap',e)}});
 
 /* ================= STORY ENGINE: quest types for the Starfall Ark story ================= */
 const storyItems=()=>{const out=[];for(const q of QUESTS.slice(0,S.q)){const r=q.rw||{};if(r.item)out.push(r.item);if(r.items)out.push(...r.items);for(const u of q.use||[]){const i=out.lastIndexOf(u);if(i>=0)out.splice(i,1)}}return[...new Set(out)]};
