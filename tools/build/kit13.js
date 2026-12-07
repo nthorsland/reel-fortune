@@ -81,3 +81,43 @@ glbUse('folk',src=>{const geo={};let mt=null,wuv=[.5,.5];
   // villagers already standing on the island were built before this arrived: rebuild them in place
   try{if(Wd&&Wd.npcs)for(const n of Wd.npcs){const o=n.ch;if(!o||!o.root.parent)continue;const ch=makeChar(Object.assign({},NPC[n.id].look,MODERN[n.id]));
     ch.root.position.copy(o.root.position);ch.root.rotation.copy(o.root.rotation);ch.root.scale.copy(o.root.scale);o.root.parent.add(ch.root);o.root.parent.remove(o.root);n.ch=ch}}catch(e){console.warn('folk rebuild',e)}});
+/* first person: the rod only comes out near water, on a boat or while fishing; it lowers out of the way for villagers and conversations */
+const RODV={out:0,t:0,near:false};
+function rodWanted(){if(!started||CUT)return false;if(fishing()||G.ph=='show'||BM.on)return true;if(D||M)return false;
+  const t=target();if(t&&t.k=='npc')return false;if(t&&(t.k=='water'||t.k=='ice'||t.k=='sea'||t.k=='shore'))return true;
+  RODV.t-=1/60;if(RODV.t<=0){RODV.t=.2;RODV.near=false;if(Wd)for(let a=0;a<8&&!RODV.near;a++){const dx=Math.cos(a*.785),dz=Math.sin(a*.785);for(let r=1;r<=3.5;r+=.8)if(fishable(Wd.get(Math.floor(P.x+dx*r),Math.floor(P.z+dz*r)))){RODV.near=true;break}}}
+  return RODV.near}
+{const _vt=vmTick;vmTick=function(dt){_vt(dt);if(!VM.g.visible)return;const want=rodWanted()?1:0;RODV.out+=(want-RODV.out)*(1-Math.exp(-dt*(want?7:5)));
+  const k=1-RODV.out,e=k*k*(3-2*k);VM.g.position.y-=e*.6;VM.g.position.x+=e*.12;VM.g.rotation.x=-e*.9;if(RODV.out<.02)VM.g.visible=false}}
+/* boats from Blender: every tier swapped in place, glowing trim drawn unlit */
+glbLoad('boats','assets/boats.glb');
+{const _mb=makeBoat,GLOWC={5:'#ffe08a',6:'#ff7a1a'};makeBoat=function(t){const g=_mb(t);
+  glbUse('boats',src=>{const M={};src.traverse(o=>{if(o.isMesh)M[o.name]=o});const b=M['boat'+t];if(!b)return;
+    for(const c of g.children)if(c.isMesh)c.visible=false;
+    const m=new T3.Mesh(b.geometry,b.material);m.castShadow=m.receiveShadow=true;m.userData.noOl=1;m.name='boatkit_'+t;g.add(m);
+    const gl=M['boat'+t+'_glow'];if(gl){const gm=new T3.Mesh(gl.geometry,new T3.MeshBasicMaterial({color:GLOWC[t]||'#ffd080'}));gm.userData.noOl=1;g.add(gm)}});
+  return g}}
+/* story set pieces from Blender: the Ark's structural stages, Vex's yacht, the jungle temple, the lava caldera.
+   Everything that animates or glows with the story (compass, star engine, sails, egg, rune door, vines, lava pool) stays as it was. */
+glbLoad('story','assets/story_kit.glb');
+function storyMesh(src,n,clone){let o=null;src.traverse(x=>{if(x.isMesh&&x.name==n)o=x});if(!o)return null;const m=new T3.Mesh(o.geometry,clone?o.material.clone():o.material);m.castShadow=m.receiveShadow=true;m.userData.noOl=1;m.name='story_'+n;return m}
+{const _ba=buildArk;buildArk=function(W,grp){_ba(W,grp);const A=W.ark;if(!A)return;
+  glbUse('story',src=>{for(const k of['cradle','keel','ribs','planks','mast']){const p=A.parts[k];if(!p)continue;const m=storyMesh(src,'ark_'+k);if(!m)continue;
+    p.traverse(o=>{if(o.isMesh)o.visible=false});p.add(m)}})}}
+{const _my=makeYacht;makeYacht=function(){const g=_my();glbUse('story',src=>{const m=storyMesh(src,'yacht');if(!m)return;g.children[0].visible=false;g.add(m)});return g}}
+{const _bt=buildTemple;buildTemple=function(W,grp){_bt(W,grp);const T=W.temple;if(!T)return;glbUse('story',src=>{const m=storyMesh(src,'temple',true);if(!m)return;T.g.children[0].visible=false;T.g.add(m)})}}
+{const _bc=buildCaldera;buildCaldera=function(W,grp){_bc(W,grp);const C=W.cald;if(!C)return;glbUse('story',src=>{const m=storyMesh(src,'caldera');if(!m)return;C.g.children[0].visible=false;C.g.add(m);
+  const gl=storyMesh(src,'caldera_glow');if(gl){gl.material=new T3.MeshBasicMaterial({color:'#ff6a1a'});gl.castShadow=false;C.g.add(gl)}})}}
+/* ---- the Star Whale: Blender body and tail; keeps the game's eyes, sparkles and halo ---- */
+glbLoad('whale','assets/whale.glb');let WHALEM=null;
+function whaleMat(src){if(WHALEM)return WHALEM;let mp=null;src.traverse(o=>{if(o.isMesh&&!mp)mp=o.material.map});
+  return WHALEM=new T3.MeshLambertMaterial({map:mp,emissiveMap:mp,emissive:'#ffffff',emissiveIntensity:.6,fog:false})}
+{const _mw=makeWhale;makeWhale=function(sc,glow){const g=_mw(sc,glow),tail=g.userData.tail;
+  glbUse('whale',src=>{const mat=whaleMat(src),get=n=>{let o=null;src.traverse(x=>{if(x.isMesh&&x.name==n)o=x});return o};
+    const b=get('whale'),t=get('whale_tail');if(!b||!t)return;
+    const hideL=p=>{for(const c of p.children)if(c.isMesh&&c.material&&c.material.isMeshLambertMaterial)c.visible=false};hideL(g);hideL(tail);
+    const bm=new T3.Mesh(b.geometry,mat),tm=new T3.Mesh(t.geometry,mat);bm.userData.noOl=tm.userData.noOl=1;g.add(bm);tail.add(tm);
+    // sit the eyes on the new hull: cast in from the side at eye height
+    const rc=new T3.Raycaster(),hit=[];for(const c of g.children)if(c.isMesh&&c.material&&c.material.isMeshBasicMaterial&&c.geometry.parameters&&c.geometry.parameters.radius<.2){
+      const sx=Math.sign(c.position.x)||1;hit.length=0;rc.set(V3(sx*3,.1,2.55),V3(-sx,0,0));rc.intersectObject(bm,false,hit);if(hit[0]){c.position.copy(hit[0].point);c.position.x+=sx*.02}}})
+  return g}}
