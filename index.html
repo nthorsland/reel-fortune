@@ -239,6 +239,8 @@ html.mopen #bA,html.mopen #joy,html.mopen #bMenu{display:none}
 #msg,#toast{font-family:var(--read)!important;font-weight:900!important;letter-spacing:.3px}
 html.touch #msg{font-size:18px}
 html.touch #msg{top:31%}
+html #msg,html.touch #msg{left:calc(8px + env(safe-area-inset-left,0px));top:calc(84px + env(safe-area-inset-top,0px));transform:none;text-align:left;font-size:16px;max-width:min(340px,42vw);padding:4px 8px}
+html #toast,html.touch #toast{left:calc(10px + env(safe-area-inset-left,0px));top:calc(160px + env(safe-area-inset-top,0px));transform:none;text-align:left;font-size:15px;max-width:42vw}
 #np{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;transition:opacity .5s,transform .5s;z-index:6;pointer-events:none;
   font:800 15px var(--read);color:#fff6e0;background:rgba(30,16,6,.72);padding:6px 14px;border-radius:20px;white-space:nowrap}
 #np b{color:#ffd23f;margin-right:4px}#np.on{opacity:1;transform:translate(-50%,0)}
@@ -1411,7 +1413,7 @@ function updatePlayer(dt){if(BM.on)return updateBoat(dt);if(P.ilt)return updateI
   const spd=Math.hypot(P.vx,P.vz);
   if(spd>.02){if(ix||iz){if(G.ph=='show'||G.ph=='lost')G.ph='idle'}const nx=P.x+P.vx*dt;if(free(nx,P.z))P.x=nx;else P.vx=0;const nz=P.z+P.vz*dt;if(free(P.x,nz))P.z=nz;else P.vz=0}
   if(spd>.3)P.rot=angLerp(P.rot,Math.atan2(P.vx,P.vz),1-Math.exp(-dt*14));
-  if(G.ph=='show')P.rot=angLerp(P.rot,Math.atan2(camera.position.x-P.x,camera.position.z-P.z),1-Math.exp(-dt*8));
+  
   const pw=P.walk;P.walk+=dt*spd*2.9;if(spd>.5&&Math.floor(P.walk/Math.PI)!=Math.floor(pw/Math.PI))bp(80+Math.random()*20,.03,'triangle',.015);
   airStep(dt);P.ch.root.position.set(P.x,P.y,P.z);P.ch.root.rotation.y=P.rot;
   let pose=null,ga=-1.25;if(fishing()){pose='fish';if(G.ph=='cast')ga=G.t<.22?-2.9+G.t/.22*.3:-2.6+Math.min(1,(G.t-.22)/.15)*1.35}else if(G.ph=='show')pose='show';
@@ -1419,12 +1421,17 @@ function updatePlayer(dt){if(BM.on)return updateBoat(dt);if(P.ilt)return updateI
 
 /* ================= CAMERA ================= */
 const RC=new T3.Raycaster(),CAM={yaw:0,pitch:.64,dist:TOUCH?9.5:10.5},camPos=new T3.Vector3(0,20,20),camLook=new T3.Vector3(),camTgt=new T3.Vector3();let shake=0;
+/* things that block the view fade out instead of the camera moving */
+let OCCF=new Set();
+function fadeObj(o,on){o.traverse(m=>{if(m.userData.isOl){m.visible=!on;return}if(!m.isMesh)return;if(on){if(!m.userData.fm){m.userData.om=m.material;const f=m.material.clone();f.transparent=true;f.opacity=Math.min(f.opacity,.22);f.depthWrite=false;m.userData.fm=f}m.material=m.userData.fm}else if(m.userData.om)m.material=m.userData.om})}
+function occFade(dir,dist){RC.far=dist-.4;RC.camera=camera;RC.set(camTgt,dir);const now=new Set();for(const h of RC.intersectObjects(Wd.occ,true)){let o=h.object;while(o&&!Wd.occ.includes(o))o=o.parent;if(o)now.add(o)}
+  for(const o of OCCF)if(!now.has(o))fadeObj(o,false);for(const o of now)if(!OCCF.has(o))fadeObj(o,true);OCCF=now}
 function updateCam(dt,snap){let dist=CAM.dist,pitch=CAM.pitch;
   if(!started){CAM.yaw+=dt*.06;const I=ISL[Wd.i];camTgt.set(I.cx+.5,0,I.cy+2);dist=34;pitch=.5}
   else{if(KEYS.ArrowLeft)CAM.yaw+=dt*1.9;if(KEYS.ArrowRight)CAM.yaw-=dt*1.9;if(KEYS.ArrowUp)CAM.dist=Math.max(5,CAM.dist-dt*9);if(KEYS.ArrowDown)CAM.dist=Math.min(22,CAM.dist+dt*9);camTgt.set(P.x,P.y+1.05,P.z)}
   const mk=pt=>_v.set(Math.sin(CAM.yaw)*Math.cos(pt),Math.sin(pt),Math.cos(CAM.yaw)*Math.cos(pt));
   let dir=mk(pitch);
-  if(started&&Wd.occ){RC.far=dist;RC.camera=camera;for(let pt=pitch;pt<=1.45;pt+=.1){dir=mk(pt);RC.set(camTgt,dir);const hit=RC.intersectObjects(Wd.occ,true)[0];if(!hit)break;if(pt+.1>1.45)dist=Math.max(4.5,hit.distance-.4)}}
+  if(started&&Wd.occ)occFade(dir,dist);
   const d=dir.multiplyScalar(dist).add(camTgt);
   if(snap){camPos.copy(d);camLook.copy(camTgt)}else{camPos.lerp(d,1-Math.exp(-dt*7));camLook.lerp(camTgt,1-Math.exp(-dt*11))}
   camera.position.copy(camPos);if(shake>0){camera.position.x+=(Math.random()-.5)*shake;camera.position.y+=(Math.random()-.5)*shake;shake=Math.max(0,shake-dt*1.5)}
@@ -2493,7 +2500,7 @@ function updateIslet(dt){const l=P.ilt,can=started&&!D&&!M&&!fading&&!fishing()&
   const sp=(KEYS.ShiftLeft||KEYS.ShiftRight||Math.hypot(JOY.x,JOY.y)>.94?5.4:3.4)*(S&&S.boots?1.25:1),k=1-Math.exp(-dt*11);P.vx+=(ix*sp-P.vx)*k;P.vz+=(iz*sp-P.vz)*k;const spd=Math.hypot(P.vx,P.vz);
   if(spd>.02){if(ix||iz){if(G.ph=='show'||G.ph=='lost')G.ph='idle'}const nx=P.x+P.vx*dt,nz=P.z+P.vz*dt;if(iltFree(l,nx,P.z))P.x=nx;else P.vx=0;if(iltFree(l,P.x,nz))P.z=nz;else P.vz=0}
   if(spd>.3)P.rot=angLerp(P.rot,Math.atan2(P.vx,P.vz),1-Math.exp(-dt*14));
-  if(G.ph=='show')P.rot=angLerp(P.rot,Math.atan2(camera.position.x-P.x,camera.position.z-P.z),1-Math.exp(-dt*8));
+  
   const pw=P.walk;P.walk+=dt*spd*2.9;if(spd>.5&&Math.floor(P.walk/Math.PI)!=Math.floor(pw/Math.PI))bp(80+Math.random()*20,.03,'triangle',.015);
   P.y+=(iltY(l,P.x,P.z)-P.y)*(1-Math.exp(-dt*16));P.ch.root.position.set(P.x,P.y,P.z);P.ch.root.rotation.y=P.rot;
   if(boatG)boatG.position.y=waveY(boatG.position.x,boatG.position.z,clockT)-.02;
