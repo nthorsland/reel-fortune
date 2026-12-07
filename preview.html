@@ -331,7 +331,7 @@ html.touch #np{bottom:auto;top:calc(48px + env(safe-area-inset-top))}
       <span><b>O</b> online co-op · <b>T</b> chat</span>
     </div>
     <div class="gap" style="justify-content:center">
-      <button class="btn big go" id="bNew">New game</button><div style="position:fixed;right:10px;bottom:8px;font:600 11px system-ui;color:#fff;opacity:.75;pointer-events:none;text-shadow:0 1px 2px #0008">Remaster preview 13.0 &middot; separate save</div><button hidden></button>
+      <button class="btn big go" id="bNew">New game</button><div style="position:fixed;right:10px;bottom:8px;font:600 11px system-ui;color:#fff;opacity:.75;pointer-events:none;text-shadow:0 1px 2px #0008">Remaster preview 13.1 &middot; separate save</div><button hidden></button>
       <button class="btn big" id="bCont" hidden>Continue</button>
     </div>
     <div class="gap" style="justify-content:center;margin-top:8px"><button class="btn ghost" id="tLoad" style="font-size:15px">Load a save file</button></div>
@@ -912,21 +912,21 @@ function raiseF(W,x,z){let f=0;const tx=Math.floor(x),tz=Math.floor(z);for(let d
 function finalH(W,x,z){const h=heightAt(W.i,x,z),f=raiseF(W,x,z),base=Math.min(h,.34),tgt=Math.max(h,.52+Math.sin(x*.7+W.i)*Math.cos(z*.6)*.05);return base+(tgt-base)*f}
 function buildTerrain(W){const C=ISL[W.i].pal,pad=16,w=W.w+pad*2,h=W.h+pad*2;
   const g=new T3.PlaneGeometry(w,h,w*2,h*2);g.rotateX(-Math.PI/2);g.translate(W.w/2,0,W.h/2);
-  const p=g.attributes.position,col=new Float32Array(p.count*3),c=new T3.Color(),c2=new T3.Color();
+  const p=g.attributes.position,col=new Float32Array(p.count*3),tw=new Float32Array(p.count*3),c=new T3.Color(),c2=new T3.Color();
   for(let k=0;k<p.count;k++){const x=p.getX(k),z=p.getZ(k),y=finalH(W,x,z);p.setY(k,y);const t=W.get(Math.floor(x),Math.floor(z));
     const gr=Math.sin(x*1.3+W.i)*Math.cos(z*1.1)>.35?C.g2:C.g1;
     let pw=0;for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){if(W.get(Math.floor(x)+dx,Math.floor(z)+dz)!=PATH)continue;const qx=Math.max(Math.floor(x)+dx,Math.min(x,Math.floor(x)+dx+1)),qz=Math.max(Math.floor(z)+dz,Math.min(z,Math.floor(z)+dz+1));pw=Math.max(pw,1-Math.min(1,Math.hypot(x-qx,z-qz)/.45))}
     if(y>.44)c.set(gr).lerp(c2.set(C.path),pw);else if(y>.3)c.set(C.sand).lerp(c2.set(gr),(y-.3)/.14).lerp(c2.set(C.path),pw*.6);else if(y>.05)c.set(C.sand);
-    else if(y>-.14)c.set(C.sand).lerp(c2.set('#ffffff'),.25);else c.set(C.sand).lerp(c2.set(ENV[W.i].wc),Math.min(1,-y/1.4)*.75);col.set([c.r,c.g,c.b],k*3)}
-  g.setAttribute('color',new T3.BufferAttribute(col,3));const f=g.toNonIndexed(),fc=f.attributes.color.array,fp=f.attributes.position.array;
-  for(let k=0;k<fc.length;k+=9){const v=.95+hash3(fp[k]*.7,fp[k+2]*.7,W.i)*.1;for(let j=0;j<9;j++)fc[k+j]*=v}f.computeVertexNormals();return mesh(f,new T3.MeshPhongMaterial({vertexColors:true,shininess:4,specular:0x0a0a0a}),false,true)}
+    else if(y>-.14)c.set(C.sand).lerp(c2.set('#ffffff'),.25);else c.set(C.sand).lerp(c2.set(ENV[W.i].wc),Math.min(1,-y/1.4)*.75);col.set([c.r,c.g,c.b],k*3);{const q=(y-.3)/.14;tw.set(y>.44?[1-pw,0,pw]:y>.3?[(1-pw*.6)*q,(1-pw*.6)*(1-q),pw*.6]:[0,1,0],k*3)}}
+  g.setAttribute('color',new T3.BufferAttribute(col,3));g.setAttribute('tw',new T3.BufferAttribute(tw,3));const f=g.toNonIndexed(),fc=f.attributes.color.array,fp=f.attributes.position.array;
+  for(let k=0;k<fc.length;k+=9){const v=.95+hash3(fp[k]*.7,fp[k+2]*.7,W.i)*.1;for(let j=0;j<9;j++)fc[k+j]*=v}f.computeVertexNormals();return mesh(f,terrMat(),false,true)}
 
 /* ================= WATER: stylized shader. Turquoise shallows, deep blue further out, foam that laps the shore, sun glints ================= */
 const wgeo=new T3.PlaneGeometry(200,200,TOUCH?90:140,TOUCH?90:140);wgeo.rotateX(-Math.PI/2);
 const WHM={};
 const wmat=new T3.ShaderMaterial({transparent:true,fog:true,
   uniforms:Object.assign(T3.UniformsUtils.clone(T3.UniformsLib.fog),{t:{value:0},amp:{value:1},col:{value:new T3.Color(0x3f9ad8)},sky:{value:new T3.Color(0xffffff)},
-    sunD:{value:new T3.Vector3(.4,.8,.3)},sunC:{value:new T3.Color(0xffffff)},op:{value:.8},lava:{value:0},hm:{value:null},hb:{value:new T3.Vector4(-64,-64,128,128)},night:{value:0}}),
+    sunD:{value:new T3.Vector3(.4,.8,.3)},sunC:{value:new T3.Color(0xffffff)},op:{value:.8},lava:{value:0},hm:{value:null},hb:{value:new T3.Vector4(-64,-64,128,128)},night:{value:0},wN:{value:null},wk:{value:0}}),
   vertexShader:`uniform float t,amp;varying vec3 vW;
 #include <fog_pars_vertex>
 void main(){vec4 w=modelMatrix*vec4(position,1.);float x=w.x,z=w.z;
@@ -934,7 +934,7 @@ void main(){vec4 w=modelMatrix*vec4(position,1.);float x=w.x,z=w.z;
   vec4 mvPosition=viewMatrix*w;gl_Position=projectionMatrix*mvPosition;
 #include <fog_vertex>
 }`,
-  fragmentShader:`uniform float t,amp,op,night,lava;uniform vec3 col,sky,sunD,sunC;uniform sampler2D hm;uniform vec4 hb;varying vec3 vW;
+  fragmentShader:`uniform float t,amp,op,night,lava,wk;uniform vec3 col,sky,sunD,sunC;uniform sampler2D hm,wN;uniform vec4 hb;varying vec3 vW;
 #include <common>
 #include <fog_pars_fragment>
 float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -942,6 +942,7 @@ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i
 void main(){vec2 uv=(vW.xz-hb.xy)/hb.zw;float d=(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)?1.:texture2D(hm,uv).r;
   float x=vW.x,z=vW.z;
   vec3 n=normalize(vec3((-cos(x*.55+t*1.2)*.025-cos((x+z)*.3+t*.7)*.009)*amp+sin(x*2.1+z*1.3+t*1.9)*.045,1.,(sin(z*.65+t*.9)*.026-cos((x+z)*.3+t*.7)*.009)*amp+cos(z*2.3-x*.9+t*1.6)*.045));
+  if(wk>0.){vec2 r1=texture2D(wN,vW.xz*.09+vec2(t*.011,t*.007)).xy*2.-1.,r2=texture2D(wN,vW.xz*.21-vec2(t*.009,-t*.013)).xy*2.-1.;vec2 pn=(r1+r2)*.5*wk;n=normalize(n+vec3(pn.x,0.,pn.y)*.4);}
   vec3 V=normalize(cameraPosition-vW);
   vec3 shal=mix(col,vec3(.55,1.,.92),.42-night*.25),deep=col*vec3(.62,.72,.85);
   vec3 c=mix(shal,deep,smoothstep(.05,.75,d));
@@ -1323,22 +1324,22 @@ function buildIsland3D(W){const i=W.i,I=ISL[i],C=I.pal,grp=new T3.Group(),rnd=rn
   {const tm=buildTerrain(W);tm.userData.noOl=1;grp.add(tm)}const B=new Batch(),Bs=new Batch(),E=new Batch(),Cr=new Batch();W.props=[];W.lava=[];
   for(let z=0;z<W.h;z++)for(let x=0;x<W.w;x++){const t=W.get(x,z),cx=x+.5,cz=z+.5;
     if(t==TREE){const gx=cx+(rnd()-.5)*.3,gz=cz+(rnd()-.5)*.3;(W.trees||(W.trees=[])).push({x:gx,z:gz,y:finalH(W,gx,gz),cd:0});TREEF[ENV[i].tree](B,E,gx,finalH(W,gx,gz),gz,.85+rnd()*.35,rnd()*6.28,rnd,Cr,Bs)}
-    else if(t==ROCK){const y=finalH(W,cx,cz);if(rnd()<.5&&i<3){B.add(GEO.ico,m4(cx,y+.3,cz,rnd(),rnd()*3,0,.45,.36,.45),i==2?'#3a6a52':'#3f8a32');if(i<2)for(let k=0;k<5;k++){const a=rnd()*6.28;B.add(GEO.sph,m4(cx+Math.cos(a)*.32,y+.3+rnd()*.25,cz+Math.sin(a)*.32,0,0,0,.06),rnd()<.5?'#e8385a':'#5a6aff',0)}}
-      else{B.add(GEO.dode,m4(cx,y+.12,cz,rnd(),rnd()*3,rnd(),.42,.3,.38),i==3?'#3a3030':i==4?'#3a3458':'#8a8e98');B.add(GEO.dode,m4(cx+.3,y+.05,cz+.2,rnd(),rnd(),0,.16),'#7a7e88')}}
+    else if(t==ROCK){const y=finalH(W,cx,cz);if(rnd()<.5&&i<3){KB&&KB.put('bush',cx,y-.04,cz,hash3(cx,cz,1)*6.28,1.25);(KB?KB.fb:B).add(GEO.ico,m4(cx,y+.3,cz,rnd(),rnd()*3,0,.45,.36,.45),i==2?'#3a6a52':'#3f8a32');if(i<2)for(let k=0;k<5;k++){const a=rnd()*6.28;(KB?KB.fb:B).add(GEO.sph,m4(cx+Math.cos(a)*.32,y+.3+rnd()*.25,cz+Math.sin(a)*.32,0,0,0,.06),rnd()<.5?'#e8385a':'#5a6aff',0)}}
+      else{if(KB){KB.put(kitRock(cx,cz),cx,y-.14,cz,hash3(cx,cz,3)*6.28,.84,.8,.95);KB.put(kitRock(cz,cx),cx+.3,y-.08,cz+.2,hash3(cz,cx,3)*6.28,.32,.43,.4)}(KB?KB.fb:B).add(GEO.dode,m4(cx,y+.12,cz,rnd(),rnd()*3,rnd(),.42,.3,.38),i==3?'#3a3030':i==4?'#3a3458':'#8a8e98');(KB?KB.fb:B).add(GEO.dode,m4(cx+.3,y+.05,cz+.2,rnd(),rnd(),0,.16),'#7a7e88')}}
     else if(t==GRASS||t==PATH&&rnd()<.15){const y0=finalH(W,cx,cz);const n=t==PATH?1:3;
       for(let k=0;k<n;k++){const gx=x+.1+rnd()*.8,gz=z+.1+rnd()*.8,gy=finalH(W,gx,gz);
         if(i==2){if(rnd()<.2)Bs.add(GEO.hemi,m4(gx,gy-.02,gz,0,rnd()*3,0,.18,.09,.14),'#ffffff',.02);else if(rnd()<.3)Bs.add(GEO.cone3,m4(gx,gy+.08,gz,0,rnd()*3,0,.03,.18,.03),'#6a8a6a')}
         else if(i==3){if(rnd()<.06)E.add(GEO.box,m4(gx,gy+.005,gz,0,rnd()*3,0,.35,.02,.06),'#ff5a1a');else Bs.add(GEO.cone3,m4(gx,gy+.08,gz,0,rnd()*3,0,.03,.16,.03),'#5a4a3a')}
         else if(i==4){if(rnd()<.08)E.add(GEO.sph,m4(gx,gy+.04,gz,0,0,0,.05),rnd()<.5?'#3affd0':'#ff4fa3');else Bs.add(GEO.cone3,m4(gx,gy+.08,gz,0,rnd()*3,0,.03,.18,.03),'#3a3060')}
-        else Bs.add(GEO.cone3,m4(gx,gy+.1,gz,rnd()*.3-.15,rnd()*3,rnd()*.3-.15,.04,.22+rnd()*.12,.04),rnd()<.5?mix(C.g1,'#ffffff',.15):dk(C.g1,.12))}
-      if(t==GRASS&&i<2&&rnd()<.08){const fx=x+.2+rnd()*.6,fz=z+.2+rnd()*.6,fy=finalH(W,fx,fz);Bs.add(GEO.cyl,m4(fx,fy+.09,fz,0,0,0,.015,.18,.015),'#3f8a2a');Bs.add(GEO.sph,m4(fx,fy+.2,fz,0,0,0,.06),['#ffffff','#ffd23f','#ff7aa8','#8ab8ff'][rnd()*4|0],0)}}
+        else{const a1=rnd()*.3-.15,a2=rnd()*3,a3=rnd()*.3-.15,hh=.22+rnd()*.12,lt=rnd()<.5,cc=lt?mix(C.g1,'#ffffff',.15):dk(C.g1,.12);if(KB){if(k<2)KB.put('tuft',gx,gy-.01,gz,a2,.75+hh*1.5,null,null,lt?'#ffffff':'#d2dcc6');KB.fbs.add(GEO.cone3,m4(gx,gy+.1,gz,a1,a2,a3,.04,hh,.04),cc)}else Bs.add(GEO.cone3,m4(gx,gy+.1,gz,a1,a2,a3,.04,hh,.04),cc)}}
+      if(t==GRASS&&i<2&&rnd()<.08){const fx=x+.2+rnd()*.6,fz=z+.2+rnd()*.6,fy=finalH(W,fx,fz);{const fc=['#ffffff','#ffd23f','#ff7aa8','#8ab8ff'][rnd()*4|0],BF=KB?KB.fbs:Bs;if(KB){const a=hash3(fx,fz,4)*6.28,sc=.7+hash3(fz,fx,5)*.3;KB.put('flower_stem',fx,fy-.01,fz,a,sc);KB.put('flower_head',fx,fy-.01,fz,a,sc,null,null,fc)}BF.add(GEO.cyl,m4(fx,fy+.09,fz,0,0,0,.015,.18,.015),'#3f8a2a');BF.add(GEO.sph,m4(fx,fy+.2,fz,0,0,0,.06),fc,0)}}}
     else if(t==SAND&&rnd()<.05){const y=finalH(W,cx,cz);Bs.add(GEO.hemi,m4(x+rnd(),y,z+rnd(),0,rnd()*3,0,.08,.05,.08),rnd()<.5?'#fff4ec':'#f4b0a8',0)}}
   for(const hs of W.houses){const h=makeHouse(hs);grp.add(h);(W.occ||(W.occ=[])).push(h);(W.smoke||(W.smoke=[])).push(h.userData.smoke);(W.bulbs||(W.bulbs=[])).push(...h.userData.bulbs);
-    const bx=hs.x-.45,bz=hs.y+2.55;B.add(GEO.cyl,m4(bx,.55+.3,bz,0,0,0,.24,.6,.24),'#8a5028');B.add(GEO.cyl,m4(bx,.55+.48,bz,0,0,0,.25,.05,.25),'#3a3a3a',0);B.add(GEO.cyl,m4(bx,.55+.14,bz,0,0,0,.25,.05,.25),'#3a3a3a',0);W.props.push({x:bx,z:bz,r:.3})}
+    const bx=hs.x-.45,bz=hs.y+2.55;KB&&KB.put('barrel',bx,.55,bz,hash3(bx,bz,6)*6.28,1);(KB?KB.fb:B).add(GEO.cyl,m4(bx,.55+.3,bz,0,0,0,.24,.6,.24),'#8a5028');(KB?KB.fb:B).add(GEO.cyl,m4(bx,.55+.48,bz,0,0,0,.25,.05,.25),'#3a3a3a',0);(KB?KB.fb:B).add(GEO.cyl,m4(bx,.55+.14,bz,0,0,0,.25,.05,.25),'#3a3a3a',0);W.props.push({x:bx,z:bz,r:.3})}
   const deckM=tmat(texPlanks('#a46c3a'));
-  for(let z=0;z<W.h;z++)for(let x=0;x<W.w;x++)if(W.get(x,z)==DOCK){const d=mesh(new T3.BoxGeometry(1,.12,1.02),deckM,true,true);d.position.set(x+.5,.45,z+.5);grp.add(d);
-    for(const sx of[.06,.94])B.add(GEO.cyl,m4(x+sx,-.4,z+.5,0,0,0,.07,1.7,.07),'#5a3418')}
-  const lx=W.boat.x+.92,lz=W.boat.y-.92;B.add(GEO.cyl,m4(lx,.95,lz,0,0,0,.05,1.0,.05),'#3a2a1a');E.add(GEO.box,m4(lx,1.5,lz,0,.4,0,.18,.22,.18),'#ffd98a');
+  for(let z=0;z<W.h;z++)for(let x=0;x<W.w;x++)if(W.get(x,z)==DOCK){const d=mesh(new T3.BoxGeometry(1,.12,1.02),deckM,true,true);d.position.set(x+.5,.45,z+.5);if(KB){KB.fbm.push(d);KB.put('dock',x+.5,.46,z+.5,(W.get(x-1,z)==DOCK||W.get(x+1,z)==DOCK)?Math.PI/2:0,1,1,1.02)}else grp.add(d);
+    for(const sx of[.06,.94])(KB?KB.fb:B).add(GEO.cyl,m4(x+sx,-.4,z+.5,0,0,0,.07,1.7,.07),'#5a3418')}
+  const lx=W.boat.x+.92,lz=W.boat.y-.92;KB&&KB.put('lamppost',lx,0,lz,.4,1);(KB?KB.fb:B).add(GEO.cyl,m4(lx,.95,lz,0,0,0,.05,1.0,.05),'#3a2a1a');E.add(GEO.box,m4(lx,1.5,lz,0,.4,0,.18,.22,.18),'#ffd98a');
   // backdrop
   const rr=rng(i*97+3);
   W.obs=[];
@@ -1385,8 +1386,8 @@ function buildIsland3D(W){const i=W.i,I=ISL[i],C=I.pal,grp=new T3.Group(),rnd=rn
     for(let k=0;k<n;k++){const a=k/n*6.283+rk()*.1;let x=0,z=0;for(let t=.75;t<1.7;t+=.008){x=I.cx+Math.cos(a)*I.rx*t;z=I.cy+Math.sin(a)*I.ry*t;if(heightAt(i,x,z)<.04)break}
       if(rk()<.3||dockNear(x,z)||W.houses.some(h=>Math.hypot(h.cx-x,h.cz-z)<4.5)||Math.hypot(x-W.boat.x,z-W.boat.y)<6)continue;
       const m=1+rk()*2|0;for(let j=0;j<m;j++){const sz=(.3+rk()*.65)*(j?.6:1),o=(rk()-.3)*1.1,ox=Math.cos(a)*o+(rk()-.5)*.8,oz=Math.sin(a)*o+(rk()-.5)*.8;
-        B.add(GEO.dode,m4(x+ox,-.12+sz*.32,z+oz,rk()*3,rk()*3,rk()*3,sz,sz*(.6+rk()*.3),sz*(.8+rk()*.3)),rk()<.5?RC:dk(RC,.1),.1)}}
-    for(const p of landSpots(W,5,i*7+3,6)){const sz=.4+p.R()*.4;B.add(GEO.dode,m4(p.x,p.y+sz*.2,p.z,p.R()*3,p.R()*3,0,sz,sz*.7,sz*.9),RC,.1);B.add(GEO.dode,m4(p.x+sz*.8,p.y+.05,p.z+sz*.3,p.R()*3,p.R()*3,0,sz*.45),dk(RC,.12),.1);W.props.push({x:p.x,z:p.z,r:sz*.8})}}
+        {const r1=rk()*3,r2=rk()*3,r3=rk()*3,sy=sz*(.6+rk()*.3),s3=sz*(.8+rk()*.3),cc=rk()<.5?RC:dk(RC,.1);if(KB)KB.put(kitRock(x+ox,z+oz),x+ox,-.12+sz*.32-sy+.12*sy,z+oz,r2,sz*2,sy*2.67,s3*2.5);(KB?KB.fb:B).add(GEO.dode,m4(x+ox,-.12+sz*.32,z+oz,r1,r2,r3,sz,sy,s3),cc,.1)}}}
+    for(const p of landSpots(W,5,i*7+3,6)){const sz=.4+p.R()*.4;if(KB){KB.put(kitRock(p.x,p.z),p.x,p.y+sz*.2-sz*.62,p.z,hash3(p.x,p.z,7)*6.28,sz*2,sz*1.87,sz*2.25);KB.put(kitRock(p.z,p.x),p.x+sz*.8,p.y+.05-sz*.4,p.z+sz*.3,hash3(p.z,p.x,7)*6.28,sz*.9,sz*1.2,sz*1.1)}(KB?KB.fb:B).add(GEO.dode,m4(p.x,p.y+sz*.2,p.z,p.R()*3,p.R()*3,0,sz,sz*.7,sz*.9),RC,.1);(KB?KB.fb:B).add(GEO.dode,m4(p.x+sz*.8,p.y+.05,p.z+sz*.3,p.R()*3,p.R()*3,0,sz*.45),dk(RC,.12),.1);W.props.push({x:p.x,z:p.z,r:sz*.8})}}
   buildSky(W,grp);upgradeIsland(W,grp);storyProps(W,grp);
   grp.add(B.build(VCM,true,true),Bs.build(VCM,false,true));if(E.p.length)grp.add(E.build(VCB,false,false));if(Cr.p.length){const cm=Cr.build(VCC,true,false);cm.renderOrder=2;grp.add(cm)}
   for(const n of W.npcs){const ch=makeChar(Object.assign({},NPC[n.id].look,MODERN[n.id]));n.wx=n.tx+.5+Math.sin(n.face||0)*.1;n.wz=n.ty+.5+Math.cos(n.face||0)*.1;n.rot=n.face||0;ch.root.position.set(n.wx,.5,n.wz);grp.add(ch.root);n.ch=ch;n.ga=Math.random()*6;
@@ -1446,7 +1447,7 @@ let OCCF=new Set();
 function fadeObj(o,on){o.traverse(m=>{if(m.userData.isOl){m.visible=!on;return}if(!m.isMesh)return;if(on){if(!m.userData.fm){m.userData.om=m.material;const f=m.material.clone();f.transparent=true;f.opacity=Math.min(f.opacity,.22);f.depthWrite=false;m.userData.fm=f}m.material=m.userData.fm}else if(m.userData.om)m.material=m.userData.om})}
 function occFade(dir,dist){RC.far=dist-.4;RC.camera=camera;RC.set(camTgt,dir);const now=new Set();for(const h of RC.intersectObjects(Wd.occ,true)){let o=h.object;while(o&&!Wd.occ.includes(o))o=o.parent;if(o)now.add(o)}
   for(const o of OCCF)if(!now.has(o))fadeObj(o,false);for(const o of now)if(!OCCF.has(o))fadeObj(o,true);OCCF=now}
-const BUILD='13.0';
+const BUILD='13.1';
 (async()=>{try{if(location.protocol=='file:')return;const t=await fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(r=>r.text()),m=t.match(/const BUILD='([^']+)'/);
   if(m&&m[1]!==BUILD){let n=0;try{n=+(sessionStorage.getItem('rf-reload-'+m[1])||0);sessionStorage.setItem('rf-reload-'+m[1],n+1)}catch(e){}if(n<1)location.replace(location.pathname+'?v='+m[1])}}catch(e){}})();
 const storyIsl=()=>{if(!S)return 0;let m=0;for(let i=1;i<ISL.length;i++){const k=QUESTS.findIndex(q=>q.type=='visit'&&q.isl==i);if(k<0||S.q>=k)m=i;else break}return m};
@@ -2628,9 +2629,9 @@ function upgradeIsland(W,grp){const i=W.i,I=ISL[i],B=new Batch(),E=new Batch();W
       W.obs.push({x:sp.x,z:sp.z,r:2.2})}const cm=Cr.build(VCC,true,false);cm.renderOrder=2;grp.add(cm)}
   /* ---------- BLOSSOM COVE: an ancient giant blossom tree out on the water ---------- */
   if(i==0){const sp=ringSpots(W,1,24,32,4,81)[0];if(sp){B.add(GEO.ico,m4(sp.x,-.4,sp.z,0,0,0,4.2,1.4,3.8),'#6a8a4a');B.add(GEO.hemi,m4(sp.x,.6,sp.z,0,0,0,3.8,.5,3.4),'#7cc04a');
-      B.add(GEO.trunk,m4(sp.x,3.4,sp.z,0,.4,.05,.9,6,.9),'#5a3a2a');for(let k=0;k<4;k++){const a=k*1.57+.3;B.add(GEO.trunk,m4d(sp.x+Math.cos(a)*1.3,5.6,sp.z+Math.sin(a)*1.3,Math.cos(a),1.1,Math.sin(a),.35,3.4,.35),'#5a3a2a')}
+      const BT=new Batch();BT.add(GEO.trunk,m4(sp.x,3.4,sp.z,0,.4,.05,.9,6,.9),'#5a3a2a');for(let k=0;k<4;k++){const a=k*1.57+.3;BT.add(GEO.trunk,m4d(sp.x+Math.cos(a)*1.3,5.6,sp.z+Math.sin(a)*1.3,Math.cos(a),1.1,Math.sin(a),.35,3.4,.35),'#5a3a2a')}
       const pk=['#ffb3d1','#ff9ac2','#ffc9de','#ffe0ec'],R=sp.R,Bt=new Batch();for(let k=0;k<14;k++){const a=R()*6.28,d=R()*3.4;Bt.add(GEO.ico,m4(sp.x+Math.cos(a)*d,7.2+R()*2.4,sp.z+Math.sin(a)*d,k,k*2,0,1.6+R()*1.2),pk[k%4])}
-      {const tg=new T3.Group(),tm=Bt.build(VCM,true,true);tg.position.set(sp.x,3,sp.z);tm.position.set(-sp.x,-3,-sp.z);addOutline(tm,.05);tg.add(tm);grp.add(tg);sp.g=tg}
+      {const tg=new T3.Group(),tm=Bt.build(VCM,true,true);tg.position.set(sp.x,3,sp.z);tm.position.set(-sp.x,-3,-sp.z);addOutline(tm,.05);tg.add(tm);grp.add(tg);sp.g=tg;landSwap('bigcanopy',tg,[tm],new T3.Vector3(0,-3,0));const bt=BT.build(VCM,true,true);grp.add(bt);const tk=new T3.Group();tk.position.set(sp.x,0,sp.z);grp.add(tk);landSwap('bigtrunk',tk,[bt],new T3.Vector3(0,.45,0))}
       W.obs.push({x:sp.x,z:sp.z,r:4.4});W.bigTree=sp}}
   if(B.p.length){const m=B.build(VCM,true,true);grp.add(m);addOutline(m,.05)}if(E.p.length)grp.add(E.build(VCB,false,false))}
 /* ambient showpieces: volcano erupts on its own, giant mushrooms breathe with the beat */
@@ -2737,7 +2738,7 @@ function buildLantern(W,grp){const I=ISL[0],sp=findSpot(W,I.cx+12,I.cy-5,1);if(!
   const socks=[];for(let k=0;k<5;k++){const a=k/5*6.283+.3,s=gemObj('#3a3a44',.8);s.position.set(Math.cos(a)*.92,y+5.62,Math.sin(a)*.92);s.userData.h.visible=false;g.add(s);
     const ped=mesh(new T3.CylinderGeometry(.09,.12,.16,6),mat('#3a3a44'));ped.position.set(Math.cos(a)*.92,y+5.48,Math.sin(a)*.92);g.add(ped);socks.push(s)}
   const beam=new T3.Group();beam.position.y=y+6;for(const s of[1,-1]){const b=new T3.Mesh(new T3.CylinderGeometry(.2,2.2,22,14,1,true),new T3.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0,blending:T3.AdditiveBlending,depthWrite:false,side:T3.DoubleSide,fog:false}));b.rotation.z=s*Math.PI/2;b.position.x=s*11;b.raycast=()=>{};beam.add(b)}g.add(beam);hl.raycast=()=>{};glass.raycast=()=>{};
-  grp.add(g);(W.occ||(W.occ=[])).push(g);W.props.push({x:sp.x,z:sp.z,r:1.55});W.lant={x:sp.x,z:sp.z,y,g,lamp,halo:hl,socks,beam,glass,top:V3(sp.x,y+6,sp.z)}}
+  landSwap('lighthouse',g,[m,rail,roof,fin],new T3.Vector3(0,y,0));grp.add(g);(W.occ||(W.occ=[])).push(g);W.props.push({x:sp.x,z:sp.z,r:1.55});W.lant={x:sp.x,z:sp.z,y,g,lamp,halo:hl,socks,beam,glass,top:V3(sp.x,y+6,sp.z)}}
 function lanternGems(){return LANT_OVER||GEMN}
 const _lc=new T3.Color(),_lc2=new T3.Color();
 function tickLantern(dt){const L=Wd&&Wd.lant;if(!L||!S)return;const gs=lanternGems(),n=gs.length;
@@ -3130,9 +3131,13 @@ setTimeout(()=>{setView(FPON);applyGfx()},0);
 
 /* ===== BLENDER ASSETS: GLB models baked in Blender (layered materials), swapped in when loaded ===== */
 const GLB={};
+/* phones (Low and Balanced graphics) get the Blender atlases at half size: a quarter of the memory, still sharp on a small screen */
+function glbShrink(t){try{if(typeof GFX!='undefined'&&GFX=='high')return;const im=t.image,w=im&&im.width;if(!w||w<=1024)return;const c=document.createElement('canvas');c.width=c.height=1024;c.getContext('2d').drawImage(im,0,0,1024,1024);t.image=c;t.needsUpdate=true}catch(e){}}
 function glbLoad(name,url){if(GLB[name])return GLB[name].p;const e=GLB[name]={scene:null,q:[]};
   e.p=new Promise(res=>{if(!T3.GLTFLoader){res(null);return}new T3.GLTFLoader().load(url,gl=>{
-    gl.scene.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;const m=o.material;
+    const TC=new Map();gl.scene.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;const m=o.material;
+      // one GPU copy per atlas: every Blender kit bakes one atlas per channel, but glTF hands each material its own copy
+      for(const k of['map','normalMap','roughnessMap','metalnessMap','emissiveMap','aoMap'])if(m[k]&&m[k].image){const key=k+(m[k].image.width||0);if(TC.has(key)){const t=TC.get(key);if(t!==m[k]){m[k].dispose();m[k]=t}}else{TC.set(key,m[k]);glbShrink(m[k])}}
       // the game renders in gamma space: read baked colors as-is so they match everything else
       for(const k of['map','emissiveMap'])if(m[k]){m[k].encoding=T3.LinearEncoding;m[k].anisotropy=4;m[k].needsUpdate=true}
       m.envMapIntensity=.55;if(m.name=='Glass'){o.castShadow=false;m.roughness=.08;m.metalness=.1}}});
@@ -3146,6 +3151,59 @@ function cotSwap(g,N){glbUse('cottage',src=>{
   g.add(m);for(const c of g.children)if(c.userData.sign)c.position.z=1.37})}
 const lt=(c,k)=>{const x=new T3.Color(c);return x.lerp(new T3.Color(1,1,1),k)};
 glbLoad('cottage','assets/cottage.glb');
+
+/* ===== BLENDER KIT PROPS: the island builder records where trees, rocks, bushes, barrels, docks, grass and flowers go.
+   Each kit piece is then drawn once as an instanced mesh with its baked Blender textures. Until the kit file arrives,
+   the old shapes stand in, and they are swapped out in place the moment it loads. ===== */
+const KITS={0:{glb:'cove',url:'assets/cove_kit.glb'}};
+let KB=null;
+const _kq=new T3.Quaternion(),_ke=new T3.Euler(),_kv=new T3.Vector3(),_ks=new T3.Vector3(),_kc=new T3.Color();
+for(const k in KITS)glbLoad(KITS[k].glb,KITS[k].url);
+function kitStart(W){const k=KITS[W.i];KB=k?{k,fb:new Batch(),fbs:new Batch(),fbm:[],list:{},
+  put(n,x,y,z,ry,sx,sy,sz,col){const m=new T3.Matrix4().compose(_kv.set(x,y,z),_kq.setFromEuler(_ke.set(0,ry||0,0)),_ks.set(sx,sy==null?sx:sy,sz==null?sx:sz));(this.list[n]||(this.list[n]=[])).push([m,col]);return true}}:null}
+function kitInst(src,list,grp){const nodes={};src.traverse(o=>{if(o.isMesh&&!nodes[o.name])nodes[o.name]=o});const out=[];
+  for(const n in list){const o=nodes[n];if(!o){console.warn('kit piece missing',n);continue}const L=list[n];let mt=o.material;
+    if(n=='tuft'){mt=mt.clone();mt.side=T3.DoubleSide}
+    const im=new T3.InstancedMesh(o.geometry,mt,L.length),hasC=L.some(a=>a[1]);
+    L.forEach(([m,c],i)=>{im.setMatrixAt(i,m);if(hasC)im.setColorAt(i,_kc.set(c||'#ffffff'))});
+    im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;
+    im.castShadow=!/tuft|flower/.test(n);im.receiveShadow=true;im.frustumCulled=false;im.userData.noOl=1;im.name='kit_'+n;grp.add(im);out.push(im)}
+  return out}
+function kitFinish(W,grp){const K=KB;KB=null;if(!K)return;const e=GLB[K.k.glb],ready=e&&e.scene;W.kitList=K.list;
+  const fb=[];if(!ready){if(K.fb.p.length)fb.push(K.fb.build(VCM,true,true));if(K.fbs.p.length)fb.push(K.fbs.build(VCM,false,true));for(const m of fb)grp.add(m);for(const m of K.fbm)grp.add(m);fb.push(...K.fbm)}
+  glbUse(K.k.glb,src=>{for(const m of fb){grp.remove(m);m.geometry&&m.geometry.dispose()}W.kitMeshes=kitInst(src,K.list,grp)})}
+{const _bi=buildIsland3D;buildIsland3D=function(W){kitStart(W);let g;try{g=_bi(W)}catch(err){KB=null;throw err}kitFinish(W,g);return g}}
+/* cherry trees: three Blender variants, picked by position so co-op players see the same tree */
+{const _bl=TREEF.blossom;TREEF.blossom=function(B,E,x,y,z,s,r,rnd,Cr,Bs){if(!KB)return _bl.apply(this,arguments);
+  KB.put(['tree_a','tree_b','tree_c'][Math.abs(Math.floor(x*7.3+z*3.1))%3],x,y-.03,z,r,s);return _bl(KB.fb,E,x,y,z,s,r,rnd,Cr,Bs)}}
+const kitRock=(x,z)=>['rock_a','rock_b','rock_c'][Math.floor(hash3(x,z,2)*3)%3];
+/* ground: Blender-made tileable detail (R grass, G sand, B path, A broad variation), blended by terrain type with surface bump */
+const GTEX=new T3.TextureLoader().load('assets/ground_det.png');GTEX.wrapS=GTEX.wrapT=T3.RepeatWrapping;GTEX.anisotropy=4;
+function terrMat(){const m=new T3.MeshPhongMaterial({vertexColors:true,shininess:4,specular:0x0a0a0a}),ob=m.onBeforeCompile,ck=m.customProgramCacheKey;
+  m.onBeforeCompile=s=>{ob(s);s.uniforms.tDet={value:GTEX};
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 tw;varying vec3 vTw;').replace('#include <begin_vertex>','#include <begin_vertex>\nvTw=tw;');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D tDet;varying vec3 vTw;float tH;')
+      .replace('#include <color_fragment>','#include <color_fragment>\n{vec4 d=texture2D(tDet,vWP.xz*.5);float mac=texture2D(tDet,vWP.xz*.071+.31).a;vec3 w=vTw/max(.001,vTw.x+vTw.y+vTw.z);tH=dot(w,d.rgb);'+
+        'vec3 gC=mix(vec3(.8,.85,.72),vec3(1.12,1.1,.95),d.r),sC=mix(vec3(.9,.87,.82),vec3(1.06,1.04,1.),d.g),pC=mix(vec3(.82,.78,.74),vec3(1.18,1.13,1.06),d.b);'+
+        'diffuseColor.rgb*=(w.x*gC+w.y*sC+w.z*pC)*mix(.9,1.08,mac);}')
+      .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float hh=tH*.03;vec2 dH=vec2(dFdx(hh),dFdy(hh));vec3 sX=dFdx(-vViewPosition),sY=dFdy(-vViewPosition),R1=cross(sY,normal),R2=cross(normal,sX);float fD=dot(sX,R1);normal=normalize(abs(fD)*normal-sign(fD)*(dH.x*R1+dH.y*R2));}')};
+  m.customProgramCacheKey=()=>'terr'+ck();return m}
+/* sea: two drifting layers of a Blender-made ripple normal map for sparkle and small chop */
+new T3.TextureLoader().load('assets/water_n.png',t=>{t.wrapS=t.wrapT=T3.RepeatWrapping;wmat.uniforms.wN.value=t;wmat.uniforms.wk.value=1});
+/* landmarks: single Blender models that replace a built-in shape once loaded (the original stays as the stand-in) */
+glbLoad('land0','assets/cove_land.glb');
+function landSwap(name,parent,hide,pos,ry){glbUse('land0',src=>{let o=null;src.traverse(x=>{if(x.isMesh&&x.name==name)o=x});if(!o){console.warn('landmark missing',name);return}
+  const m=new T3.Mesh(o.geometry,o.material.clone());m.castShadow=m.receiveShadow=true;m.position.copy(pos);if(ry)m.rotation.y=ry;m.userData.noOl=1;m.name='land_'+name;parent.add(m);for(const h of hide)if(h)h.visible=false})}
+/* Blossom Cove sky islets: Blender boulder flipped as the underside, a Blender cherry tree and grass on top */
+{const _bs=buildSky;buildSky=function(W,grp){_bs(W,grp);if(W.i!=0)return;
+  for(const f of W.fl){const g=f.o;if(!g.isGroup||g.children.length!=5)continue;const [rock,top,tr,cn]=g.children;
+    glbUse('cove',src=>{const get=n=>{let o=null;src.traverse(x=>{if(x.isMesh&&x.name==n)o=x});return o};const rb=get('rock_b'),ta=get('tree_a'),tf=get('tuft');if(!rb||!ta)return;
+      if(!rb.geometry.boundingBox)rb.geometry.computeBoundingBox();const bb=rb.geometry.boundingBox,W0=bb.max.x-bb.min.x,H0=bb.max.y-bb.min.y;
+      for(const [w,h,y0,ry] of[[4.7,1.9,.06,0],[3.3,2.3,-.55,1.3],[1.9,2.1,-1.45,2.6]]){const sx=w/W0,sy=h/H0,r=new T3.Mesh(rb.geometry,rb.material);r.scale.set(sx,-sy,sx);r.rotation.y=ry;r.position.y=y0+bb.min.y*sy;g.add(r)}
+      const t=new T3.Mesh(ta.geometry,ta.material);t.scale.setScalar(1.25);t.position.y=.16;t.castShadow=true;g.add(t);
+      if(tf){const im=new T3.InstancedMesh(tf.geometry,tf.material.clone(),14);im.material.side=T3.DoubleSide;const m=new T3.Matrix4();
+        for(let k=0;k<14;k++){const a=k*2.4,d=.6+(k%5)*.3;m.compose(_kv.set(Math.cos(a)*d,.17,Math.sin(a)*d),_kq.setFromEuler(_ke.set(0,a,0)),_ks.set(1.3,1.3,1.3));im.setMatrixAt(k,m)}im.frustumCulled=false;g.add(im)}
+      rock.visible=tr.visible=cn.visible=false;top.material=top.material.clone();top.scale.set(.98,1,.98)})}}}
 
 /* ================= STORY ENGINE: quest types for the Starfall Ark story ================= */
 const storyItems=()=>{const out=[];for(const q of QUESTS.slice(0,S.q)){const r=q.rw||{};if(r.item)out.push(r.item);if(r.items)out.push(...r.items);for(const u of q.use||[]){const i=out.lastIndexOf(u);if(i>=0)out.splice(i,1)}}return[...new Set(out)]};
