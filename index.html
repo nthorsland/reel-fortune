@@ -373,11 +373,11 @@ $('#icoCoin').src=ICO.coin;$('#icoIsl').src=ICO.isl;$('#icoRod').src=ICO.rod;
 
 /* ================= DATA ================= */
 const RAR=[
- {n:'Common',c:'#c9ccd1',w:60,b:8,z:.36,s:.72,h:1},
- {n:'Uncommon',c:'#5fd35f',w:25,b:18,z:.31,s:.85,h:2},
- {n:'Rare',c:'#4aa3ff',w:10,b:45,z:.27,s:.98,h:2},
- {n:'Epic',c:'#b35cff',w:4,b:120,z:.21,s:1.15,h:3},
- {n:'Legendary',c:'#ffc531',w:.9,b:400,z:.17,s:1.32,h:4},
+ {n:'Common',c:'#c9ccd1',w:60,b:6,z:.36,s:.72,h:1},
+ {n:'Uncommon',c:'#5fd35f',w:25,b:16,z:.31,s:.85,h:2},
+ {n:'Rare',c:'#4aa3ff',w:10,b:55,z:.27,s:.98,h:2},
+ {n:'Epic',c:'#b35cff',w:4,b:170,z:.21,s:1.15,h:3},
+ {n:'Legendary',c:'#ffc531',w:.9,b:480,z:.17,s:1.32,h:4},
  {n:'Mythic',c:'#ff4fa3',w:.1,b:1500,z:.13,s:1.5,h:5}];
 const ISL=[
  {n:'Blossom Cove',m:1,mw:44,mh:32,cx:22,cy:13,rx:17,ry:10,tree:'oak',
@@ -1426,9 +1426,10 @@ let OCCF=new Set();
 function fadeObj(o,on){o.traverse(m=>{if(m.userData.isOl){m.visible=!on;return}if(!m.isMesh)return;if(on){if(!m.userData.fm){m.userData.om=m.material;const f=m.material.clone();f.transparent=true;f.opacity=Math.min(f.opacity,.22);f.depthWrite=false;m.userData.fm=f}m.material=m.userData.fm}else if(m.userData.om)m.material=m.userData.om})}
 function occFade(dir,dist){RC.far=dist-.4;RC.camera=camera;RC.set(camTgt,dir);const now=new Set();for(const h of RC.intersectObjects(Wd.occ,true)){let o=h.object;while(o&&!Wd.occ.includes(o))o=o.parent;if(o)now.add(o)}
   for(const o of OCCF)if(!now.has(o))fadeObj(o,false);for(const o of now)if(!OCCF.has(o))fadeObj(o,true);OCCF=now}
-const BUILD='12.3';
+const BUILD='12.5';
 (async()=>{try{if(location.protocol=='file:')return;const t=await fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(r=>r.text()),m=t.match(/const BUILD='([^']+)'/);
   if(m&&m[1]!==BUILD){let n=0;try{n=+(sessionStorage.getItem('rf-reload-'+m[1])||0);sessionStorage.setItem('rf-reload-'+m[1],n+1)}catch(e){}if(n<1)location.replace(location.pathname+'?v='+m[1])}}catch(e){}})();
+const storyIsl=()=>{if(!S)return 0;let m=0;for(let i=1;i<ISL.length;i++){const k=QUESTS.findIndex(q=>q.type=='visit'&&q.isl==i);if(k<0||S.q>=k)m=i;else break}return m};
 function updateCam(dt,snap){let dist=CAM.dist,pitch=CAM.pitch;
   if(!started){CAM.yaw+=dt*.06;const I=ISL[Wd.i];camTgt.set(I.cx+.5,0,I.cy+2);dist=34;pitch=.5}
   else{if(KEYS.ArrowLeft)CAM.yaw+=dt*1.9;if(KEYS.ArrowRight)CAM.yaw-=dt*1.9;if(KEYS.ArrowUp)CAM.dist=Math.max(5,CAM.dist-dt*9);if(KEYS.ArrowDown)CAM.dist=Math.min(22,CAM.dist+dt*9);camTgt.set(P.x,P.y+1.05,P.z)}
@@ -1491,7 +1492,7 @@ function land(){
     G.ph='show';G.t=0;G.show={tr:G.tr};leap.material.map=ftex('t'+G.tr,TSPR[G.tr]);leapCol='#ffd23f';tune(G.tr>=4?FAN[4]:FAN[Math.min(3,G.tr)]);if(G.tr>=4)G.flash=1;splashAt(G.bx,G.bz,1.4);
     msg(`TREASURE!<br>${T.n}${r.$?' · +'+money(r.$):''}`,'#e8b25a',2800);toast(r.t);qEvent('treasure',{i:S.isl});mpSend({t:'e',k:'tr',tr:G.tr});hud();save();return}
   const s=.6+Math.random()**1.5,d=ISL[S.isl].f[G.fi],sh=Math.random()<(G.shineX||1)/40;
-  const c={id:nid(),i:S.isl,f:G.fi,lb:+(d[7]*s).toFixed(d[7]<1?2:1),v:Math.max(1,Math.round(RAR[d[1]].b*ISL[S.isl].m*s*(sh?5:1))),sh};
+  const c={id:nid(),i:S.isl,f:G.fi,lb:+(d[7]*s).toFixed(d[7]<1?2:1),v:Math.max(1,Math.round(RAR[d[1]].b*ISL[S.isl].m*(.85+(s-.6)*.3)*(sh?5:1))),sh};
   S.bag.unshift(c);const k=c.i+'-'+c.f,newDex=!S.dex[k],e=S.dex[k]||(S.dex[k]={n:0,b:0});e.n++;e.b=Math.max(e.b,c.lb);S.st.c++;
   if(!S.st.best||c.v>S.st.best.v)S.st.best={v:c.v,n:d[0]};
   const R=RAR[d[1]];G.ph='show';G.t=0;G.show=c;leap.material.map=ftex('f'+k,spr(c.i,c.f));leapCol=sh?'#ffffff':R.c;if(d[1]>=4||sh){G.flash=1;shake=.25}tune(FAN[d[1]]);splashAt(G.bx,G.bz,1.4);
@@ -1948,8 +1949,8 @@ const V={
  shop(){return`<h3>Rods</h3>${RODS.map((r,i)=>`<div class=row><div><b style="font-weight:400">${r[0]}</b><small>Luck +${r[2]} · catch zone ${Math.round(r[3]*100)}%${r[4]<1?` · needle ${Math.round((1-r[4])*100)}% slower`:''}</small></div>${i<=S.rod?`<span class=tagx>${i==S.rod?'Equipped':'Owned'}</span>`:`<button class=btn data-a=rod data-i=${i} ${S.money<r[1]?'disabled':''}>${money(r[1])}</button>`}</div>`).join('')}
   <h3>Bait (10 per pack)</h3>${BAIT.slice(1,3).map((b,k)=>{const i=k+1;return`<div class=row><div><b style="font-weight:400">${b[0]}</b><small>Luck +${b[2]} · catch zone +${Math.round((b[3]-1)*100)}%${b[4]?` · +${b[4]} extra miss`:''} · you have ${S.bait[i]}</small></div><button class=btn data-a=bait data-i=${i} ${S.money<b[1]?'disabled':''}>${money(b[1])}</button></div>`}).join('')}
   <h3>Storage</h3>${TACKLE.map((t,i)=>`<div class=row><div><b style="font-weight:400">${t[0]}</b><small>Holds ${t[1]} fish</small></div>${i<=S.tk?`<span class=tagx>${i==S.tk?'Using':'Owned'}</span>`:`<button class=btn data-a=tk data-i=${i} ${S.money<t[2]?'disabled':''}>${money(t[2])}</button>`}</div>`).join('')}`},
- boats(){return`<p class=sub>Bigger boats reach richer islands. Board at the end of any dock.</p>`+BOATS.map((b,i)=>`<div class=row><div><b style="font-weight:400">${b[0]}</b><small>${b[2]}</small></div>${i<=S.boat?`<span class=tagx>${i==S.boat?'Docked':'Owned'}</span>`:`<button class=btn data-a=boat data-i=${i} ${S.money<b[1]?'disabled':''}>${money(b[1])}</button>`}</div>`).join('')},
- sail(){return`<p class=sub>Your ${BOATS[S.boat][0]} can reach ${S.boat?ISL.slice(0,S.boat+1).map(i=>i.n).join(', '):'only Blossom Cove. Buy a better boat from Captain Brine'}.</p>`+ISL.map((I,i)=>`<div class=row><div><b style="font-weight:400">${I.n}</b><small>Fish worth ×${I.m} · Fishdex ${I.f.filter((_,f)=>S.dex[i+'-'+f]).length}/8</small></div>${S.isl==i?'<span class=tagx>You are here</span>':i<=S.boat?`<button class=btn data-a=sail data-i=${i}>Sail</button>`:`<span class=sub>Needs ${BOATS[i][0]}</span>`}</div>`).join('')},
+ boats(){const si=storyIsl();return`<p class=sub>Bigger boats reach richer islands. Board at the end of any dock.</p>`+BOATS.map((b,i)=>`<div class=row><div><b style="font-weight:400">${b[0]}</b><small>${b[2]}</small></div>${i<=S.boat?`<span class=tagx>${i==S.boat?'Docked':'Owned'}</span>`:i>si?`<span class=sub>Locked. Unlocks later in the story</span>`:`<button class=btn data-a=boat data-i=${i} ${S.money<b[1]?'disabled':''}>${money(b[1])}</button>`}</div>`).join('')},
+ sail(){return`<p class=sub>Your ${BOATS[S.boat][0]} can reach ${Math.min(S.boat,storyIsl())?ISL.slice(0,Math.min(S.boat,storyIsl())+1).map(i=>i.n).join(', '):'only Blossom Cove. Buy a better boat from Captain Brine'}.</p>`+ISL.map((I,i)=>`<div class=row><div><b style="font-weight:400">${I.n}</b><small>Fish worth ×${I.m} · Fishdex ${I.f.filter((_,f)=>S.dex[i+'-'+f]).length}/8</small></div>${S.isl==i?'<span class=tagx>You are here</span>':i>storyIsl()?'<span class=sub>Locked. Follow the story</span>':i<=S.boat?`<button class=btn data-a=sail data-i=${i}>Sail</button>`:`<span class=sub>Needs ${BOATS[i][0]}</span>`}</div>`).join('')},
  casino(){const ci=Math.min(S.boat,ISL.length-1),m=ISL[ci].m;
   return`<h3>Reel Deal slots</h3><div class=slot><div class=reels>${lastSlot.map(s=>`<div class=reel><img class=px src="${SYM[s]}" alt=""></div>`).join('')}</div>
   <div class=gap>${[10,50,250,1000,5000].map(b=>`<button class=btn data-a=spin data-b=${b} ${S.money<b?'disabled':''}>Spin ${money(b)}</button>`).join('')}</div><p id=snote class=note>${slotNote}</p>
@@ -1987,14 +1988,14 @@ function travel(i){if(fading)return;BM.on=false;P.ilt=null;BM.park=null;P.air=0;
     renderQuest();save()},900);setTimeout(()=>{f.style.opacity=0;fading=false},1400)}
 
 $('#mbody').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,i=+b.dataset.i,id=+b.dataset.id;
-  if(a=='spin')return spin(+b.dataset.b);if(a=='crate')return crate(i);if(a=='sail')return travel(i);
+  if(a=='spin')return spin(+b.dataset.b);if(a=='crate')return crate(i);if(a=='sail')return i<=storyIsl()?travel(i):undefined;
   if(a=='mt')MT=b.dataset.t;
   if(a=='sell')sell(c=>c.id==id);if(a=='sella')sell(()=>true);if(a=='sellc')sell(c=>fd(c)[1]==0);
   if(a=='flip'){const c=S.bag.find(x=>x.id==id);if(c)flip([c])}if(a=='flipall'&&S.bag.length)flip(S.bag.slice());
   if(a=='rod'&&S.money>=RODS[i][1]){S.money-=RODS[i][1];S.rod=i;msg(`NEW ROD<br>${RODS[i][0]}`);tune([523,659,784,1047]);qEvent('rod')}
   if(a=='bait'&&S.money>=BAIT[i][1]){S.money-=BAIT[i][1];S.bait[i]+=10;S.baitSel=i;bp(660)}
   if(a=='tk'&&S.money>=TACKLE[i][2]){S.money-=TACKLE[i][2];S.tk=i;msg(`NEW STORAGE<br>${TACKLE[i][0]}`);tune([523,659,784])}
-  if(a=='boat'&&S.money>=BOATS[i][1]){S.money-=BOATS[i][1];S.boat=i;placeBoat();G.flash=.5;msg(`NEW BOAT<br>${BOATS[i][0]}`,'#ffd23f',2400);tune([392,523,659,784,1047])}
+  if(a=='boat'&&i<=storyIsl()&&S.money>=BOATS[i][1]){S.money-=BOATS[i][1];S.boat=i;placeBoat();G.flash=.5;msg(`NEW BOAT<br>${BOATS[i][0]}`,'#ffd23f',2400);tune([392,523,659,784,1047])}
   if(a=='use')S.baitSel=i;
   hud();save();renderMenu()});
 $('#mclose').addEventListener('click',closeMenu);
@@ -2055,7 +2056,7 @@ function chestLoot(t,m){const L=[],R=Math.random,rg=[[30,80],[100,250],[300,700]
   if(!S.boots&&!(S.inv&&S.inv.boots)&&R()<[0,0,.1,.45][t]){giveItem('boots');L.push({item:'boots'})}
   if(t==1){S.bait[1]+=3;L.push({bait:1,n:3})}if(t>=2){S.bait[2]+=2;L.push({bait:2,n:2})}return L}
 function crateLoot(k){const ci=Math.min(S.boat,ISL.length-1),C=CRATES[k],L=[],r=pickW(C.o),fs=ISL[ci].f.map((d,i)=>d[1]==r?i:-1).filter(i=>i>=0),f=fs[Math.random()*fs.length|0],d=ISL[ci].f[f],s=.6+Math.random()**1.5,sh=Math.random()<1/40;
-  const c={id:nid(),i:ci,f,lb:+(d[7]*s).toFixed(d[7]<1?2:1),v:Math.max(1,Math.round(RAR[r].b*ISL[ci].m*s*(sh?5:1))),sh};S.bag.unshift(c);
+  const c={id:nid(),i:ci,f,lb:+(d[7]*s).toFixed(d[7]<1?2:1),v:Math.max(1,Math.round(RAR[r].b*ISL[ci].m*(.85+(s-.6)*.3)*(sh?5:1))),sh};S.bag.unshift(c);
   const key=ci+'-'+f,e=S.dex[key]||(S.dex[key]={n:0,b:0});e.n++;e.b=Math.max(e.b,c.lb);L.push({fish:c});
   const ip=k?['ghook','sonar','magnet','shine','charm']:['charm','line','sonar'];if(Math.random()<(k?.6:.35)){const it=ip[Math.random()*ip.length|0];giveItem(it);L.push({item:it})}return{L,r}}
 const ccv=$('#ccv'),cctx=ccv.getContext('2d');cctx.imageSmoothingEnabled=false;
