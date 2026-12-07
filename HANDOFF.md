@@ -2,7 +2,7 @@
 
 Read this first in any new chat. Updated at the end of every phase.
 
-**Last updated:** Dec 7, 2026, after Phase 2 (Blossom Cove rebuilt in Blender). Live game: build 12.5. Preview: build 13.1.
+**Last updated:** Dec 7, 2026, after Phase 3 (Blender hands, rod, angler and townsfolk). Live game: build 12.5. Preview: build 13.3.
 
 ## What the game is
 
@@ -34,6 +34,9 @@ Read this first in any new chat. Updated at the end of every phase.
 | `assets/cottage.glb` | Blossom Cove cottage (Blender) |
 | `assets/cove_kit.glb` | Cove kit: tree_a/b/c, rock_a/b/c, bush, barrel, dock, tuft, flower_stem, flower_head, lamppost (one shared atlas) |
 | `assets/cove_land.glb` | Landmarks: lighthouse, bigtrunk, bigcanopy (one shared atlas) |
+| `assets/fp_kit.glb` | First-person viewmodel: arm_r (hand on the grip and sleeve), arm_l, rod (cork grip, guides, spinning reel), crank |
+| `assets/hero.glb` | The angler, one piece per joint: core, core_j, buttons, thigh_l/r, shin_l/r, uarm_l/r_j, farm_l/r, farm_l/r_j, head. Pieces ending in `_j` are the jacket, baked light and tinted per player |
+| `assets/folk_kit.glb` | Townsfolk base shapes: torso, pelvis, skirt, thigh/shin/uarm/farm in cloth (`_c`) and skin (`_s`) variants, sleeve, head, hairc, chunk, sph, low, tor, plus a `white` block whose UV is used for untextured parts |
 | `assets/ground_det.png` | Tileable ground detail: R grass, G sand, B path, A broad variation |
 | `assets/water_n.png` | Tileable water ripple normal map |
 | `tools/build/` | Patch scripts that build the live and preview HTML from `base-v11.html` |
@@ -60,7 +63,11 @@ Read this first in any new chat. Updated at the end of every phase.
   - `real13.js`: Phong materials become physically based materials with world-space surface detail;
   - `fp13.js`: first person, arms and rod, the Graphics setting (Low, Balanced, High), light shafts, mist and motes;
   - `house13.js`: the GLB loader, texture sharing, half-size textures on phones, and the cottage swap;
-  - `v13kit.py` plus `kit13.js`: the instanced Blender kit, landmark swaps, sky islets, ground detail shader and water ripples.
+  - `v13kit.py` plus `kit13.js`:
+    - the instanced Blender kit, landmark swaps, sky islets, ground detail shader and water ripples;
+    - the first-person viewmodel swap;
+    - the angler swap (wraps `makeHero`);
+    - the townsfolk body kit (see below).
 - Patches use `R(old,new,count)`, which fails loudly if the source text doesn't match exactly once.
 - **Bump `const BUILD` in `v13real.py` on every publish.** Phones auto-reload when it changes. The title screen label also shows the version.
 
@@ -82,21 +89,35 @@ Read this first in any new chat. Updated at the end of every phase.
 **Gotchas we already hit**
 - `bpy.ops.object.transform_apply(scale=True)` also applies location by default. Always pass `location=False, rotation=False`.
 - Blender's icosphere subdivisions: 2 gives 80 faces, 3 gives 320.
-- Joined objects take their origin from the first part. `join()` resets the origin to the world origin.
+- Joined objects take their origin and rotation from the first part. `join()` now applies rotation and resets the origin to the world origin. The game reads raw geometry and ignores node transforms.
+- Tiny pieces (head, hair cap, clumps) are scaled down for UV packing so they don't hog the atlas, then scaled back with the `pre_export` hook.
 - Edge-wear brightening bleaches thin objects, and texture detail finer than the atlas can hold shows up as a knit-like shimmer.
 - The game renders in gamma space, so baked color maps must be read with `LinearEncoding`. The loader does this.
 - glTF gives every material its own texture copy. The loader shares one per channel (cottage: 27 textures down to 3).
 - Phones on Low or Balanced get 1024-pixel atlases; High gets 2048.
 - `InstancedMesh` in r128 needs `frustumCulled=false`.
 
+## Characters
+
+- **The angler** (`makeHero` wrapper): each joint group's old mesh is hidden and the Blender piece added in its place, so the existing walk, cast and reel animations drive it. Jacket pieces get one cloned material tinted with the player's shirt color. The local player is built before the model loads, so `setLocalLook` rebuilds it once it arrives.
+- **First person**: `VM` meshes are hidden and `fp_kit` pieces are added to `VM.hR`, `VM.rod`, `VM.crank` and `VM.hL`. The procedural animation in `fp13.js` still drives them.
+- **Townsfolk** (`makeChar`): accessories stay procedural.
+  - `Batch` gained texture coordinates: pieces that aren't from the kit point at the white block.
+  - `ckGeo()` swaps CGN base shapes for kit versions. It picks the skin variant when the shape's color is the villager's skin color.
+  - Batches use one textured, vertex-colored material, so villagers keep their own colors.
+  - Villagers already on the island are rebuilt when the kit loads.
+
 ## Testing
 
+- **Run tests through `./withsrv.sh <command>`.** It starts the local server for just that command, because background servers get killed after 2 hours.
 - `st13.js` is the full-story regression: every quest, every cutscene, all Ark parts. It must end with `reached final quest` and `no errors`.
+  - `st13f.js` blocks the heavy scenery but loads the townsfolk kit, which tests the character path in every cutscene.
   - `st13nb.js` is the same test with the GLBs blocked. It's much faster in this software renderer and also tests the fallback path.
   - It takes about 70 minutes, so run it in the background.
 - `kshot.js` takes in-game screenshots of Blossom Cove. Arguments are graphics level and view, and `null sun` gives sunlit landmark shots.
 - `perf.js` compares draw calls and triangles with and without the kit.
 - `co13.js` tests co-op; `bshot.js` tests first person on a boat.
+- `vmshot.js` shoots the first-person hands and rod; `npcshot.js '["gil","marla"]'` shoots villagers up close.
 - Phase 2 numbers: about 380k triangles per frame (it was 210k) and about 300 draw calls. Ten 1024-pixel textures on phones.
 
 ## Publishing (Claude in Chrome)
@@ -116,11 +137,11 @@ Read this first in any new chat. Updated at the end of every phase.
   - lighthouse and giant tree;
   - sky islets;
   - ground detail and water ripples.
-- [ ] **Phase 3:**
-  - first-person arms and rod rig built in Blender;
-  - the full-body angler built in Blender (use the ChatGPT fisherman image as the look guide);
-  - townsfolk, Baron Vex;
-  - animations.
+- [x] **Phase 3:**
+  - first-person hands and rod built in Blender;
+  - the full-body angler built in Blender;
+  - townsfolk body kit.
+  - Not done yet: a unique Blender Baron Vex (he uses the townsfolk kit plus his accessories) and new animation clips (existing animations are reused).
 - [ ] **Phase 4:** boats, Ark parts, yacht, temple, caldera and star whale. Re-shoot the cutscenes.
 - [ ] **Phase 5:**
   - kits for the other 6 islands;
@@ -139,3 +160,6 @@ Offered but not decided: locking rods and tackle behind story progress too.
 - On boats, first person sits near the stern, beside the mast, looking slightly down at the deck.
 - Lighthouse: only the body is Blender. The gem sockets, lamp, glass, halo and beam stay code-driven for the story.
 - Ground and water textures are procedural Blender bakes (4D torus tiling), not photos.
+- Characters keep the game's joint groups and animation code instead of skeletal rigs. It's cheaper on phones and the story cutscenes already rely on those joints.
+- Townsfolk: only the base body shapes come from Blender; outfits and accessories stay procedural so all 20+ villagers keep their designs.
+- First-person viewmodel sits a little higher and more central (`hR` at .2,-.185,-.47) so the grip and reel are in view.

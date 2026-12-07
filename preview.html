@@ -331,7 +331,7 @@ html.touch #np{bottom:auto;top:calc(48px + env(safe-area-inset-top))}
       <span><b>O</b> online co-op · <b>T</b> chat</span>
     </div>
     <div class="gap" style="justify-content:center">
-      <button class="btn big go" id="bNew">New game</button><div style="position:fixed;right:10px;bottom:8px;font:600 11px system-ui;color:#fff;opacity:.75;pointer-events:none;text-shadow:0 1px 2px #0008">Remaster preview 13.2 &middot; separate save</div><button hidden></button>
+      <button class="btn big go" id="bNew">New game</button><div style="position:fixed;right:10px;bottom:8px;font:600 11px system-ui;color:#fff;opacity:.75;pointer-events:none;text-shadow:0 1px 2px #0008">Remaster preview 13.3 &middot; separate save</div><button hidden></button>
       <button class="btn big" id="bCont" hidden>Continue</button>
     </div>
     <div class="gap" style="justify-content:center;margin-top:8px"><button class="btn ghost" id="tLoad" style="font-size:15px">Load a save file</button></div>
@@ -865,8 +865,8 @@ function m4(x,y,z,rx,ry,rz,sx,sy,sz){_e.set(rx||0,ry||0,rz||0);_q.setFromEuler(_
 function m4d(x,y,z,dx,dy,dz,sx,sy,sz){_q.setFromUnitVectors(UP,_v.set(dx,dy,dz).normalize());return _m.compose(_p.set(x,y,z),_q,_s.set(sx,sy,sz))}
 class Batch{constructor(){this.p=[];this.n=[];this.c=[];this.col=new T3.Color();this.v=new T3.Vector3();this.nm=new T3.Matrix3()}
   add(g,m,hex,jit=.06){if(g.userData.vars)g=g.userData.vars[(Math.random()*g.userData.vars.length)|0];const a=g.attributes.position.array,na=g.attributes.normal.array,c=this.col.set(hex),v=this.v,f=1-jit/2+Math.random()*jit;this.nm.getNormalMatrix(m);
-    for(let k=0;k<a.length;k+=3){v.set(a[k],a[k+1],a[k+2]).applyMatrix4(m);this.p.push(v.x,v.y,v.z);v.set(na[k],na[k+1],na[k+2]).applyMatrix3(this.nm).normalize();this.n.push(v.x,v.y,v.z);this.c.push(c.r*f,c.g*f,c.b*f)}}
-  build(mt,cs,rs){const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new T3.Float32BufferAttribute(this.n,3));g.setAttribute('color',new T3.Float32BufferAttribute(this.c,3));return mesh(g,mt,cs,rs)}}
+    for(let k=0;k<a.length;k+=3){v.set(a[k],a[k+1],a[k+2]).applyMatrix4(m);this.p.push(v.x,v.y,v.z);v.set(na[k],na[k+1],na[k+2]).applyMatrix3(this.nm).normalize();this.n.push(v.x,v.y,v.z);this.c.push(c.r*f,c.g*f,c.b*f)}if(this.uv){const ua=g.userData.kit?g.attributes.uv.array:null,nv=a.length/3;for(let i=0;i<nv;i++){if(ua)this.t.push(ua[2*i],ua[2*i+1]);else this.t.push(this.uv[0],this.uv[1])}}}
+  build(mt,cs,rs){const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new T3.Float32BufferAttribute(this.n,3));g.setAttribute('color',new T3.Float32BufferAttribute(this.c,3));if(this.uv)g.setAttribute('uv',new T3.Float32BufferAttribute(this.t,2));return mesh(g,mt,cs,rs)}}
 const VCM=new T3.MeshPhongMaterial({vertexColors:true,shininess:10,specular:0x101010});
 const VCC=new T3.MeshPhongMaterial({vertexColors:true,flatShading:true,transparent:true,opacity:.78,shininess:120,specular:0xffffff});
 const VCB=new T3.MeshBasicMaterial({vertexColors:true});
@@ -1238,13 +1238,13 @@ function makeHero(L){const J=L.shirt||'#e8382f',Jd=dk(J,.22),sk='#d69f77',skr='#
   return{root,body,legL:legs[0],knL:legs[1],legR:legs[2],knR:legs[3],armL:arms[0],elL:arms[1],armR:arms[2],elR:arms[3],head,lean:0,handY:-.525}}
 function makeChar(L){if(L.hero)return makeHero(L);L=Object.assign({top:'tee',legs:'jeans',shoe:'#f4f4f4',hatT:'cap',hairT:'short'},L);
   const root=new T3.Group(),body=new T3.Group();root.add(body);const parts=[];
-  const grp=(par,x,y,z)=>{const g=new T3.Group();g.position.set(x,y,z);par.add(g);g.userData.B=new Batch();parts.push(g);return g};
-  const add=(g,geo,c,x,y,z,rx,ry,rz,sx,sy,sz)=>g.userData.B.add(geo,m4(x,y,z,rx||0,ry||0,rz||0,sx==null?1:sx,sy,sz),c,0);
+  const grp=(par,x,y,z)=>{const g=new T3.Group();g.position.set(x,y,z);par.add(g);g.userData.B=new Batch();if(CK){g.userData.B.uv=CK.wuv;g.userData.B.t=[]}parts.push(g);return g};
+  const add=(g,geo,c,x,y,z,rx,ry,rz,sx,sy,sz)=>g.userData.B.add(CK?ckGeo(geo,c===L.skin):geo,m4(x,y,z,rx||0,ry||0,rz||0,sx==null?1:sx,sy,sz),c,0);
   const sk=L.skin,sh=L.shirt,pa=L.pants,hr=L.hair,longS=['hoodie','jacket','coat'].includes(L.top),jk=L.top=='jacket'||L.top=='coat',str=L.top=='stripes';
   const core=grp(body,0,0,0);
   add(core,CGN.pelvis,pa,0,0,0,0,0,0,1.12,1,.8);add(core,CGN.torso,sh,0,0,0,0,0,0,1.14,1,.76);
   add(core,CGN.cyl,sk,0,1.39,0,0,0,0,.066,.12,.066);
-  if(str)for(const y of[.93,1.01,1.09,1.17,1.25]){const r=TORSO_R(y);add(core,CGN.cyl,L.stripe,0,y,0,0,0,0,r*1.14+.004,.034,r*.76+.004)}
+  if(str)for(const y of[.93,1.01,1.09,1.17,1.25]){const r=TORSO_R(y);add(core,CGN.cyl,L.stripe,0,y,0,0,0,0,r*1.14+.008,.034,r*.76+.008)}
   if(L.top=='hoodie'){add(core,CGN.tor,dk(sh,.12),0,1.31,-.06,1.25,0,0,.135,.13,.1);for(const sx of[-1,1])add(core,CGN.cyl,'#f4f4f4',sx*.04,1.2,.145,0,0,0,.009,.12,.009)}
   else if(jk){add(core,CGN.pt,L.inner||'#f4f4f4',0,1.19,.139,Math.PI,0,0,.062,.24,.008);add(core,CGN.tor,dk(sh,.12),0,1.315,0,Math.PI/2,0,0,.1,.1,.08);
     if(L.btn)for(let k=0;k<3;k++)add(core,CGN.sphl,L.btn,.08,1.17-k*.1,.138,0,0,0,.015)}
@@ -1305,7 +1305,7 @@ function makeChar(L){if(L.hero)return makeHero(L);L=Object.assign({top:'tee',leg
       for(const sx of[-1,1])add(head,CGN.pt,h,sx*.03,-.05,-.165,.4,0,sx*.3,.03,.1,.012);for(let k=0;k<5;k++)add(head,CGN.sphl,'#f4f4f4',Math.cos(k*1.3)*.14,.09+Math.sin(k*2)*.02,Math.sin(k*1.3)*.14,0,0,0,.008)}
     else if(L.hatT=='tricorn'){add(head,CGN.hemi,h,0,.06,0,0,0,0,.142,.12,.15);add(head,CGN.tri,h,0,.07,0,0,0,0,.27,.045,.27);add(head,CGN.tri,'#c8a040',0,.06,0,0,0,0,.28,.012,.28);add(head,CGN.sphl,'#f4f4f4',.08,.12,.12,0,0,0,.025)}
     else if(L.hatT=='captain'){add(head,CGN.cyl,h,0,.1,0,0,0,0,.165,.08,.168);add(head,CGN.cyl,'#1a1a22',0,.065,0,0,0,0,.155,.035,.158);add(head,CGN.half,'#1a1a22',0,.05,.1,.15,0,0,.12,.012,.12);add(head,CGN.sphl,'#ffd23f',0,.08,.16,0,0,0,.02)}}
-  for(const g of parts){const m=g.userData.B.build(CHM,true,false);g.add(m);addOutline(m,g==head?.012:.016);g.userData.B=null}
+  for(const g of parts){const m=g.userData.B.build(CK?CK.mat:CHM,true,false);g.add(m);addOutline(m,g==head?.012:.016);g.userData.B=null}
   return{root,body,legL:legs[0],knL:legs[1],legR:legs[2],knR:legs[3],armL:arms[0],elL:arms[1],armR:arms[2],elR:arms[3],head,lean:0,handY:-.525}}
 function animChar(c,walk,speed,t,pose,ga,dt=.016,sit=false){const s=Math.min(1,speed/3.4),sw=Math.sin(walk)*.62*s,k=1-Math.exp(-dt*15),L=(o,a,v)=>{o[a]+=(v-o[a])*k};
   const idle=1-s,br=Math.sin(t*2.1+(ga||0)),run=Math.min(1,Math.max(0,(speed-3.8)/1.6));
@@ -1447,7 +1447,7 @@ let OCCF=new Set();
 function fadeObj(o,on){o.traverse(m=>{if(m.userData.isOl){m.visible=!on;return}if(!m.isMesh)return;if(on){if(!m.userData.fm){m.userData.om=m.material;const f=m.material.clone();f.transparent=true;f.opacity=Math.min(f.opacity,.22);f.depthWrite=false;m.userData.fm=f}m.material=m.userData.fm}else if(m.userData.om)m.material=m.userData.om})}
 function occFade(dir,dist){RC.far=dist-.4;RC.camera=camera;RC.set(camTgt,dir);const now=new Set();for(const h of RC.intersectObjects(Wd.occ,true)){let o=h.object;while(o&&!Wd.occ.includes(o))o=o.parent;if(o)now.add(o)}
   for(const o of OCCF)if(!now.has(o))fadeObj(o,false);for(const o of now)if(!OCCF.has(o))fadeObj(o,true);OCCF=now}
-const BUILD='13.2';
+const BUILD='13.3';
 (async()=>{try{if(location.protocol=='file:')return;const t=await fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(r=>r.text()),m=t.match(/const BUILD='([^']+)'/);
   if(m&&m[1]!==BUILD){let n=0;try{n=+(sessionStorage.getItem('rf-reload-'+m[1])||0);sessionStorage.setItem('rf-reload-'+m[1],n+1)}catch(e){}if(n<1)location.replace(location.pathname+'?v='+m[1])}}catch(e){}})();
 const storyIsl=()=>{if(!S)return 0;let m=0;for(let i=1;i<ISL.length;i++){const k=QUESTS.findIndex(q=>q.type=='visit'&&q.isl==i);if(k<0||S.q>=k)m=i;else break}return m};
@@ -3222,6 +3222,19 @@ glbLoad('hero','assets/hero.glb');
   return h}}
 /* the local player was built at startup, before this loaded: rebuild their look once so it picks up the Blender angler */
 glbUse('hero',()=>{try{if(P.ch&&P.ch.head&&!P.ch.head.getObjectByName('hero_head'))setLocalLook((typeof MPP!='undefined'&&MPP.col)||COLS[0])}catch(e){console.warn('hero swap',e)}});
+/* townsfolk: the base body shapes (torso, hips, limbs, head, hair cap) come from Blender, tinted with each villager's own colors.
+   Their accessories (hats, vests, scarves, beards, glasses...) stay as before, so every villager keeps their look. */
+var CK=null;
+function ckGeo(geo,isSkin){if(!ckGeo.m)ckGeo.m=new Map(Object.entries(CGN).map(([k,v])=>[v,k]));const n=ckGeo.m.get(geo);if(!n)return geo;const K=CK.geo;return K[n+(isSkin?'_s':'_c')]||K[n]||geo}
+glbLoad('folk','assets/folk_kit.glb');
+glbUse('folk',src=>{const geo={};let mt=null,wuv=[.5,.5];
+  src.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry;g.userData.kit=1;geo[o.name]=g;if(!mt)mt=o.material;
+    if(o.name=='white'){const u=g.attributes.uv.array;let su=0,sv=0;for(let i=0;i<u.length;i+=2){su+=u[i];sv+=u[i+1]}wuv=[su/(u.length/2),sv/(u.length/2)]}});
+  if(!mt)return;const mat=new T3.MeshStandardMaterial({vertexColors:true,map:mt.map,normalMap:mt.normalMap,roughnessMap:mt.roughnessMap,roughness:1,metalness:0});mat.envMapIntensity=.55;
+  CK={geo,mat,wuv};
+  // villagers already standing on the island were built before this arrived: rebuild them in place
+  try{if(Wd&&Wd.npcs)for(const n of Wd.npcs){const o=n.ch;if(!o||!o.root.parent)continue;const ch=makeChar(Object.assign({},NPC[n.id].look,MODERN[n.id]));
+    ch.root.position.copy(o.root.position);ch.root.rotation.copy(o.root.rotation);ch.root.scale.copy(o.root.scale);o.root.parent.add(ch.root);o.root.parent.remove(o.root);n.ch=ch}}catch(e){console.warn('folk rebuild',e)}});
 
 /* ================= STORY ENGINE: quest types for the Starfall Ark story ================= */
 const storyItems=()=>{const out=[];for(const q of QUESTS.slice(0,S.q)){const r=q.rw||{};if(r.item)out.push(r.item);if(r.items)out.push(...r.items);for(const u of q.use||[]){const i=out.lastIndexOf(u);if(i>=0)out.splice(i,1)}}return[...new Set(out)]};
