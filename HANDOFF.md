@@ -211,6 +211,8 @@ All code is in `tools/build/polish14.js` (inserted before the STORY ENGINE marke
 
 Reference images Nate uploaded (Sea of Thieves promo shots): six character shots were used as the style target for item 3 (chunky hands, big noses, layered clothes); the rocky island with wooden scaffolds fits items 1, 2 and 10.
 
+Full story test (`st13.js`) on build 14.0, Dec 8: reached final quest, all 11 Ark parts, no errors.
+
 Tests used: `test/probe.js` (generic scripted shots), `npcshot.js`, `folkdump.js` / `looksdump.js`.
 
 ## Roadmap
