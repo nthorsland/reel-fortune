@@ -1,27 +1,66 @@
 /* ===== BLENDER KIT PROPS: the island builder records where trees, rocks, bushes, barrels, docks, grass and flowers go.
    Each kit piece is then drawn once as an instanced mesh with its baked Blender textures. Until the kit file arrives,
    the old shapes stand in, and they are swapped out in place the moment it loads. ===== */
-const KITS={0:{glb:'cove',url:'assets/cove_kit.glb'}};
+const KITS={0:{glb:'cove',url:'assets/cove_kit.glb'},1:{glb:'reef',url:'assets/reef_kit.glb',base:'cove'},2:{glb:'frost',url:'assets/frost_kit.glb',base:'cove'},3:{glb:'ash',url:'assets/ash_kit.glb',base:'cove'},4:{glb:'shroom',url:'assets/shroom_kit.glb',base:'cove'},5:{glb:'jungle',url:'assets/jungle_kit.glb',base:'cove'},6:{glb:'ash',url:'assets/ash_kit.glb',base:'cove'}};
+// pieces drawn double-sided (thin blades and fronds) and the glowing coral tips (unlit, tinted per instance)
+const KDS=/^(tuft|palm_)/,KGLOW=/_(tips|core|dots)$/,KCAP=/_cap$/,KGLASS=/^crys_[ab]$/,KOBS=/^obs_[ab]$/;let CRYSM=null,OBSM=null;
 let KB=null;
 const _kq=new T3.Quaternion(),_ke=new T3.Euler(),_kv=new T3.Vector3(),_ks=new T3.Vector3(),_kc=new T3.Color();
-for(const k in KITS)glbLoad(KITS[k].glb,KITS[k].url);
-function kitStart(W){const k=KITS[W.i];KB=k?{k,fb:new Batch(),fbs:new Batch(),fbm:[],list:{},
+glbLoad('cove',KITS[0].url); // other islands' kits load when you first sail there
+function kitStart(W){const k=KITS[W.i];if(k){glbLoad(k.glb,k.url);if(k.base)glbLoad(k.base,KITS[0].url)}KB=k?{k,fb:new Batch(),fbs:new Batch(),fbe:new Batch(),fbc:new Batch(),fbm:[],list:{},
   put(n,x,y,z,ry,sx,sy,sz,col){const m=new T3.Matrix4().compose(_kv.set(x,y,z),_kq.setFromEuler(_ke.set(0,ry||0,0)),_ks.set(sx,sy==null?sx:sy,sz==null?sx:sz));(this.list[n]||(this.list[n]=[])).push([m,col]);return true}}:null}
-function kitInst(src,list,grp){const nodes={};src.traverse(o=>{if(o.isMesh&&!nodes[o.name])nodes[o.name]=o});const out=[];
+function kitInst(src,list,grp,base){const nodes={};src.traverse(o=>{if(o.isMesh&&!nodes[o.name])nodes[o.name]=o});if(base)base.traverse(o=>{if(o.isMesh&&!nodes[o.name])nodes[o.name]=o});const out=[];
   for(const n in list){const o=nodes[n];if(!o){console.warn('kit piece missing',n);continue}const L=list[n];let mt=o.material;
-    if(n=='tuft'){mt=mt.clone();mt.side=T3.DoubleSide}
-    const im=new T3.InstancedMesh(o.geometry,mt,L.length),hasC=L.some(a=>a[1]);
+    if(KGLASS.test(n))mt=CRYSM||(CRYSM=new T3.MeshPhongMaterial({color:'#ffffff',transparent:true,opacity:.74,shininess:160,specular:0xffffff,emissive:'#1a3a5a',flatShading:true}));
+    else if(KOBS.test(n))mt=OBSM||(OBSM=new T3.MeshPhongMaterial({color:'#1a1420',shininess:120,specular:0x6a5a7a,flatShading:true}));
+    else if(KGLOW.test(n))mt=new T3.MeshBasicMaterial({color:'#ffffff'});
+    else if(KCAP.test(n))mt=new T3.MeshBasicMaterial({color:'#ffffff',map:o.material.map});else if(KDS.test(n)){mt=mt.clone();mt.side=T3.DoubleSide}
+    const hasC=L.some(a=>a[1]);if(hasC&&mt===o.material)mt=mt.clone(); // a tinted piece needs its own shader variant
+    const im=new T3.InstancedMesh(o.geometry,mt,L.length);
     L.forEach(([m,c],i)=>{im.setMatrixAt(i,m);if(hasC)im.setColorAt(i,_kc.set(c||'#ffffff'))});
     im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;
-    im.castShadow=!/tuft|flower/.test(n);im.receiveShadow=true;im.frustumCulled=false;im.userData.noOl=1;im.name='kit_'+n;grp.add(im);out.push(im)}
+    im.castShadow=!/tuft|flower|_tips|_core|_dots/.test(n);if(KGLASS.test(n))im.renderOrder=2;im.receiveShadow=true;im.frustumCulled=false;im.userData.noOl=1;im.name='kit_'+n;grp.add(im);out.push(im)}
   return out}
-function kitFinish(W,grp){const K=KB;KB=null;if(!K)return;const e=GLB[K.k.glb],ready=e&&e.scene;W.kitList=K.list;
-  const fb=[];if(!ready){if(K.fb.p.length)fb.push(K.fb.build(VCM,true,true));if(K.fbs.p.length)fb.push(K.fbs.build(VCM,false,true));for(const m of fb)grp.add(m);for(const m of K.fbm)grp.add(m);fb.push(...K.fbm)}
-  glbUse(K.k.glb,src=>{for(const m of fb){grp.remove(m);m.geometry&&m.geometry.dispose()}W.kitMeshes=kitInst(src,K.list,grp)})}
+function kitFinish(W,grp){const K=KB;KB=null;if(!K)return;const e=GLB[K.k.glb],eb=K.k.base?GLB[K.k.base]:null,ready=e&&e.scene&&(!eb||eb.scene);W.kitList=K.list;
+  const fb=[];if(!ready){if(K.fb.p.length)fb.push(K.fb.build(VCM,true,true));if(K.fbs.p.length)fb.push(K.fbs.build(VCM,false,true));if(K.fbe.p.length)fb.push(K.fbe.build(VCB,false,false));if(K.fbc.p.length){const cm=K.fbc.build(VCC,true,false);cm.renderOrder=2;fb.push(cm)}for(const m of fb)grp.add(m);for(const m of K.fbm)grp.add(m);fb.push(...K.fbm)}
+  const go=(src,base)=>{for(const m of fb){grp.remove(m);m.geometry&&m.geometry.dispose()}W.kitMeshes=kitInst(src,K.list,grp,base)};
+  if(K.k.base)glbUse(K.k.base,base=>glbUse(K.k.glb,src=>go(src,base)));else glbUse(K.k.glb,src=>go(src,null))}
 {const _bi=buildIsland3D;buildIsland3D=function(W){kitStart(W);let g;try{g=_bi(W)}catch(err){KB=null;throw err}kitFinish(W,g);return g}}
 /* cherry trees: three Blender variants, picked by position so co-op players see the same tree */
 {const _bl=TREEF.blossom;TREEF.blossom=function(B,E,x,y,z,s,r,rnd,Cr,Bs){if(!KB)return _bl.apply(this,arguments);
   KB.put(['tree_a','tree_b','tree_c'][Math.abs(Math.floor(x*7.3+z*3.1))%3],x,y-.03,z,r,s);return _bl(KB.fb,E,x,y,z,s,r,rnd,Cr,Bs)}}
+/* Neon Reef: Blender palms; branching corals tinted with the same colors the island picked (body + glowing tips) */
+const REEFHUE=[['#ff6f91','#ffb0c4'],['#ff9a3a','#ffd08a'],['#b06aff','#e0b8ff'],['#2fd0b0','#a8fff0']];
+{const _pl=TREEF.palm;TREEF.palm=function(B,E,x,y,z,s,r,rnd){if(!KB||KB.k.glb!='reef')return _pl.apply(this,arguments);
+  KB.put(hash3(x,z,11)<.5?'palm_a':'palm_b',x,y-.03,z,r,s);return _pl(KB.fb,E,x,y,z,s,r,rnd)}}
+{const _co=TREEF.coral;TREEF.coral=function(B,E,x,y,z,s,r,rnd,Cr,Bs){if(!KB||KB.k.glb!='reef')return _co.apply(this,arguments);
+  const rec=[],rr=()=>{const v=rnd();rec.push(v);return v};_co(KB.fb,KB.fbe,x,y,z,s,r,rr,Cr,Bs);const isPalm=rec[0]<.4;
+  if(!isPalm){const h=REEFHUE[rec[1]*4|0],n=hash3(x,z,12)<.5?'coral_a':'coral_b';KB.put(n,x,y-.03,z,r,s,null,null,h[0]);KB.put(n+'_tips',x,y-.03,z,r,s,null,null,h[1])}}}
+/* Crystal Peaks: Blender crystal clusters (glassy shell tinted like the island picked, glowing core, snowy rock base) */
+{const _cr=TREEF.crystal;TREEF.crystal=function(B,E,x,y,z,s,r,rnd,Cr,Bs){if(!KB||KB.k.glb!='frost')return _cr.apply(this,arguments);
+  const rec=[],rr=()=>{const v=rnd();rec.push(v);return v};_cr(KB.fb,KB.fbe,x,y,z,s,r,rr,KB.fbc,Bs);const c=rec[0]<.5?['#8ae8ff','#d8f8ff']:['#c8a8ff','#efe0ff'],n=hash3(x,z,14)<.5?'crys_a':'crys_b';
+  KB.put(n,x,y-.02,z,r,s,null,null,c[0]);KB.put(n+'_core',x,y-.02,z,r,s,null,null,c[1]);KB.put(n+'_base',x,y-.02,z,r,s)}}
+/* Inferno Atoll and Cinder Sea: charred Blender trees (the game keeps the ember at the top) */
+{const _dd=TREEF.dead;TREEF.dead=function(B,E,x,y,z,s,r,rnd){if(!KB||KB.k.glb!='ash')return _dd.apply(this,arguments);
+  KB.put(hash3(x,z,17)<.5?'dead_a':'dead_b',x,y-.03,z,r,s);return _dd(KB.fb,E,x,y,z,s,r,rnd)}}
+const obsPut=(x,y,z,ry,sc,sy)=>{const n=hash3(x,z,18)<.5?'obs_a':'obs_b';KB.put(n,x,y,z,ry,sc,sy,sc);KB.put(n+'_core',x,y,z,ry,sc,sy,sc,'#ff6a1a')};
+/* landmark swap from any Blender GLB by mesh name */
+const GLBURL={ashland:'assets/ash_land.glb'};
+function glbSwap(glb,name,parent,hide,pos,scl){if(GLBURL[glb])glbLoad(glb,GLBURL[glb]);glbUse(glb,src=>{let o=null;src.traverse(x=>{if(x.isMesh&&x.name==name)o=x});if(!o)return;
+  const m=new T3.Mesh(o.geometry,o.material);m.castShadow=m.receiveShadow=true;m.position.copy(pos);if(scl)m.scale.copy(scl);m.userData.noOl=1;m.name='land_'+name;parent.add(m);for(const h of hide)if(h){h.visible=false;if(h.userData.ol)h.userData.ol.visible=false}})}
+/* Shroomlight Hollow: Blender mushroom trees (fibrous stem, glowing tinted cap, white spots) */
+{const _sh=TREEF.shroom;TREEF.shroom=function(B,E,x,y,z,s,r,rnd){if(!KB||KB.k.glb!='shroom')return _sh.apply(this,arguments);
+  const rec=[],rr=()=>{const v=rnd();rec.push(v);return v};_sh(KB.fb,KB.fbe,x,y,z,s,r,rr);const c=rec[0]<.5?'#ff4fa3':'#3affd0',n=hash3(x,z,20)<.5?'shroom_a':'shroom_b';
+  KB.put(n,x,y-.03,z,r,s);KB.put(n+'_cap',x,y-.03,z,r,s,null,null,c);KB.put(n+'_dots',x,y-.03,z,r,s)}}
+/* the giant breathing mushrooms keep their animated caps; their plain stems become the Blender stem */
+let STEMM=null;function shroomStem(g,st,h,cr){glbLoad('shroom',KITS[4].url);glbUse('shroom',src=>{let o=null;src.traverse(x=>{if(x.isMesh&&x.name=='shroom_a')o=x});if(!o)return;
+  const m=new T3.Mesh(o.geometry,STEMM||(STEMM=Object.assign(o.material.clone(),{emissive:new T3.Color('#2a2448')})));m.scale.set(cr*1.35,h/1.02,cr*1.35);m.castShadow=m.receiveShadow=true;g.add(m);st.visible=false;if(st.userData.ol)st.userData.ol.visible=false})}
+/* Verdant Tangle: Blender jungle trees, scaled to the height the island rolled */
+{const _jg=TREEF.jungle;TREEF.jungle=function(B,E,x,y,z,s,r,rnd,Cr,Bs){if(!KB||KB.k.glb!='jungle')return _jg.apply(this,arguments);
+  const rec=[],rr=()=>{const v=rnd();rec.push(v);return v};_jg(KB.fb,KB.fbe,x,y,z,s,r,rr,Cr,Bs);const h=2.4+rec[0]*1.2;KB.put(hash3(x,z,21)<.6?'jungle_a':'jungle_b',x,y-.03,z,r,s,s*h/3,s)}}
+/* Cinder Sea: basalt column clusters with glowing seams */
+{const _bz=TREEF.basalt;TREEF.basalt=function(B,E,x,y,z,s,r,rnd,Cr,Bs){if(!KB||KB.k.glb!='ash')return _bz.apply(this,arguments);
+  _bz(KB.fb,KB.fbe,x,y,z,s,r,rnd,Cr,Bs);const n=hash3(x,z,22)<.5?'basalt_a':'basalt_b';KB.put(n,x,y-.02,z,r,s);KB.put(n+'_tips',x,y-.02,z,r,s,null,null,'#ff6a1a')}}
 const kitRock=(x,z)=>['rock_a','rock_b','rock_c'][Math.floor(hash3(x,z,2)*3)%3];
 /* ground: Blender-made tileable detail (R grass, G sand, B path, A broad variation), blended by terrain type with surface bump */
 const GTEX=new T3.TextureLoader().load('assets/ground_det.png');GTEX.wrapS=GTEX.wrapT=T3.RepeatWrapping;GTEX.anisotropy=4;

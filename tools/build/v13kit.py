@@ -51,3 +51,53 @@ for _a,_b in [("g.userData.B=new Batch();parts.push(g);return g};","g.userData.B
 s=_h+_t
 # Marla's stripes sit a hair further out so the Blender torso's cloth folds can't poke through
 R("r*1.14+.004,.034,r*.76+.004","r*1.14+.008,.034,r*.76+.008")
+# ---- Neon Reef (Phase 5): shoreline coral lumps, beach starfish, giant shallows corals and giant clams go to the reef kit ----
+R("W.obs.push({x:bx,z:bz,r:.85});B.add(rr()<.5?GEO.ico:GEO.cone,m4(bx,-.6,bz,0,rr()*3,0,.25+rr()*.3,.4+rr()*.5,.25+rr()*.3),['#ff7a9a','#ffb03a','#b87aff','#ff5a5a'][k%4])}",
+  "W.obs.push({x:bx,z:bz,r:.85});{const q=rr()<.5,ry=rr()*3,a1=.25+rr()*.3,a2=.4+rr()*.5,a3=.25+rr()*.3,cc=['#ff7a9a','#ffb03a','#b87aff','#ff5a5a'][k%4];if(KB)KB.put('coral_rock',bx,-.6-a2*.7,bz,ry,a1*2.3,a2*2.2,a3*2.3,cc);"+FB+".add(q?GEO.ico:GEO.cone,m4(bx,-.6,bz,0,ry,0,a1,a2,a3),cc)}}")
+R("B.add(GEO.cone4,m4(x,y+.15,z,Math.PI/2,a,0,.45,.6,.2),'#ffc8b0');B.add(GEO.sph,m4(x,y+.15,z-.0,0,0,0,.14),'#ff9a80')}}",
+  "KB&&KB.put('starfish',x,y-.02,z,a,1.3);"+FB+".add(GEO.cone4,m4(x,y+.15,z,Math.PI/2,a,0,.45,.6,.2),'#ffc8b0');"+FB+".add(GEO.sph,m4(x,y+.15,z-.0,0,0,0,.14),'#ff9a80')}}")
+R("const c=hue[sp.R()*4|0],H=1.8+sp.R()*2.4;B.add(GEO.trunk,m4(sp.x,H*.35-.6,sp.z,0,0,0,.35,H*.7+.6,.35),c[0]);",
+  "const c=hue[sp.R()*4|0],H=1.8+sp.R()*2.4;if(KB){const sc=1.2+H*.6,ry=hash3(sp.x,sp.z,13)*6.28,n=hash3(sp.z,sp.x,13)<.5?'coral_a':'coral_b';KB.put(n,sp.x,-.6,sp.z,ry,sc,null,null,c[0]);KB.put(n+'_tips',sp.x,-.6,sp.z,ry,sc,null,null,c[1])}"+FB+".add(GEO.trunk,m4(sp.x,H*.35-.6,sp.z,0,0,0,.35,H*.7+.6,.35),c[0]);")
+R("        B.add(GEO.cyl,m4d(sp.x+dx*L*.5,by+dy*L*.5,sp.z+dz*L*.5,dx,dy,dz,.15,L,.15),c[0]);E.add(GEO.sph,m4(sp.x+dx*L,by+dy*L,sp.z+dz*L,0,0,0,.24),c[1])}",
+  "        "+FB+".add(GEO.cyl,m4d(sp.x+dx*L*.5,by+dy*L*.5,sp.z+dz*L*.5,dx,dy,dz,.15,L,.15),c[0]);(KB?KB.fbe:E).add(GEO.sph,m4(sp.x+dx*L,by+dy*L,sp.z+dz*L,0,0,0,.24),c[1])}")
+R("B.add(GEO.hemi,m4(sp.x,-.15,sp.z,.25,sp.R()*3,0,1.1,.5,.9),'#f4d8e8');B.add(GEO.hemi,m4(sp.x,.05,sp.z-.1,-.9,0,0,1.05,.45,.85),'#ffc8dc');",
+  "{const ry=sp.R()*3;KB&&KB.put('clam',sp.x,.02,sp.z,ry,1.05);"+FB+".add(GEO.hemi,m4(sp.x,-.15,sp.z,.25,ry,0,1.1,.5,.9),'#f4d8e8');"+FB+".add(GEO.hemi,m4(sp.x,.05,sp.z-.1,-.9,0,0,1.05,.45,.85),'#ffc8dc')}")
+# ---- Crystal Peaks (Phase 5): the towering crystal spires out in the water use the frost kit's crystal clusters ----
+R("if(i==2){const Cr=new Batch();for(const sp of ringSpots(W,7,22,38,2,71)){const n=3+(sp.R()*3|0);",
+  "if(i==2){const Cr=new Batch();for(const sp of ringSpots(W,7,22,38,2,71)){const n=3+(sp.R()*3|0);if(KB){const sc=4.6+hash3(sp.x,sp.z,15)*2.4,ry=hash3(sp.z,sp.x,15)*6.28,nm=hash3(sp.x,sp.z,16)<.5?'crys_a':'crys_b',cc=hash3(sp.z,sp.x,16)<.5?['#9ad8ff','#e8f8ff']:['#c8b0ff','#f0e8ff'];KB.put(nm,sp.x,-1.4,sp.z,ry,sc,null,null,cc[0]);KB.put(nm+'_core',sp.x,-1.4,sp.z,ry,sc,null,null,cc[1]);KB.put(nm+'_base',sp.x,-1.4,sp.z,ry,sc)}")
+R("      Cr.add(GEO.crys,m4d(sp.x+dx*L*.45,dy*L*.45-1,sp.z+dz*L*.45,dx,dy,dz,w,L,w),k%2?'#9ad8ff':'#c8b0ff',0);E.add(GEO.crys,",
+  "      (KB?KB.fbc:Cr).add(GEO.crys,m4d(sp.x+dx*L*.45,dy*L*.45-1,sp.z+dz*L*.45,dx,dy,dz,w,L,w),k%2?'#9ad8ff':'#c8b0ff',0);(KB?KB.fbe:E).add(GEO.crys,")
+R("      W.obs.push({x:sp.x,z:sp.z,r:2.2})}const cm=Cr.build(VCC,true,false);cm.renderOrder=2;grp.add(cm)}",
+  "      W.obs.push({x:sp.x,z:sp.z,r:2.2})}if(Cr.p.length){const cm=Cr.build(VCC,true,false);cm.renderOrder=2;grp.add(cm)}}")
+# ---- Inferno Atoll / Cinder Sea (Phase 5): obsidian shards, lava pool rims and the volcano go to the ash kit ----
+R("B.add(GEO.cyl,m4(x+.5,y-.02,z+.5,0,0,0,.62,.08,.62),'#1a1416');E.add(GEO.cyl,m4(x+.5,y+.03,z+.5,0,0,0,.5,.02,.5),'#ff5a12');",
+  "KB&&KB.put('lavarim',x+.5,y-.05,z+.5,hash3(x,z,19)*6.28,1);"+FB+".add(GEO.cyl,m4(x+.5,y-.02,z+.5,0,0,0,.62,.08,.62),'#1a1416');E.add(GEO.cyl,m4(x+.5,y+.03,z+.5,0,0,0,.5,.02,.5),'#ff5a12');",2)
+R("B.add(GEO.crys,m4d(x,y+.35,z,Math.sin(a)*.3,1,Math.cos(a)*.3,.16,.8,.16),'#1a1420',0);",
+  "if(KB)obsPut(x,y-.05,z,a,.75,.85);"+FB+".add(GEO.crys,m4d(x,y+.35,z,Math.sin(a)*.3,1,Math.cos(a)*.3,.16,.8,.16),'#1a1420',0);")
+R("B.add(GEO.crys,m4d(sp.x,h*.45-.3,sp.z,Math.sin(a)*.25,1,Math.cos(a)*.25,.55,h,.55),'#120e16',0);E.add(GEO.crys,m4d(sp.x,h*.45-.25,sp.z,Math.sin(a)*.25,1,Math.cos(a)*.25,.18,h*.9,.18),'#ff6a1a',0);",
+  "if(KB)obsPut(sp.x,-.5,sp.z,a,2.6,h*1.05);"+FB+".add(GEO.crys,m4d(sp.x,h*.45-.3,sp.z,Math.sin(a)*.25,1,Math.cos(a)*.25,.55,h,.55),'#120e16',0);(KB?KB.fbe:E).add(GEO.crys,m4d(sp.x,h*.45-.25,sp.z,Math.sin(a)*.25,1,Math.cos(a)*.25,.18,h*.9,.18),'#ff6a1a',0);")
+R("B.add(GEO.crys,m4(sx2,h/2-1,sz2,(rr()-.5)*.2,rr()*3,(rr()-.5)*.2,w,h,w),'#14101a',.02);if(rr()<.6)E.add(GEO.box,m4(sx2,h*.25-1,sz2,0,rr()*3,0,w*.35,h*.45,w*1.02),'#ff6a1a',0);",
+  "{const r1=(rr()-.5)*.2,r2=rr()*3,r3=(rr()-.5)*.2;if(KB)obsPut(sx2,-1.2,sz2,r2,w*4,h*1.1);"+FB+".add(GEO.crys,m4(sx2,h/2-1,sz2,r1,r2,r3,w,h,w),'#14101a',.02);if(rr()<.6){const r4=rr()*3;(KB?KB.fbe:E).add(GEO.box,m4(sx2,h*.25-1,sz2,0,r4,0,w*.35,h*.45,w*1.02),'#ff6a1a',0)}}")
+R("const lip=mesh(UPG.jag(new T3.CylinderGeometry(3.9,3.4,1.2,40,1,true),.05,9),mat('#3a2626'));lip.position.set(vx,top+.4,vz);grp.add(lip);",
+  "const lip=mesh(UPG.jag(new T3.CylinderGeometry(3.9,3.4,1.2,40,1,true),.05,9),mat('#3a2626'));lip.position.set(vx,top+.4,vz);grp.add(lip);glbSwap('ashland','volcano',grp,[cone,lip],new T3.Vector3(vx,0,vz));")
+# ---- Shroomlight Hollow (Phase 5): giant mushroom stems ----
+R("const st=mesh(new T3.CylinderGeometry(cr*.16,cr*.24,h,14),mat('#e6dcff'));st.position.y=h/2;g.add(st);addOutline(st,.05);",
+  "const st=mesh(new T3.CylinderGeometry(cr*.16,cr*.24,h,14),mat('#e6dcff'));st.position.y=h/2;g.add(st);addOutline(st,.05);shroomStem(g,st,h,cr);")
+# ---- Verdant Tangle (Phase 5): giant shoreline trees, ferns, glowing jungle blooms and moss mounds ----
+R("      B.add(GEO.trunk,m4(bx,h/2-1.5,bz,0,rr()*3,0,w,h,w),'#4a3a28');for(let r=0;r<5;r++)",
+  "      if(KB){const sxz=2.6+w*1.6;KB.put(hash3(bx,bz,23)<.5?'jungle_a':'jungle_b',bx,-1.5,bz,hash3(bz,bx,23)*6.28,sxz,h/3,sxz)}"+FB+".add(GEO.trunk,m4(bx,h/2-1.5,bz,0,rr()*3,0,w,h,w),'#4a3a28');for(let r=0;r<5;r++)")
+R("B.add(GEO.trunk,m4(bx+Math.cos(ra)*w*.9,-.6,bz+Math.sin(ra)*w*.9,Math.sin(ra)*.6,0,-Math.cos(ra)*.6,w*.28,2.2,w*.28),'#3e3022')}",
+  FB+".add(GEO.trunk,m4(bx+Math.cos(ra)*w*.9,-.6,bz+Math.sin(ra)*w*.9,Math.sin(ra)*.6,0,-Math.cos(ra)*.6,w*.28,2.2,w*.28),'#3e3022')}")
+R("B.add(GEO.ico,m4(bx+Math.cos(ca)*cd,h-1.2+rr()*1.4,bz+Math.sin(ca)*cd,rr(),rr()*3,0,2.1-c*.2,1.1,2.1-c*.2),['#2a7a26','#358a2c','#226a22','#3f9a34'][c%4])}",
+  FB+".add(GEO.ico,m4(bx+Math.cos(ca)*cd,h-1.2+rr()*1.4,bz+Math.sin(ca)*cd,rr(),rr()*3,0,2.1-c*.2,1.1,2.1-c*.2),['#2a7a26','#358a2c','#226a22','#3f9a34'][c%4])}")
+R("B.add(GEO.cyl,m4(bx+Math.cos(va)*vd,h-1.6-l/2,bz+Math.sin(va)*vd,0,0,0,.05,l,.05),'#2f6a22',0)}",
+  FB+".add(GEO.cyl,m4(bx+Math.cos(va)*vd,h-1.6-l/2,bz+Math.sin(va)*vd,0,0,0,.05,l,.05),'#2f6a22',0)}")
+R("      if(k<.4){for(let f=0;f<5;f++){const fa=f*1.26+rl();B.add(GEO.cone,",
+  "      if(k<.4){KB&&KB.put('fern',px,y-.02,pz,hash3(px,pz,24)*6.28,1.1);for(let f=0;f<5;f++){const fa=f*1.26+rl();"+FB+".add(GEO.cone,")
+R("else if(k<.62){const fc=['#ff3a6a','#ffb020','#c84aff','#ff6a2a'][rl()*4|0];B.add(GEO.cyl,m4(px,y+.2,pz,0,0,0,.025,.4,.025),'#2f7a24',0);for(let f=0;f<5;f++){const fa=f*1.26;E.add(GEO.sph,m4(px+Math.cos(fa)*.12,y+.42,pz+Math.sin(fa)*.12,0,0,0,.08,.04,.08),fc,.03)}E.add(GEO.sph,m4(px,y+.44,pz,0,0,0,.05),'#ffe066',0)}",
+  "else if(k<.62){const fc=['#ff3a6a','#ffb020','#c84aff','#ff6a2a'][rl()*4|0],EE=KB?KB.fbe:E;if(KB){const ry=hash3(px,pz,25)*6.28;KB.put('jflower',px,y-.01,pz,ry,1);KB.put('jflower_tips',px,y-.01,pz,ry,1,null,null,fc)}"+FB+".add(GEO.cyl,m4(px,y+.2,pz,0,0,0,.025,.4,.025),'#2f7a24',0);for(let f=0;f<5;f++){const fa=f*1.26;EE.add(GEO.sph,m4(px+Math.cos(fa)*.12,y+.42,pz+Math.sin(fa)*.12,0,0,0,.08,.04,.08),fc,.03)}EE.add(GEO.sph,m4(px,y+.44,pz,0,0,0,.05),'#ffe066',0)}")
+R("else if(k<.75){B.add(GEO.sph,m4(px,y+.1,pz,0,0,0,.3,.14,.3),'#2a6a22');B.add(GEO.sph,m4(px+.1,y+.2,pz,0,0,0,.18,.12,.18),'#3f8a2c')}",
+  "else if(k<.75){KB&&KB.put('mound',px,y-.02,pz,hash3(px,pz,26)*6.28,1.1);"+FB+".add(GEO.sph,m4(px,y+.1,pz,0,0,0,.3,.14,.3),'#2a6a22');"+FB+".add(GEO.sph,m4(px+.1,y+.2,pz,0,0,0,.18,.12,.18),'#3f8a2c')}")
+# ---- Cinder Sea (Phase 5): its volcano is the Blender volcano, squashed so its slope meets that island's lava falls ----
+R("if(i==6){const vx=I.cx-15,vz=I.cy-19;B.add(GEO.cone,m4(vx,2,vz,0,0,0,11,11,11),'#241c1e');B.add(GEO.cone,m4(vx,6.3,vz,0,1,0,4,2.6,4),'#2e2426');",
+  "if(i==6){const vx=I.cx-15,vz=I.cy-19;"+FB+".add(GEO.cone,m4(vx,2,vz,0,0,0,11,11,11),'#241c1e');"+FB+".add(GEO.cone,m4(vx,6.3,vz,0,1,0,4,2.6,4),'#2e2426');if(KB)glbSwap('ashland','volcano_c',grp,[],new T3.Vector3(vx,0,vz));")
