@@ -6,3 +6,6 @@ R("if(r<.1&&get(x,y-1)!=HOUSE)set(x,y,TREE);else if(r<.12)set(x,y,ROCK)}","if(r<
 R("for(const p of landSpots(W,5,i*7+3,6)){","for(const p of landSpots(W,3,i*7+3,6)){")
 # action button label for Brian
 R("ichest:'Open',iwater:'Cast',shore:'Dock',call:'Call',","ichest:'Open',iwater:'Cast',shore:'Dock',call:'Call',brian:'Shoo!',")
+# casino: the high-tech slot machine replaces the plain reel row (slotHTML in polish14.js)
+_a="<h3>Reel Deal slots</h3><div class=slot>";_e="boots pay nothing</span></div></div>";assert s.count(_a)==1
+_i=s.index(_a);_j=s.index(_e,_i)+len(_e);s=s[:_i]+"${slotHTML()}"+s[_j:]

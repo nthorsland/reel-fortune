@@ -66,3 +66,75 @@ function tickBrian(dt){const B=BRIAN;if(B.st=='off'){if(!brianOK())return;B.cd-=
 {const _tg=target;target=function(){const B=BRIAN;if(B.ch&&(B.st=='come'||B.st=='run')&&!BM.on&&!P.ilt){const d=Math.hypot(B.x-P.x,B.z-P.z);if(d<(B.st=='come'?3.6:1.9))return{k:'brian'}}return _tg()}}
 {const _ac=action;action=function(){if(started&&!fading&&!CH&&!D&&!M&&!fishing()){const t=target();if(t&&t.k=='brian'){P.rot=Math.atan2(BRIAN.x-P.x,BRIAN.z-P.z);return brianScare()}}return _ac()}}
 {const _tj=tickJump;tickJump=function(dt){_tj(dt);try{tickBrian(dt)}catch(e){console.warn('brian',e);brianHide()}}}
+
+/* ---- casino: a flashy high-tech slot machine. Neon cabinet, chasing marquee lights, spinning symbol strips with motion blur,
+   an LED readout, bet chips and a big SPIN button. Same odds and payouts as before. ---- */
+{const css=document.createElement('style');css.textContent=`
+.sm{position:relative;margin:4px auto 6px;max-width:720px;padding:10px 12px 12px;border-radius:22px;background:linear-gradient(160deg,#1b1238 0%,#0b0a1e 55%,#160c2c 100%);
+ border:3px solid #2b1a12;box-shadow:0 0 0 3px #ff4fa3,0 0 18px #ff4fa3aa,0 0 0 6px #2b1a12,inset 0 0 24px #5a2aff55,inset 0 2px 0 #ffffff22;overflow:hidden;color:#eafcff}
+.sm:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff06 0 2px,transparent 2px 4px);pointer-events:none}
+.sm-mq{position:relative;text-align:center;font-family:'Pixelify Sans',ui-monospace,monospace;font-size:22px;line-height:1.05;letter-spacing:.12em;color:#fff;margin:2px 0 6px;
+ text-shadow:0 0 6px #3affd8,0 0 14px #3affd8,0 0 24px #ff4fa3;animation:smFlick 4s infinite}
+.sm-mq small{display:block;font-size:11px;letter-spacing:.3em;color:#ffd23f;text-shadow:0 0 6px #ffb020;font-weight:700}
+@keyframes smFlick{0%,92%,100%{opacity:1}93%{opacity:.55}95%{opacity:1}96%{opacity:.7}}
+.sm-bulbs{position:absolute;left:0;right:0;height:8px;display:flex;justify-content:space-around;pointer-events:none}.sm-bulbs.t{top:4px}.sm-bulbs.b{bottom:4px}
+.sm-bulbs i{width:6px;height:6px;border-radius:50%;background:#ffd23f;box-shadow:0 0 6px #ffd23f,0 0 12px #ff9a3a;animation:smChase 1.2s infinite steps(1)}
+.sm-bulbs i:nth-child(3n+1){animation-delay:-.4s}.sm-bulbs i:nth-child(3n+2){animation-delay:-.8s}
+@keyframes smChase{0%{opacity:1}33%{opacity:.15}66%{opacity:.15}}
+.sm.win .sm-bulbs i{animation-duration:.25s;background:#3affd8;box-shadow:0 0 8px #3affd8,0 0 16px #ff4fa3}
+.sm-win{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px;border-radius:14px;background:#05040e;
+ box-shadow:inset 0 0 0 2px #3affd855,inset 0 0 18px #3affd833,0 0 0 2px #000}
+.sm-r{position:relative;height:100px;overflow:hidden;border-radius:10px;background:linear-gradient(180deg,#0c1a2a,#1a2c44 50%,#0c1a2a);box-shadow:inset 0 0 0 1px #ffffff18}
+.sm-r:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#05040ee6 0%,#05040e00 30%,#05040e00 70%,#05040ee6 100%);pointer-events:none}
+.sm-s{position:absolute;left:0;right:0;top:0;will-change:transform}.sm-s.blur{filter:blur(1.6px) brightness(1.25)}
+.sm-c{height:56px;display:grid;place-items:center}.sm-c img{width:74%;max-width:96px;image-rendering:pixelated;filter:drop-shadow(0 2px 0 #000a)}
+.sm-line{position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;background:#ff4fa3;box-shadow:0 0 8px #ff4fa3,0 0 16px #ff4fa3;opacity:.75;pointer-events:none}
+.sm.win .sm-line{background:#3affd8;box-shadow:0 0 10px #3affd8,0 0 22px #3affd8;animation:smPulse .3s infinite alternate}
+@keyframes smPulse{to{opacity:.25}}
+.sm-led{display:flex;gap:6px;margin:8px 0}.sm-led div{flex:1;background:#020307;border-radius:8px;padding:4px 6px;box-shadow:inset 0 0 0 1px #ffd23f44;text-align:center}
+.sm-led small{display:block;font:700 9px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#8a9aba}
+.sm-led b{display:block;font:700 17px ui-monospace,Menlo,monospace;color:#ffd23f;text-shadow:0 0 6px #ffb020;letter-spacing:.06em;font-weight:700}
+.sm-led b.w{color:#3affd8;text-shadow:0 0 8px #3affd8}
+.sm-ctl{display:flex;gap:8px;align-items:center}.sm-chips{flex:1;display:flex;flex-wrap:nowrap;gap:4px}
+.sm-chips button{flex:1 1 0;min-width:0;font:700 13px ui-monospace,Menlo,monospace;padding:7px 4px;border-radius:999px;border:2px dashed #ffffff55;background:radial-gradient(circle,#3a2a6a,#1a1238);color:#d8ccff}
+.sm-chips button.on{background:radial-gradient(circle,#ff7ac0,#c8287a);border-color:#fff;color:#fff;box-shadow:0 0 10px #ff4fa3}
+.sm-chips button:disabled{opacity:.35}
+.sm-go{font:700 22px 'Pixelify Sans',ui-monospace,monospace;letter-spacing:.08em;padding:14px 18px;border-radius:16px;border:3px solid #2b1a12;color:#12301e;
+ background:linear-gradient(180deg,#8affc8,#3ddc84 55%,#1fa860);box-shadow:0 4px 0 #2b1a12,0 0 14px #3ddc84aa;animation:smGlow 1.4s infinite alternate}
+.sm-go:disabled{filter:grayscale(.8);opacity:.6;animation:none}.sm-go:active{transform:translateY(3px);box-shadow:0 1px 0 #2b1a12}
+.sm-body{display:grid;gap:8px}.sm-side{display:flex;flex-direction:column;gap:6px}.sm-side .sm-led{margin:0}.sm-side .sm-ctl{flex-direction:column;align-items:stretch}.sm-side .sm-go{width:100%}
+@media (min-width:600px){.sm-body{grid-template-columns:1.35fr 1fr;align-items:center}}
+@keyframes smGlow{to{box-shadow:0 4px 0 #2b1a12,0 0 26px #3ddc84}}
+.sm-note{margin:8px 0 2px;text-align:center;font-weight:800;min-height:22px;color:#fff6d8}
+.sm-note b.coin{color:#ffd23f}
+.sm-pay{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;font-size:13px;color:#a8b4d0}.sm-pay img{width:24px;vertical-align:middle;image-rendering:pixelated;margin-right:3px}
+.sm-coin{position:absolute;top:-20px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6b0,#ffd23f 45%,#c88a10);box-shadow:0 0 6px #ffd23f;animation:smFall 1.6s ease-in forwards;pointer-events:none}
+@keyframes smFall{to{transform:translateY(420px) rotate(540deg);opacity:.2}}
+.sm.jack{animation:smShake .5s 3}@keyframes smShake{25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,-1px)}}`;document.head.appendChild(css)}
+let SBET=10,SWIN=0,SFX=0;const SCELL=56,SRH=100;
+function slotHTML(){const bets=[10,50,250,1000,5000];if(S.money<SBET){const ok=bets.filter(b=>b<=S.money);SBET=ok.length?ok[ok.length-1]:10}
+  const bulbs=n=>`<div class="sm-bulbs">${'<i></i>'.repeat(n)}</div>`;
+  return`<h3>Reel Deal slots</h3><div class="sm${SFX?' win':''}${SFX>1?' jack':''}" id=smach>${bulbs(22).replace('sm-bulbs','sm-bulbs t')}${bulbs(22).replace('sm-bulbs','sm-bulbs b')}
+  <div class=sm-mq>REEL DEAL<small>★ STAR-CATCH 3000 ★</small></div>
+  <div class=sm-body><div class=sm-win>${lastSlot.map((s,i)=>`<div class=sm-r><div class=sm-s data-r=${i} style="transform:translateY(${(SRH-SCELL)/2}px)"><div class=sm-c><img src="${SYM[s]}" alt=""></div></div></div>`).join('')}<div class=sm-line></div></div>
+  <div class=sm-side><div class=sm-led><div><small>CREDIT</small><b>${money(S.money)}</b></div><div><small>BET</small><b>${money(SBET)}</b></div><div><small>WIN</small><b class=w>${SWIN?money(SWIN):'--'}</b></div></div>
+  <div class=sm-ctl><div class=sm-chips>${bets.map(b=>`<button data-a=sbet data-b=${b} class="${b==SBET?'on':''}" ${S.money<b?'disabled':''}>${b>=1000?b/1000+'K':b}</button>`).join('')}</div>
+  <button class=sm-go data-a=spin data-b=${SBET} ${S.money<SBET?'disabled':''}>SPIN</button></div></div></div>
+  <p id=snote class=sm-note>${slotNote}</p>
+  <div class=sm-pay>${PAY.map((p,i)=>`<span><img src="${SYM[i]}" alt="">×3 = ${p}×</span>`).reverse().join('')}<span>any pair 2×</span><span><img src="${SYM[5]}" alt="">boots 0</span></div></div>`}
+$('#mbody').addEventListener('click',e=>{const b=e.target.closest('[data-a=sbet]');if(!b||b.disabled||busy)return;SBET=+b.dataset.b;bp(880,.03,'square');SFX=0;renderMenu()},true);
+spin=function(bet){if(busy||S.money<bet)return;busy=true;S.money-=bet;SWIN=0;SFX=0;hud();
+  const res=[0,1,2].map(()=>pickW(SW)),strips=[...document.querySelectorAll('.sm-s')],off=(SRH-SCELL)/2;
+  const mach=$('#smach');if(mach){mach.classList.remove('win','jack');const led=mach.querySelectorAll('.sm-led b');if(led[0])led[0].textContent=money(S.money);if(led[2])led[2].textContent='--'}
+  const go=$('.sm-go');if(go)go.disabled=true;$('#snote')&&($('#snote').textContent='Spinning...');
+  strips.forEach((el,i)=>{const n=18+i*7,syms=[];for(let k=0;k<n;k++)syms.push(Math.random()*6|0);syms.push(res[i]);syms.push(Math.random()*6|0);
+    el.innerHTML=syms.map(s=>`<div class=sm-c><img src="${SYM[s]}" alt=""></div>`).join('');el.style.transition='none';el.style.transform=`translateY(${off}px)`;el.classList.add('blur');
+    void el.offsetHeight;const dur=.9+i*.35;el.style.transition=`transform ${dur}s cubic-bezier(.2,.0,.25,1.08)`;el.style.transform=`translateY(${off-n*SCELL}px)`;
+    setTimeout(()=>{el.classList.remove('blur');bp(330+i*110,.08);bp(160,.05,'square')},dur*1000-120)});
+  const iv=setInterval(()=>bp(220+Math.random()*80,.02,'square',.012),70);
+  setTimeout(()=>{clearInterval(iv);lastSlot=res;let m=0;
+    if(res[0]==res[1]&&res[1]==res[2]&&res[0]<5)m=PAY[res[0]];
+    else if((res[0]==res[1]&&res[0]<5)||(res[1]==res[2]&&res[1]<5)||(res[0]==res[2]&&res[0]<5))m=2;
+    if(m){qEvent('casino');S.money+=bet*m;SWIN=bet*m;SFX=m>=10?2:1;slotNote=`WIN! ${m}× pays <b class=coin>${money(bet*m)}</b>`;tune(m>=10?FAN[4]:[659,880]);if(m>=10){msg(`JACKPOT ${m}×<br>+${money(bet*m)}`,'#ffd23f',2600);if(m>=25)G.flash=1}}
+    else{slotNote=res.every(s=>s==5)?'Three boots. Brutal.':`No match. Down ${money(bet)}.`;bp(140,.2,'triangle')}
+    busy=false;save();hud();if(M=='casino'){renderMenu();const mc=$('#smach');if(mc&&m){const n=m>=10?40:14;for(let k=0;k<n;k++){const c=document.createElement('i');c.className='sm-coin';c.style.left=(Math.random()*96)+'%';c.style.animationDelay=(Math.random()*.6)+'s';mc.appendChild(c)}}}},(.9+2*.35)*1000+120)};
