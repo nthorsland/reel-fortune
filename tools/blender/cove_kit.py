@@ -161,12 +161,21 @@ def flower(grid):
 flower((3,2))
 
 def lamppost(name,grid):
-    p=[cyl(.05,1.12,(0,0,.56),verts=8,mat=POST,bevel=.01),cyl(.09,.12,(0,0,.06),verts=8,mat=IRON,bevel=.01)]
-    p.append(box((.3,.04,.04),(.12,0,1.12),bevel=.01,mat=IRON))
-    p.append(box((.2,.2,.03),(0,0,1.62),bevel=.01,mat=IRON));p.append(box((.2,.2,.03),(0,0,1.38),bevel=.01,mat=IRON))
-    for sx in(-.09,.09):
-        for sy in(-.09,.09):p.append(box((.02,.02,.26),(sx,sy,1.5),bevel=0,mat=IRON))
-    bpy.ops.mesh.primitive_cone_add(radius1=.15,radius2=.02,depth=.12,vertices=4,location=(0,0,1.7),rotation=(0,0,math.pi/4));c=active();c.data.materials.append(IRON);p.append(c)
+    # tall square dock post driven into the seabed (base at -1.1), iron-strapped, with a bracket arm and a lantern hanging from a short chain.
+    # Lantern glass centre sits at (.42, 0, 1.85) so the game's glow and light line up with it.
+    p=[box((.16,.16,3.55),(0,0,.675),bevel=.02,mat=POST)]
+    for z in(-.25,.35,1.3,2.15):p.append(box((.18,.18,.05),(0,0,z),bevel=.008,mat=IRON))
+    bpy.ops.mesh.primitive_cone_add(radius1=.12,radius2=.02,depth=.14,vertices=4,location=(0,0,2.52),rotation=(0,0,math.pi/4));c=active();c.data.materials.append(POST);p.append(c)
+    p.append(box((.5,.1,.1),(.22,0,2.3),bevel=.015,mat=POST))
+    p.append(box((.06,.08,.42),(.14,0,2.1),rot=(0,math.radians(-38),0),bevel=.01,mat=POST))  # diagonal brace
+    p.append(box((.04,.04,.08),(.42,0,2.22),bevel=0,mat=IRON))
+    for k in range(3):
+        bpy.ops.mesh.primitive_torus_add(major_radius=.022,minor_radius=.006,major_segments=8,minor_segments=4,location=(.42,0,2.15-k*.04),rotation=(0 if k%2 else math.pi/2,math.pi/2 if k%2 else 0,0));t=active();t.data.materials.append(IRON);p.append(t)
+    # the lantern: base, four corner posts, glass, roof, ring
+    p.append(box((.24,.24,.04),(.42,0,1.7),bevel=.01,mat=IRON));p.append(box((.27,.27,.035),(.42,0,2.0),bevel=.01,mat=IRON))
+    for sx in(-.105,.105):
+        for sy in(-.105,.105):p.append(box((.025,.025,.3),(.42+sx,sy,1.85),bevel=0,mat=IRON))
+    bpy.ops.mesh.primitive_cone_add(radius1=.19,radius2=.03,depth=.13,vertices=4,location=(.42,0,2.08),rotation=(0,0,math.pi/4));c=active();c.data.materials.append(IRON);p.append(c)
     o=join(p,name);done(o,name,grid)
 lamppost('lamppost',(4,2))
 

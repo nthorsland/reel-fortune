@@ -138,3 +138,85 @@ spin=function(bet){if(busy||S.money<bet)return;busy=true;S.money-=bet;SWIN=0;SFX
     if(m){qEvent('casino');S.money+=bet*m;SWIN=bet*m;SFX=m>=10?2:1;slotNote=`WIN! ${m}× pays <b class=coin>${money(bet*m)}</b>`;tune(m>=10?FAN[4]:[659,880]);if(m>=10){msg(`JACKPOT ${m}×<br>+${money(bet*m)}`,'#ffd23f',2600);if(m>=25)G.flash=1}}
     else{slotNote=res.every(s=>s==5)?'Three boots. Brutal.':`No match. Down ${money(bet)}.`;bp(140,.2,'triangle')}
     busy=false;save();hud();if(M=='casino'){renderMenu();const mc=$('#smach');if(mc&&m){const n=m>=10?40:14;for(let k=0;k<n;k++){const c=document.createElement('i');c.className='sm-coin';c.style.left=(Math.random()*96)+'%';c.style.animationDelay=(Math.random()*.6)+'s';mc.appendChild(c)}}}},(.9+2*.35)*1000+120)};
+
+/* ---- rods you can see: each upgrade has its own Blender rod, in first person and on the angler's back/hand ---- */
+glbLoad('rods','assets/rods.glb');const RODGLOW={4:'#8af0ff',5:'#5affd8'};let RODSHOWN=-1;
+function rodMeshes(src,i,fp){const out=[];src.traverse(o=>{if(!o.isMesh)return;if(o.name=='rod'+i||o.name=='rod'+i+'_glow'){const gl=/_glow$/.test(o.name);
+  const m=new T3.Mesh(o.geometry,gl?new T3.MeshBasicMaterial({color:RODGLOW[i]||'#ffffff'}):o.material);if(fp){m.renderOrder=5;m.frustumCulled=false}else{m.castShadow=true}m.userData.noOl=1;m.name='rodkit_'+o.name;out.push(m)}});return out}
+function rodSync(){if(!S)return;if(RODSHOWN>=0)for(const c of VM.rod.children){if(c.name=='fp_rod')c.visible=false;else if(c.name&&c.name.startsWith('rodkit_'))c.visible=true}const i=Math.max(0,Math.min(RODS.length-1,S.rod|0));if(i===RODSHOWN)return;const e=GLB.rods;if(!e||!e.scene)return;RODSHOWN=i;
+  // first person
+  for(const c of[...VM.rod.children])if(c.name&&c.name.startsWith('rodkit_'))VM.rod.remove(c);
+  VM.rod.children.forEach(c=>{if(c.isMesh&&c.name=='fp_rod')c.visible=false});for(const m of rodMeshes(e.scene,i,true))VM.rod.add(m);
+  // third person (rod held in the angler's hand while fishing)
+  if(P.rodG){for(const c of[...P.rodG.children])if(c.name&&c.name.startsWith('rodkit_'))P.rodG.remove(c);P.rodG.children.forEach(c=>{if(c.isMesh)c.visible=false});
+    for(const m of rodMeshes(e.scene,i,false)){m.rotation.x=Math.PI/2;m.scale.setScalar(.96);P.rodG.add(m)}}}
+{const _vt2=vmTick;vmTick=function(dt){rodSync();_vt2(dt)}}
+
+/* ---- soft Blender clouds replace the faceted ones (which read as floating rocks): same 14 spots in the sky ---- */
+glbLoad('polish','assets/polish_kit.glb');
+glbUse('polish',src=>{const get=n=>{let o=null;src.traverse(x=>{if(x.isMesh&&x.name==n)o=x});return o},cs=['cloud_a','cloud_b','cloud_c'].map(get).filter(Boolean);if(!cs.length)return;
+  const mt=new T3.MeshLambertMaterial({map:cs[0].material.map,emissive:'#ffffff',emissiveMap:cs[0].material.map,emissiveIntensity:.5,fog:false});const g=new T3.Group();g.name='clouds3d';
+  const r=rng(77);for(let k=0;k<14;k++){const a=r()*6.28,d=80+r()*40,x=Math.cos(a)*d,z=Math.sin(a)*d,y=32+r()*14;let sx=0;for(let j=0;j<5;j++){r();r();r();r();r();r();sx+=2.4}
+    const c=new T3.Mesh(cs[k%cs.length].geometry,mt);c.position.set(x,y-1.5,z);c.rotation.y=(k%3-1)*.3;const s=1.25+(k%4)*.18;c.scale.set(s*1.3,s,s*1.1);c.renderOrder=-1;g.add(c)}
+  g.visible=clouds.visible;scene.add(g);clouds.material=clouds.material.clone();clouds.material.visible=false;
+  const _si=showIsland;showIsland=function(i){_si(i);g.visible=i!=4}});
+
+/* ---- music effects, toned down and rebuilt from Blender pieces: drifting petals, notes, snowflakes and embers instead of glowing dots,
+   soft halo rings instead of lasers, crystal shards and lava rocks with real shapes. Rarer, slower, no screen shake. ---- */
+const FXP={grp:null,ims:{},kind:-1,u:[]},FXK=['fx_petal','fx_note','fx_flake','fx_spark','fx_note','fx_petal','fx_spark'],FXN=TOUCH?16:28;
+function fxPiece(n){const e=GLB.polish;if(!e||!e.scene)return null;let g=null;e.scene.traverse(o=>{if(o.isMesh&&o.name==n&&!g)g=o.geometry});return g}
+function fxSwarm(i){const n=FXK[i];if(FXP.ims[n])return FXP.ims[n];const geo=fxPiece(n);if(!geo)return null;
+  const m=new T3.InstancedMesh(geo,new T3.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0,blending:T3.AdditiveBlending,depthWrite:false,side:T3.DoubleSide,fog:false}),FXN);
+  m.frustumCulled=false;m.instanceMatrix.setUsage(T3.DynamicDrawUsage);for(let k=0;k<FXN;k++)m.setColorAt(k,_kc.set('#ffffff'));scene.add(m);m.visible=false;FXP.ims[n]=m;return m}
+for(let k=0;k<40;k++)FXP.u.push({a:Math.random()*6.28,r:3+Math.random()*7,h:Math.random()*6,sp:.25+Math.random()*.4,c:k%3,s:.7+Math.random()*.6,rx:Math.random()*6,ry:Math.random()*6});
+islandFX=function(dt,b,hot){fxBuild();const i=Wd.i,sc=SWC[i];
+  FX.swirl.visible=false;FX.lasers.visible=false;
+  for(const k in FXP.ims)FXP.ims[k].visible=false;const sw=fxSwarm(i);
+  if(sw&&hot>.05){sw.visible=true;const up=i==2||i==0||i==5?-1:1;
+    for(let k=0;k<FXN;k++){const u=FXP.u[k];u.a+=dt*u.sp*.35;u.h+=dt*u.sp*.45*(-up);if(u.h>7)u.h=0;if(u.h<0)u.h=7;u.rx+=dt*u.sp;u.ry+=dt*u.sp*.7;
+      const r=u.r*(1+.1*Math.sin(clockT*.3+u.a)),s=(i==1||i==4?.55:i==2?.5:.45)*u.s*(1+b*.15);
+      const m=new T3.Matrix4().compose(_kv.set(P.x+Math.cos(u.a)*r,P.y+.6+u.h,P.z+Math.sin(u.a)*r),_kq.setFromEuler(_ke.set(u.rx,u.ry,i==1||i==4?0:u.rx*.5)),_ks.set(s,s,s));sw.setMatrixAt(k,m);sw.setColorAt(k,_kc.set(sc[u.c]))}
+    sw.instanceMatrix.needsUpdate=true;sw.instanceColor.needsUpdate=true;sw.material.opacity=hot*(.28+.12*b)}
+  // Shroomlight's sky halos: the Blender ring, slow and faint
+  const R=FX.rings,rOn=i==4&&hot>.05;R.visible=rOn;if(rOn){const rg=fxPiece('fx_ring');R.position.set(ISL[i].cx,26,ISL[i].cy);
+    for(const m of R.children){const k=m.userData.k;if(rg&&m.geometry!==rg){m.geometry=rg;m.scale.setScalar(14+k*7)}m.rotation.x=clockT*(.08+k*.04)+k;m.rotation.y=clockT*(.05-k*.03);m.material.color.setHSL((clockT*.03+k*.33)%1,.8,.6);m.material.opacity=hot*(.14+.08*b)}}
+  if(i==4&&hot>.05){_c1.setHSL((clockT*.03)%1,.7,.12+.05*hot);skyMat.uniforms.top.value.lerp(_c1,hot*.25)}
+  if(i==3&&hot>.05){_c1.set('#3a0a04');skyMat.uniforms.top.value.lerp(_c1,hot*.18);if(Math.random()<dt*(1+b*2)*hot&&Wd.volc)burst(Wd.volc[0]+(Math.random()-.5)*3,Wd.volc[1],Wd.volc[2]+(Math.random()-.5)*3,'#ff8a2a',2,6,1.4)}};
+const FXB={n:0};
+onKick=function(ev){const i=Wd.i,I=MUS.I;FXB.n++;
+  if(I>.7&&FXB.n%4==0){if(i==4)ringAt(P.x,P.z,'#3affd0',30,2.2,.22);else if(i<=2)ringAt(P.x,P.z,i==2?'#9affe0':ENV[i].hype,26,2,.14)}
+  if(I<.88)return;
+  if(i==1&&Math.random()<.22)leapFish();
+  if(i==2&&Math.random()<.25)iceShards();
+  if(i==3){if(Math.random()<.22)lavaBomb();if(Wd.volc&&Math.random()<.25)burst(Wd.volc[0],Wd.volc[1],Wd.volc[2],'#ff6a1a',8,8,1.6)}
+  if(i==0&&Math.random()<.12){const a=Math.random()*6.28;burst(P.x+Math.cos(a)*7,P.y+3.5,P.z+Math.sin(a)*7,'#ff9ac8',6,3,1.2)}};
+onSnare=function(){const i=Wd.i;if(MUS.I<.88)return;if(i==0&&Math.random()<.18)firework();if(i==1&&Math.random()<.08)firework();if((i==3&&Math.random()<.1)||(i==4&&Math.random()<.04))lightning()};
+onDrop=function(){const i=Wd.i;if(i==3){for(let k=0;k<2;k++)setTimeout(lavaBomb,k*220)}if(i==0)firework();if(i==2)iceShards();if(i==1)for(let k=0;k<2;k++)setTimeout(leapFish,k*250)};
+iceShards=function(){const geo=fxPiece('fx_shard');const a=Math.random()*6.28,d=5+Math.random()*5,x=P.x+Math.cos(a)*d,z=P.z+Math.sin(a)*d,y0=P.y-2,ry=Math.random()*3,tilt=(Math.random()-.5)*.4;
+  if(!isWater(Wd.get(Math.floor(x),Math.floor(z)))&&Wd.get(Math.floor(x),Math.floor(z))!==undefined&&!walkable(Wd.get(Math.floor(x),Math.floor(z))))return;
+  addMesh(geo||FX.shardG,'#9fe8ff',2.4,(p,u)=>{const up=u<.25?u/.25:1-Math.max(0,(u-.6)/.4);p.o.position.set(x,y0+up*2,z);p.o.rotation.set(tilt,ry,tilt);p.o.material.opacity=.4*Math.min(1,up*1.5)});burst(x,P.y+.2,z,'#e8f6ff',3,2,.8)};
+{const _lb=lavaBomb;lavaBomb=function(){const n=PARTS.length;_lb();const p=PARTS[n];if(!p||!p.o)return;const geo=fxPiece('fx_bomb');if(geo){p.o.geometry=geo;p.o.material.blending=T3.NormalBlending;p.o.material.transparent=false}
+  const u=p.u;p.u=(q,t,dt)=>{const s=shake;u(q,t,dt);shake=Math.min(shake,Math.max(s,.04));q.o.rotation.x+=dt*3;q.o.rotation.z+=dt*2}}}
+firework=function(){const I=ISL[Wd.i],a=Math.random()*6.28,x=I.cx+Math.cos(a)*(I.rx+6),z=I.cy+Math.sin(a)*(I.ry+6),top=15+Math.random()*8,col=['#ff4fa8','#ffd23f','#5affd0','#8ab8ff','#ff7a3a'][Math.random()*5|0];
+  const s=new T3.Sprite(new T3.SpriteMaterial({map:ROUND,color:'#fff6d0',transparent:true,depthWrite:false,blending:T3.AdditiveBlending,opacity:.7}));s.scale.setScalar(.35);s.position.set(x,1,z);
+  addPart(s,.9,(p,u)=>{p.o.position.y=1+(top-1)*(1-(1-u)**2);if(u>.97&&!p.done){p.done=1;burst(x,top,z,col,TOUCH?12:18,5.5,1.9)}})};
+
+const ISLG_hook={src:null};
+/* ---- sky critters from Blender: butterflies, jungle parrots, reef jellyfish, Shroomlight's glowing sky fish, Inferno's floating rocks ---- */
+glbUse('polish',src=>{const get=n=>{let o=null;src.traverse(x=>{if(x.isMesh&&x.name==n&&!o)o=x});return o};const map=(get('fx_wing')||{}).material&&get('fx_wing').material.map;
+  // butterflies: same flight and flapping, real wing shapes and a body
+  const wg=get('fx_wing'),bug=get('fx_bug');if(wg){const g2=wg.geometry.clone();g2.rotateX(Math.PI/2);g2.scale(.55,.55,.55);
+    for(const b of BF){b.l.geometry=g2;b.r.geometry=g2;b.l.material.map=map;b.l.material.needsUpdate=true;if(bug){const m=new T3.Mesh(bug.geometry,bug.material);m.rotation.y=Math.PI/2;m.scale.setScalar(.7);b.g.add(m)}}}
+  ISLG_hook.src=src;for(const k in ISLG)critters(+k)});
+function critters(i){const src=ISLG_hook.src,W=WCACHE[i];if(!src||!W||!W.fl||W.critOK)return;W.critOK=1;const get=n=>{let o=null;src.traverse(x=>{if(x.isMesh&&x.name==n&&!o)o=x});return o};
+  if(i==5){const pb=get('fx_parrot'),pw=get('fx_pwing');if(!pb||!pw)return;
+    for(const f of W.fl){const g=f.o;if(!g.isGroup)continue;g.children.forEach(c=>{if(!c.isMesh)return;c.geometry=pb.geometry;c.material=pb.material;c.scale.set(1.7,1.7,1.7);
+      for(const sx of[-1,1]){const w=new T3.Mesh(pw.geometry,pw.material);w.scale.x=sx;w.position.set(sx*.1,.06,-.02);w.userData.sx=sx;c.add(w)}});
+      const u=f.u;f.u=(o,t)=>{u(o,t);o.children.forEach((c,j)=>{c.scale.set(1.7,1.7,1.7);for(const w of c.children)w.rotation.z=w.userData.sx*Math.sin(t*9+j)*.7})}}}
+  if(i==1){const jl=get('fx_jelly');if(!jl)return;for(const f of W.fl){const g=f.o;if(!g.isGroup||!g.children[0]||!g.children[0].material||!g.children[0].material.emissive)continue;const dome=g.children[0],c=dome.material.color.getHex();
+      const m=new T3.Mesh(jl.geometry,new T3.MeshPhongMaterial({color:c,emissive:c,emissiveIntensity:.5,transparent:true,opacity:.6,shininess:90,side:T3.DoubleSide,depthWrite:false}));m.scale.setScalar(1.4);dome.add(m);
+      dome.material.visible=false;g.children.forEach((t,j)=>{if(j)t.visible=false})}}
+  if(i==4){for(const f of W.fl){const g=f.o;if(!g.isGroup||g.children.length!=3)continue;const [body,tail]=g.children,c='#'+body.material.color.getHexString();const geo=f3Geo('fish');if(!geo)continue;
+      const m=new T3.Mesh(geo,f3Mat(['',0,'fish',c,'#ffffff',c,'glow']));m.scale.setScalar(2.3);g.add(m);body.visible=false;tail.visible=false;const u=f.u;f.u=(o,t)=>{u(o,t);m.material.userData.U.ft.value=t}}}
+  if(i==3){const bo=get('fx_bomb');if(!bo)return;for(const f of W.fl){const g=f.o;if(!g.isGroup||g.children.length!=2)continue;const rk=g.children[0];rk.geometry=bo.geometry;rk.scale.setScalar(3.4)}}}
+{const _si2=showIsland;showIsland=function(i){_si2(i);try{critters(i)}catch(e){console.warn('critters',e)}}}

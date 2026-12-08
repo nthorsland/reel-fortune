@@ -144,7 +144,10 @@ function storyMesh(src,n,clone){let o=null;src.traverse(x=>{if(x.isMesh&&x.name=
   glbUse('story',src=>{for(const k of['cradle','keel','ribs','planks','mast']){const p=A.parts[k];if(!p)continue;const m=storyMesh(src,'ark_'+k);if(!m)continue;
     p.traverse(o=>{if(o.isMesh)o.visible=false});p.add(m)}})}}
 {const _my=makeYacht;makeYacht=function(){const g=_my();glbUse('story',src=>{const m=storyMesh(src,'yacht');if(!m)return;g.children[0].visible=false;g.add(m)});return g}}
-{const _bt=buildTemple;buildTemple=function(W,grp){_bt(W,grp);const T=W.temple;if(!T)return;glbUse('story',src=>{const m=storyMesh(src,'temple',true);if(!m)return;T.g.children[0].visible=false;T.g.add(m)})}}
+{const _bt=buildTemple;buildTemple=function(W,grp){_bt(W,grp);const T=W.temple;if(!T)return;glbLoad('polish','assets/polish_kit.glb');glbUse('polish',src=>{const m=storyMesh(src,'temple',true);if(!m)return;T.g.children[0].visible=false;T.g.add(m);
+  const gl=storyMesh(src,'temple_glow');if(gl){gl.material=new T3.MeshBasicMaterial({color:'#7affc8'});gl.castShadow=false;T.g.add(gl);T.glyph=gl}});
+  /* the side stairways reach past the old footprint: block them too */
+  for(const sx of[-1,1]){const p=T.wp(sx*2.15,0,-.55);W.props.push({x:p.x,z:p.z,r:.75})}}}
 {const _bc=buildCaldera;buildCaldera=function(W,grp){_bc(W,grp);const C=W.cald;if(!C)return;glbUse('story',src=>{const m=storyMesh(src,'caldera');if(!m)return;C.g.children[0].visible=false;C.g.add(m);
   const gl=storyMesh(src,'caldera_glow');if(gl){gl.material=new T3.MeshBasicMaterial({color:'#ff6a1a'});gl.castShadow=false;C.g.add(gl)}})}}
 /* ---- the Star Whale: Blender body and tail; keeps the game's eyes, sparkles and halo ---- */
