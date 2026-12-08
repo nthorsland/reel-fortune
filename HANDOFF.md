@@ -2,7 +2,7 @@
 
 Read this first in any new chat. Updated at the end of every phase.
 
-**Last updated:** Dec 7, 2026, during Phase 5 (all six other islands have Blender kits and houses). Live game: build 12.5. Preview: build 13.7.
+**Last updated:** Dec 8, 2026, Polish 14 (Nate's 12-item list). Live game: build 12.5. Preview: build 14.0 (see the publish status in the Polish 14 section).
 
 ## What the game is
 
@@ -190,6 +190,31 @@ Read this first in any new chat. Updated at the end of every phase.
 4. Type the commit summary, click Commit changes, then wait about 8 seconds before navigating away.
 5. Verify by fetching `preview.html?x=<time>` from the github.io site and checking `const BUILD`. Pages takes about a minute to deploy.
 
+## Polish 14 (Dec 8): Nate's 12-item list
+
+All code is in `tools/build/polish14.js` (inserted before the STORY ENGINE marker by `tools/build/v14polish.py`, which `v13real.py` execs last; it also holds the small `R()` patches). Build is `14.0`.
+
+| # | Item | What was done | Where |
+|---|------|---------------|-------|
+| 1 | Jungle temple | New stepped temple (4 battered tiers, shrine with roof comb, side stairways, portal, serpent heads, roots, vines, bushes sitting on surfaces), glowing glyph band. The "floating stones" were the old faceted clouds, now Blender clouds | `blender/polish_kit.py` (temple, temple_glow, cloud_a/b/c), `kit13.js` temple swap |
+| 2 | Everything in Blender | Rods, clouds, music FX pieces, sky critters (parrots, jellyfish, glowing sky fish, butterflies), the loot islets (base, centrepiece, chest per island), the Crystal Peaks floating crystal and its orbiting shards | `polish_kit.py`, `islets.py` |
+| 3 | Villagers | All 11 villagers plus Baron Vex and Brian rebuilt the way the angler was: skin-modifier bodies, real hands, sculpted faces (eye whites, brows, nose, cheeks), cloth/knit/skin materials, every look detail kept (outfit, hair, hat, beard, shades, patch, goggles, pipe, earring, vest, apron, scarf) | `blender/folk2.py` reads `folk_looks.json` (dump with `test/looksdump.js`); game swaps per joint in `makeChar` by a hash of the look |
+| 4 | Rods | Twig Rod to Poseidon trident, one model each, glow on the top two | `blender/rods.py`, `rodSync()` |
+| 5 | Music effects | Much gentler sky/light/wave/camera pumping, lasers off, slow drifting Blender petals/notes/flakes/sparks | `tickFX` patches in `v14polish.py`, `FXP` in polish14.js |
+| 6 | Obstacles | Rock tiles thinned to about 40%, land boulders 5 to 3 | `v14polish.py` |
+| 7 | Ark drydock | Walkable until the frame (cradle) is shown, then solid | `tickArk` wrapper |
+| 8 | Slots | Flashy machine: marquee, chase bulbs, animated reels, LED readout, bet chips, coin rain, jackpot shake. Odds and payouts unchanged | `slotHTML()`, `spin` |
+| 9 | Dock lantern | Tall iron-banded post with bracket and chain | `blender/cove_kit.py` lamppost |
+| 10 | Boats | Each tier sits clear of the dock end (`boatFit`), all 7 redetailed (rub rails, clinker planks, ribs, railings, fenders, cleats, anchors, lanterns, lifeboats, flags). Bug fixed: Ironclad and Magma Barge had no top speed (`BSPD` had 5 entries) so steering went NaN and the screen went black. The live game (index.html) has the same bug | `blender/boats.py`, polish14.js |
+| 11 | Jumping fish | Leaping fish use the 3D catch fish (island's common fish) | `leap3D` |
+| 12 | Brian | Random visitor after quest 3 (150 to 360 s), waves his arms, steals 1 to 3 common fish (never rare or shiny). Scare him off with the Shoo! button, a cast splash near him, or the Fog Horn (shop, 180, 3 blasts) | `BRIAN`, `tickBrian` |
+
+Reference images Nate uploaded (Sea of Thieves promo shots): six character shots were used as the style target for item 3 (chunky hands, big noses, layered clothes); the rocky island with wooden scaffolds fits items 1, 2 and 10.
+
+Full story test (`st13.js`) on build 14.0, Dec 8: reached final quest, all 11 Ark parts, no errors.
+
+Tests used: `test/probe.js` (generic scripted shots), `npcshot.js`, `folkdump.js` / `looksdump.js`.
+
 ## Roadmap
 
 - [x] **Phase 1:** first person (phone and computer), light shafts, mist, motes, bloom and god rays, Graphics setting, GLB loading, and the Blender cottage test.
@@ -216,6 +241,10 @@ Read this first in any new chat. Updated at the end of every phase.
   - [ ] tuning for phone (Balanced) and computer (High): shadow trim done (13.6); needs testing on a real phone;
   - then replace the live game.
 
+- [x] **Polish 14** (Nate's 12-item list, Dec 8): see the section above.
+
+Left after Polish 14: Nate to play preview 14.0; real-phone performance check (villagers are about 13k triangles each, similar to before); the procedural sky showpieces on the other islands (Neon Reef jellies dome, Cinder Sea etc.) are still code shapes; fixing the boat top-speed bug in the live game when it is replaced.
+
 Offered but not decided: locking rods and tackle behind story progress too.
 
 ## Decisions log
@@ -228,7 +257,10 @@ Offered but not decided: locking rods and tackle behind story progress too.
 - Lighthouse: only the body is Blender. The gem sockets, lamp, glass, halo and beam stay code-driven for the story.
 - Ground and water textures are procedural Blender bakes (4D torus tiling), not photos.
 - Characters keep the game's joint groups and animation code instead of skeletal rigs. It's cheaper on phones and the story cutscenes already rely on those joints.
-- Townsfolk: only the base body shapes come from Blender; outfits and accessories stay procedural so all 20+ villagers keep their designs.
+- Townsfolk: (superseded Dec 8) every named villager now has a full Blender model; the body kit is still the fallback and is used by anyone without one (multiplayer avatars).
 - The rod holsters away from water (Nate asked for this so it doesn't get in the way talking to villagers).
 - Boats keep their exact sizes and waterline so docking, sailing and co-op code didn't need changes.
 - First-person viewmodel sits a little higher and more central (`hR` at .2,-.185,-.47) so the grip and reel are in view.
+- Polish 14: villagers are generated from the same look data the game uses, so a new villager look only needs `looksdump.js` and a rerun of `folk2.py`. A first automatic remesh approach (folk_npc) was dropped: it blurred faces.
+- Polish 14: islets keep the game's lobe shape by stretching the Blender islet per islet at load, so walking and landing code is unchanged.
+- Polish 14: boats are pushed out from the dock end by their own length instead of moving the dock, so boarding distances stay the same.
