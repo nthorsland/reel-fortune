@@ -105,3 +105,5 @@ R("if(i==6){const vx=I.cx-15,vz=I.cy-19;B.add(GEO.cone,m4(vx,2,vz,0,0,0,11,11,11
 R("if(started)drag={x:e.clientX,y:e.clientY};","if(started)drag={x:e.clientX,y:e.clientY,id:e.pointerId};")
 R("addEventListener('pointermove',e=>{if(!drag)return;CAM.yaw-=","addEventListener('pointermove',e=>{if(!drag||(drag.id!=null&&e.pointerId!==drag.id))return;CAM.yaw-=")
 R("addEventListener('pointerup',()=>{drag=null;mouseHold=false});","addEventListener('pointerup',e=>{if(!drag||drag.id==null||e.pointerId===drag.id)drag=null;mouseHold=false});addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.id)drag=null});")
+# ---- dev mode (?dev): its own save slot, so testing never touches a real save ----
+R("const KEY='reel-fortune-3d-v1-preview';","const DEV=/[?&]dev\\b/.test(location.search),KEY='reel-fortune-3d-v1-preview'+(DEV?'-dev':'');")

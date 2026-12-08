@@ -193,3 +193,35 @@ let F3=null;
   if(F3.geometry!==geo)F3.geometry=geo;F3U.c1.value.set(d[3]);F3U.c2.value.set(d[4]);F3U.c3.value.set(d[5]);F3U.pat.value=FPAT[d[6]]||0;F3U.shiny.value=G.show.sh?1:0;F3U.ft.value=clockT;
   leap.visible=false;F3.visible=true;F3.position.copy(leap.position);F3.quaternion.copy(camera.quaternion);F3.rotateY(-.45);F3.rotateZ(Math.sin(clockT*3)*.12);if(d[2]=='ray')F3.rotateX(1.15);
   F3.scale.setScalar(leap.scale.x*.95)}}
+/* ---- dev mode: open preview.html?dev for a DEV button that unlocks everything, jumps between islands and quests, and tests catches.
+   It saves to its own slot, so a real save is never touched. ---- */
+if(DEV){const css=document.createElement('style');css.textContent=`
+#devB{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));top:50%;z-index:60;font:700 13px system-ui;padding:8px 10px;border-radius:10px;border:2px solid #2b1a12;background:#ff4fa3;color:#fff;box-shadow:0 3px 0 #2b1a12}
+#devP{position:fixed;inset:8px;z-index:61;background:#2b1a12f2;color:#fff6d8;border:3px solid #ffd98a;border-radius:14px;font:14px system-ui;overflow:auto;padding:10px 12px 20px;-webkit-overflow-scrolling:touch}
+#devP h3{margin:12px 0 6px;font-size:14px;color:#ffd98a;letter-spacing:.04em}#devP .row{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start;border:0}
+#devP button{font:600 13px system-ui;padding:9px 10px;border-radius:9px;border:2px solid #ffd98a;background:#4a2e1e;color:#fff6d8}
+#devP button.on{background:#3ddc84;color:#12301e}#devP .q{display:block;width:100%;text-align:left;margin:3px 0}#devP .x{position:sticky;top:0;float:right;background:#c0392b}
+#devP .note{opacity:.75;font-size:12px;margin:2px 0 6px}`;document.head.appendChild(css);
+  const b=document.createElement('button');b.id='devB';b.textContent='DEV';document.body.appendChild(b);
+  const p=document.createElement('div');p.id='devP';p.hidden=true;document.body.appendChild(p);
+  const done=t=>{hud();renderQuest();save();if(t)msg(t,'#ff4fa3',1400)};
+  const A={
+    all(){S.money+=250000;S.boat=BOATS.length-1;S.rod=RODS.length-1;S.tk=TACKLE.length-1;S.boots=true;S.bait=S.bait.map((v,k)=>k?99:v);S.baitSel=2;done('EVERYTHING UNLOCKED')},
+    money(){S.money+=100000;done('+100,000')},
+    dex(){ISL.forEach((I,i)=>I.f.forEach((f,k)=>{const id=i+'-'+k;if(!S.dex[id])S.dex[id]={n:1,b:f[7]}}));done('FISHDEX FILLED')},
+    travel(i){if(!S)return;p.hidden=true;travel(+i)},
+    quest(k){S.q=+k;S.qs='offer';S.qp={n:0};p.hidden=true;done('QUEST '+(+k+1)+': '+QUESTS[k].t);travel(S.isl)},
+    obj(){const q=qCur();if(!q)return;if(S.qs=='offer')startQ(q);S.qp.n=Math.max(S.qp.n||0,q.n||1);if(q.type=='rod')S.rod=Math.max(S.rod,q.n);if(q.type=='visit'&&S.isl!=q.isl){p.hidden=true;travel(q.isl)}done('OBJECTIVE DONE: talk to '+(NPC[q.g]?NPC[q.g].n:'the quest giver'))},
+    skip(){if(S.q<QUESTS.length)A.quest(S.q+1)},
+    fish(k){p.hidden=true;G.fi=+k;G.tr=-1;G.bx=P.x-Math.sin(CAM.yaw)*4;G.bz=P.z-Math.cos(CAM.yaw)*4;land()}};
+  const draw=()=>{if(!S){p.innerHTML='<button class=x data-a=close>Close</button><p>Start or continue a game first.</p>';return}
+    const fl=ISL[S.isl].f;
+    p.innerHTML=`<button class=x data-a=close>Close</button><b style="font-size:16px">Dev mode</b><div class=note>Separate save slot. Quest jumps reload the island.</div>
+    <h3>UNLOCK</h3><div class=row><button data-a=all>Unlock everything</button><button data-a=money>+100k coins</button><button data-a=dex>Fill Fishdex</button></div>
+    <h3>SAIL TO</h3><div class=row>${ISL.map((I,i)=>`<button data-a=travel data-v=${i} class="${i==S.isl?'on':''}">${I.n}</button>`).join('')}</div>
+    <h3>CATCH ON ${ISL[S.isl].n.toUpperCase()} (3D fish)</h3><div class=row>${fl.map((f,k)=>`<button data-a=fish data-v=${k}>${f[0]}</button>`).join('')}</div>
+    <h3>CURRENT QUEST</h3><div class=note>${qCur()?(S.q+1)+'. '+qCur().t+' ('+S.qs+')':'All quests done'}</div><div class=row><button data-a=obj>Complete objective</button><button data-a=skip>Skip to next quest</button></div>
+    <h3>JUMP TO QUEST</h3>${QUESTS.map((q,k)=>`<button class="q ${k==S.q?'on':''}" data-a=quest data-v=${k}>${k+1}. ${q.t}</button>`).join('')}`};
+  b.addEventListener('click',()=>{p.hidden=!p.hidden;if(!p.hidden)draw()});
+  p.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;if(a=='close'){p.hidden=true;return}A[a](t.dataset.v);if(!p.hidden)draw()});
+  for(const ev of['pointerdown','touchstart','keydown'])p.addEventListener(ev,e=>e.stopPropagation())}
