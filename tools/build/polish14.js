@@ -220,3 +220,44 @@ function critters(i){const src=ISLG_hook.src,W=WCACHE[i];if(!src||!W||!W.fl||W.c
       const m=new T3.Mesh(geo,f3Mat(['',0,'fish',c,'#ffffff',c,'glow']));m.scale.setScalar(2.3);g.add(m);body.visible=false;tail.visible=false;const u=f.u;f.u=(o,t)=>{u(o,t);m.material.userData.U.ft.value=t}}}
   if(i==3){const bo=get('fx_bomb');if(!bo)return;for(const f of W.fl){const g=f.o;if(!g.isGroup||g.children.length!=2)continue;const rk=g.children[0];rk.geometry=bo.geometry;rk.scale.setScalar(3.4)}}}
 {const _si2=showIsland;showIsland=function(i){_si2(i);try{critters(i)}catch(e){console.warn('critters',e)}}}
+/* ---------- boats: bigger tiers sit clear of the dock end instead of clipping into it ---------- */
+const BOATL=[1.9,2.4,3.0,3.4,3.5,3.7,3.9];
+function boatFit(){if(!boatG||BM.on||BM.park)return;let minZ=-BOATL[S?S.boat:0]/2;
+  const k=boatG.children.find(c=>c.name&&c.name.indexOf('boatkit_')==0);if(k){k.geometry.computeBoundingBox();minZ=k.geometry.boundingBox.min.z}
+  boatG.position.z=Math.max(Wd.boatPos.z,Wd.boat.y+.3-minZ)}
+{const _pb=placeBoat;placeBoat=function(){_pb();boatFit();glbUse('boats',()=>setTimeout(boatFit,0))}}
+{const _bo=boatOut;boatOut=function(){const z=boatG?boatG.position.z:0;_bo();if(BM.on&&boatG)BM.z=Math.max(BM.z,z)}}
+/* bug fix: the Ironclad and Magma Barge had no top speed entry, so steering went NaN and the screen went black */
+while(BSPD.length<BOATS.length)BSPD.push(BSPD[BSPD.length-1]+.8);
+/* ---------- villager remodel: each villager re-sculpted in Blender, one soft solid per joint ---------- */
+glbLoad('folknpc','assets/folk_npc.glb');
+const FOLKM=new T3.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0});
+function folkKey(L){const s=JSON.stringify(L);let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+function folkSwap(c,key,src){const M={};src.traverse(o=>{if(o.isMesh&&o.name.indexOf(key+'_')==0)M[o.name.slice(key.length+1)]=o});if(!M.core)return false;
+  const names=['legL','knL','legR','knR','armL','elL','armR','elR','head'],G={};for(const n of names)G[n]=c[n];
+  G.core=c.body.children.find(g=>g.isGroup&&g.children.some(m=>m.isMesh)&&!names.some(n=>c[n]===g));
+  for(const n in G){const g=G[n],s=M[n];if(!g||!s)continue;for(const m of g.children)if(m.isMesh)m.visible=false;
+    const m=new T3.Mesh(s.geometry,s.material);m.castShadow=true;m.receiveShadow=true;m.name='folknpc';m.userData.noOl=1;g.add(m)}
+  c.folk=key;return true}
+{const _mc=makeChar;makeChar=function(L){const c=_mc(L);if(L&&!L.hero){const key=folkKey(L);glbUse('folknpc',src=>folkSwap(c,key,src))}return c}}
+/* ---------- loot islets rebuilt in Blender: rock skirt, sand rim, top, centrepiece and chest ---------- */
+glbLoad('islets','assets/islets.glb');
+const ILTGLOW={3:'#ff6a1a',4:'#3affd0',6:'#ff5a12'};
+function iltSwap(W,l,src){const M={};src.traverse(o=>{if(o.isMesh)M[o.name]=o});const b=M['ilt_base_'+W.i];if(!b||l.g.userData.kit)return;l.g.userData.kit=1;
+  for(const c of l.g.children)if(c.isMesh)c.visible=false;
+  const ge=b.geometry.clone(),p=ge.attributes.position;for(let k=0;k<p.count;k++){const x=p.getX(k),z=p.getZ(k),f=iltJ(l,Math.atan2(z,x))*l.r;p.setX(k,x*f);p.setZ(k,z*f)}
+  ge.computeVertexNormals();ge.computeBoundingSphere();const m=new T3.Mesh(ge,b.material);m.castShadow=m.receiveShadow=true;m.userData.noOl=1;l.g.add(m);
+  const pr=l.g.children.find(c=>c.isGroup&&c!==l.chest),pp=M['ilt_prop_'+W.i];
+  if(pr&&pp){for(const c of pr.children)c.visible=false;const pm=new T3.Mesh(pp.geometry,pp.material);pm.castShadow=true;pm.rotation.y=l.s;pr.add(pm);
+    const gl=M['ilt_prop_'+W.i+'_glow'];if(gl){const gm=new T3.Mesh(gl.geometry,new T3.MeshBasicMaterial({color:ILTGLOW[W.i]||'#ffd080'}));gm.rotation.y=l.s;pr.add(gm)}}
+  const ck=M.ilt_chest;if(ck){for(const c of l.chest.children)if(c.isMesh)c.visible=false;const cm=new T3.Mesh(ck.geometry,ck.material);cm.castShadow=true;cm.rotation.y=Math.PI/2;l.chest.add(cm)}}
+{const _bi=buildIslets;buildIslets=function(W,grp){_bi(W,grp);for(const l of W.ilts||[])glbUse('islets',src=>iltSwap(W,l,src))}}
+/* ---------- Crystal Peaks sky crystal: Blender spire on a floating snowy rock, orbiting shards use the Blender shard ---------- */
+function skyCrystal(){if(!Wd||Wd.i!=2)return;glbUse('islets',src=>{const M={};src.traverse(o=>{if(o.isMesh)M[o.name]=o});if(!M.sky_crys)return;
+  let g=null;scene.traverse(o=>{if(!g&&o.isMesh&&o.geometry.type=='ConeGeometry'&&o.geometry.parameters.height>=6&&o.parent&&!o.parent.userData.sky)g=o.parent});
+  if(g){g.userData.sky=1;let cm=null;for(const c of g.children)if(c.isMesh){cm=cm||c.material;c.visible=false}
+    const sh=new T3.Mesh(M.sky_crys.geometry,cm);const co=new T3.Mesh(M.sky_crys_core.geometry,new T3.MeshBasicMaterial({color:'#d8f8ff',transparent:true,opacity:.55,depthWrite:false}));
+    const rk=new T3.Mesh(M.sky_crys_rock.geometry,M.sky_crys_rock.material);rk.castShadow=true;co.renderOrder=1;sh.renderOrder=2;g.add(rk,co,sh)}
+  const sg=fxPiece&&fxPiece('fx_shard');if(sg){sg.computeBoundingSphere();const r0=sg.boundingSphere.radius||1;
+    scene.traverse(o=>{if(o.isMesh&&o.geometry.type=='OctahedronGeometry'&&!o.userData.sky){o.userData.sky=1;const rr=o.geometry.parameters.radius;o.geometry=sg;o.scale.setScalar(rr/r0*1.2)}})}})}
+{const _si=showIsland;showIsland=function(i){_si(i);setTimeout(skyCrystal,0)}}
