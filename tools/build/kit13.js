@@ -3,7 +3,7 @@
    the old shapes stand in, and they are swapped out in place the moment it loads. ===== */
 const KITS={0:{glb:'cove',url:'assets/cove_kit.glb'},1:{glb:'reef',url:'assets/reef_kit.glb',base:'cove'},2:{glb:'frost',url:'assets/frost_kit.glb',base:'cove'},3:{glb:'ash',url:'assets/ash_kit.glb',base:'cove'},4:{glb:'shroom',url:'assets/shroom_kit.glb',base:'cove'},5:{glb:'jungle',url:'assets/jungle_kit.glb',base:'cove'},6:{glb:'ash',url:'assets/ash_kit.glb',base:'cove'}};
 // pieces drawn double-sided (thin blades and fronds) and the glowing coral tips (unlit, tinted per instance)
-const KDS=/^(tuft|palm_)/,KGLOW=/_(tips|core|dots)$/,KCAP=/_cap$/,KGLASS=/^crys_[ab]$/,KOBS=/^obs_[ab]$/;let CRYSM=null,OBSM=null;
+const KDS=/^(tuft|palm_)/,KGLOW=/_(tips|core|dots)$/,KCAP=/_cap$/,KGLASS=/^crys_[ab]$/,KOBS=/^obs_[ab]$/;let CRYSM=null,OBSM=null;const KTALL=/^(tree_|palm_|coral_[ab]$|crys_[ab]$|dead_|shroom_[ab]$|jungle_|basalt_[ab]$|obs_[ab]$|lamppost)/;
 let KB=null;
 const _kq=new T3.Quaternion(),_ke=new T3.Euler(),_kv=new T3.Vector3(),_ks=new T3.Vector3(),_kc=new T3.Color();
 glbLoad('cove',KITS[0].url); // other islands' kits load when you first sail there
@@ -19,7 +19,7 @@ function kitInst(src,list,grp,base){const nodes={};src.traverse(o=>{if(o.isMesh&
     const im=new T3.InstancedMesh(o.geometry,mt,L.length);
     L.forEach(([m,c],i)=>{im.setMatrixAt(i,m);if(hasC)im.setColorAt(i,_kc.set(c||'#ffffff'))});
     im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;
-    im.castShadow=!/tuft|flower|_tips|_core|_dots/.test(n);if(KGLASS.test(n))im.renderOrder=2;im.receiveShadow=true;im.frustumCulled=false;im.userData.noOl=1;im.name='kit_'+n;grp.add(im);out.push(im)}
+    im.castShadow=!/tuft|flower|_tips|_core|_dots/.test(n)&&(GFX=='high'||KTALL.test(n));if(KGLASS.test(n))im.renderOrder=2;im.receiveShadow=true;im.frustumCulled=false;im.userData.noOl=1;im.name='kit_'+n;grp.add(im);out.push(im)}
   return out}
 function kitFinish(W,grp){const K=KB;KB=null;if(!K)return;const e=GLB[K.k.glb],eb=K.k.base?GLB[K.k.base]:null,ready=e&&e.scene&&(!eb||eb.scene);W.kitList=K.list;
   const fb=[];if(!ready){if(K.fb.p.length)fb.push(K.fb.build(VCM,true,true));if(K.fbs.p.length)fb.push(K.fbs.build(VCM,false,true));if(K.fbe.p.length)fb.push(K.fbe.build(VCB,false,false));if(K.fbc.p.length){const cm=K.fbc.build(VCC,true,false);cm.renderOrder=2;fb.push(cm)}for(const m of fb)grp.add(m);for(const m of K.fbm)grp.add(m);fb.push(...K.fbm)}
@@ -160,3 +160,36 @@ function whaleMat(src){if(WHALEM)return WHALEM;let mp=null;src.traverse(o=>{if(o
     const rc=new T3.Raycaster(),hit=[];for(const c of g.children)if(c.isMesh&&c.material&&c.material.isMeshBasicMaterial&&c.geometry.parameters&&c.geometry.parameters.radius<.2){
       const sx=Math.sign(c.position.x)||1;hit.length=0;rc.set(V3(sx*3,.1,2.55),V3(-sx,0,0));rc.intersectObject(bm,false,hit);if(hit[0]){c.position.copy(hit[0].point);c.position.x+=sx*.02}}})
   return g}}
+/* ---- 3D catch fish: nine Blender body shapes, coloured per species in a shader (back, belly, accent + pattern), tail swishing ---- */
+glbLoad('fish3','assets/fish3d.glb');
+const FPAT={none:0,spot:1,stripe:2,flame:3,rainbow:4,glow:5,scale:6};
+const F3U={c1:{value:new T3.Color()},c2:{value:new T3.Color()},c3:{value:new T3.Color()},pat:{value:0},shiny:{value:0},ft:{value:0}};
+const F3M=new T3.MeshStandardMaterial({roughness:.32,metalness:.08});
+F3M.onBeforeCompile=s=>{Object.assign(s.uniforms,F3U);
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 color;varying vec3 vMask;varying vec3 vOP;uniform float ft;')
+    .replace('#include <begin_vertex>','#include <begin_vertex>\nvMask=color.rgb;vOP=position;{float tw=clamp(.25-position.x,0.,1.4);transformed.z+=sin(ft*13.-position.x*8.)*.075*tw;}');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vMask;varying vec3 vOP;uniform vec3 c1,c2,c3;uniform float pat,shiny,ft;vec3 fhue(float h){return clamp(abs(mod(h*6.+vec3(0,4,2),6.)-3.)-1.,0.,1.);}vec3 fGlow;')
+    .replace('#include <color_fragment>',`#include <color_fragment>
+{vec3 p=vOP;float up=smoothstep(-.05,.07,p.y);vec3 col=mix(c2,c1,up);fGlow=vec3(0.);
+ vec2 g=vec2(p.x*34.,p.y*34.+mod(floor(p.x*34.),2.)*.5);float sc=length(fract(g)-.5);col*=.92+.1*smoothstep(.15,.45,sc);
+ if(pat>.5&&pat<1.5){vec2 q=vec2(p.x*13.,p.y*13.+p.z*6.);float d=length(fract(q)-.5);col=mix(col,c3,(1.-smoothstep(.17,.23,d))*up);}
+ else if(pat<2.5&&pat>1.5){col=mix(col,c3,smoothstep(.1,.35,sin(p.x*26.))*.85*smoothstep(-.12,.02,p.y));}
+ else if(pat<3.5&&pat>2.5){float f=sin(p.x*16.+sin(p.y*28.+ft*3.)*1.6+ft*5.);col=mix(col,c3,smoothstep(.25,.85,f));fGlow+=c3*smoothstep(.55,1.,f)*.6;}
+ else if(pat<4.5&&pat>3.5){col=mix(col,fhue(fract(p.x*.9+p.y*.6+ft*.12)),.72);}
+ else if(pat<5.5&&pat>4.5){float l=exp(-abs(p.y)*38.)+exp(-abs(p.y-.06)*50.)*.5;fGlow+=c3*l*(.8+.4*sin(ft*6.+p.x*20.));}
+ else if(pat>5.5){col*=.8+.35*smoothstep(.3,.48,sc);col=mix(col,c3,.25*up);}
+ col=mix(col,mix(c3,c1,.35),vMask.r*.85);
+ float e=vMask.g;col=mix(col,vec3(.02),e);
+ col=mix(col,c3,vMask.b);fGlow+=c3*vMask.b*1.4;
+ if(shiny>.5){col=mix(col,fhue(fract(p.x*1.5+ft*.4)),.35);fGlow+=fhue(fract(p.x*1.5+ft*.4))*.25;}
+ diffuseColor.rgb=col;}`)
+    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=fGlow;')};
+F3M.customProgramCacheKey=()=>'fish3';
+let F3=null;
+{const _uf=updateFishVis;updateFishVis=function(){_uf();if(F3)F3.visible=false;
+  if(!leap.visible||!G.show||G.show.f==null)return;const e=GLB.fish3;if(!e||!e.scene)return;
+  const d=ISL[G.show.i].f[G.show.f];let geo=null;e.scene.traverse(o=>{if(o.isMesh&&o.name==d[2])geo=o.geometry});if(!geo)return;
+  if(!F3){F3=new T3.Mesh(geo,F3M);F3.renderOrder=9;F3.frustumCulled=false;scene.add(F3)}
+  if(F3.geometry!==geo)F3.geometry=geo;F3U.c1.value.set(d[3]);F3U.c2.value.set(d[4]);F3U.c3.value.set(d[5]);F3U.pat.value=FPAT[d[6]]||0;F3U.shiny.value=G.show.sh?1:0;F3U.ft.value=clockT;
+  leap.visible=false;F3.visible=true;F3.position.copy(leap.position);F3.quaternion.copy(camera.quaternion);F3.rotateY(-.45);F3.rotateZ(Math.sin(clockT*3)*.12);if(d[2]=='ray')F3.rotateX(1.15);
+  F3.scale.setScalar(leap.scale.x*.95)}}

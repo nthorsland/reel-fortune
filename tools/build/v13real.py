@@ -40,9 +40,9 @@ R("const aw=add(rboxG(3.7,.06,.8,.025),tmat(texStripe(N.roof)),0,1.9,1.62,.32);a
 R("const b=new T3.Mesh(new T3.SphereGeometry(.07,8,6),new T3.MeshBasicMaterial({color:'#ffd23f'}));b.position.set(-1.9+k*.38,2.17,1.6);","const b=new T3.Mesh(new T3.SphereGeometry(.07,8,6),new T3.MeshBasicMaterial({color:'#ffd23f'}));b.userData.keep=1;b.position.set(-1.9+k*.38,2.17,1.6);")
 R("  g.add(B.build(VCM,true,true));\n  g.position.set(hs.cx,.55,hs.cz);","  g.add(B.build(VCM,true,true));if(HI==0){cotSwap(g,N);smokeL=[1.15,4.05,-.55]}else if(HI==1)bungSwap(g);else if(HI==2)aSwap(g,N);else if(HI==3)fSwap(g);else if(HI==4)mSwap(g);\n  g.position.set(hs.cx,.55,hs.cz);")
 R("/* ================= STORY ENGINE: quest types for the Starfall Ark story",open('/home/claude/mob/house13.js').read()+"\n/* ================= STORY ENGINE: quest types for the Starfall Ark story")
-R("const BUILD='12.5'","const BUILD='13.5'")
+R("const BUILD='12.5'","const BUILD='13.6'")
 # preview keeps its own save: copies the live save once, never writes to it
 R("const KEY='reel-fortune-3d-v1';","const KEY='reel-fortune-3d-v1-preview';try{const L='reel-fortune-3d-v1';if(!localStorage.getItem(KEY)&&localStorage.getItem(L))localStorage.setItem(KEY,localStorage.getItem(L))}catch(e){}")
 R("<title>Reel Fortune 3D</title>","<title>Reel Fortune 3D (Preview)</title>")
-R('id="bNew">New game','id="bNew">New game</button><div style="position:fixed;right:10px;bottom:8px;font:600 11px system-ui;color:#fff;opacity:.75;pointer-events:none;text-shadow:0 1px 2px #0008">Remaster preview 13.5 &middot; separate save</div><button hidden>')
+R('id="bNew">New game','id="bNew">New game</button><div style="position:fixed;right:10px;bottom:8px;font:600 11px system-ui;color:#fff;opacity:.75;pointer-events:none;text-shadow:0 1px 2px #0008">Remaster preview 13.6 &middot; separate save</div><button hidden>')
 exec(open('/home/claude/mob/v13kit.py').read())
