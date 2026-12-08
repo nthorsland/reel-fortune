@@ -87,3 +87,34 @@ setTimeout(()=>{setView(FPON);applyGfx()},0);
 
 /* first person: boarding a boat tips the view down a touch so the deck and bow are in sight */
 {const _bo=boatOut;boatOut=function(){_bo.apply(this,arguments);if(FPON&&BM.on)CAM.pitch=.8};const _bb=boardBoat;boardBoat=function(){_bb.apply(this,arguments);if(FPON&&BM.on)CAM.pitch=.8}}
+
+/* ---- phone touch: a floating joystick anywhere on the left side, and tap a villager (or your boat) to walk over and talk ---- */
+const TAP={};let AUTO=null;
+if(TOUCH){const joy=$('#joy'),kn=$('#knob'),home=()=>{joy.style.left=joy.style.top='';joy.style.bottom='';joy.classList.remove('float')};
+  const free=()=>started&&!CUT&&!D&&!M&&!CH&&!fading;
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'||!free())return;
+    if(G.ph=='reel'||G.ph=='bite')return;
+    if(e.clientX<innerWidth*.42&&e.clientY>innerHeight*.28&&JOY.id==null&&!fishing()){
+      // floating stick: the ring jumps under the thumb, then behaves like the normal joystick
+      e.stopImmediatePropagation();e.preventDefault();const w=joy.offsetWidth;joy.style.left=(e.clientX-w/2)+'px';joy.style.top=(e.clientY-w/2)+'px';joy.style.bottom='auto';joy.classList.add('float');
+      JOY.id=e.pointerId;JOY.x=JOY.y=0;kn.style.transform='';try{joy.setPointerCapture(e.pointerId)}catch(_){}AUTO=null;return}
+    TAP[e.pointerId]={x:e.clientX,y:e.clientY,t:performance.now()}},true);
+  const back=e=>{if(e.pointerId===JOY.id||JOY.id==null)setTimeout(()=>{if(JOY.id==null)home()},0)};['pointerup','pointercancel','lostpointercapture'].forEach(ev=>joy.addEventListener(ev,back));
+  addEventListener('pointermove',e=>{const t=TAP[e.pointerId];if(t&&Math.hypot(e.clientX-t.x,e.clientY-t.y)>14)delete TAP[e.pointerId]});
+  addEventListener('pointerup',e=>{const t=TAP[e.pointerId];delete TAP[e.pointerId];if(!t||performance.now()-t.t>350||!free())return;tapAt(e.clientX,e.clientY)})}
+const _tv=new T3.Vector3();
+function tapAt(x,y){if(fishing()||BM.on||P.ilt)return;const r=cv.getBoundingClientRect();let best=null,bs=1e9;
+  const test=(wx,wy,wz,o)=>{const d=Math.hypot(wx-P.x,wz-P.z);if(d>16)return;_tv.set(wx,wy,wz).project(camera);if(_tv.z>1)return;
+    const sx=r.left+(_tv.x+1)/2*r.width,sy=r.top+(1-_tv.y)/2*r.height,px=Math.hypot(sx-x,sy-y),lim=Math.max(46,120/Math.max(1,d*.35));if(px<lim&&px+d*4<bs){bs=px+d*4;best=o}};
+  for(const n of Wd.npcs){const gy=finalH(Wd,n.wx,n.wz);test(n.wx,gy+.9,n.wz,{k:'npc',n,x:n.wx,z:n.wz,r:1.5});test(n.wx,gy+1.6,n.wz,{k:'npc',n,x:n.wx,z:n.wz,r:1.5})}
+  if(Wd.boatPos)test(Wd.boatPos.x,.4,Wd.boatPos.z,{k:'boat',x:Wd.boatPos.x,z:Wd.boatPos.z,r:2})
+  if(!best)return;AUTO={...best,t:0,lx:P.x,lz:P.z,st:0}}
+function autoArrive(){const a=AUTO;AUTO=null;JOY.x=JOY.y=0;const dx=a.x-P.x,dz=a.z-P.z;P.rot=Math.atan2(dx,dz);CAM.yaw=Math.atan2(-dx,-dz);
+  const t=target();if(t&&(t.k==a.k||(a.k=='boat'&&t.k=='boat')))action()}
+{const _t=tick;tick=function(dt){if(AUTO){const a=AUTO;a.t+=dt;
+    if(JOY.id!=null||CUT||D||M||CH||fading||fishing()||KEYS.KeyW||KEYS.KeyA||KEYS.KeyS||KEYS.KeyD||a.t>9){AUTO=null;if(JOY.id==null)JOY.x=JOY.y=0}
+    else{if(a.n){a.x=a.n.wx;a.z=a.n.wz}const dx=a.x-P.x,dz=a.z-P.z,d=Math.hypot(dx,dz);
+      if(d<a.r)autoArrive();
+      else{const want=Math.atan2(-dx,-dz);let dy=want-CAM.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));CAM.yaw+=dy*Math.min(1,dt*7);JOY.x=0;JOY.y=Math.abs(dy)<.6?-.8:-.2;
+        a.st+=dt;if(a.st>.8){if(Math.hypot(P.x-a.lx,P.z-a.lz)<.25){if(d<2.6)autoArrive();else{AUTO=null;JOY.x=JOY.y=0}}else{a.st=0;a.lx=P.x;a.lz=P.z}}}}}
+  _t(dt)}}

@@ -101,3 +101,7 @@ R("else if(k<.75){B.add(GEO.sph,m4(px,y+.1,pz,0,0,0,.3,.14,.3),'#2a6a22');B.add(
 # ---- Cinder Sea (Phase 5): its volcano is the Blender volcano, squashed so its slope meets that island's lava falls ----
 R("if(i==6){const vx=I.cx-15,vz=I.cy-19;B.add(GEO.cone,m4(vx,2,vz,0,0,0,11,11,11),'#241c1e');B.add(GEO.cone,m4(vx,6.3,vz,0,1,0,4,2.6,4),'#2e2426');",
   "if(i==6){const vx=I.cx-15,vz=I.cy-19;"+FB+".add(GEO.cone,m4(vx,2,vz,0,0,0,11,11,11),'#241c1e');"+FB+".add(GEO.cone,m4(vx,6.3,vz,0,1,0,4,2.6,4),'#2e2426');if(KB)glbSwap('ashland','volcano_c',grp,[],new T3.Vector3(vx,0,vz));")
+# ---- touch: camera drag follows only the finger that started it (the joystick finger no longer swings the view) ----
+R("if(started)drag={x:e.clientX,y:e.clientY};","if(started)drag={x:e.clientX,y:e.clientY,id:e.pointerId};")
+R("addEventListener('pointermove',e=>{if(!drag)return;CAM.yaw-=","addEventListener('pointermove',e=>{if(!drag||(drag.id!=null&&e.pointerId!==drag.id))return;CAM.yaw-=")
+R("addEventListener('pointerup',()=>{drag=null;mouseHold=false});","addEventListener('pointerup',e=>{if(!drag||drag.id==null||e.pointerId===drag.id)drag=null;mouseHold=false});addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.id)drag=null});")
