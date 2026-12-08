@@ -331,7 +331,7 @@ html.touch #np{bottom:auto;top:calc(48px + env(safe-area-inset-top))}
       <span><b>O</b> online co-op · <b>T</b> chat</span>
     </div>
     <div class="gap" style="justify-content:center">
-      <button class="btn big go" id="bNew">New game</button><div style="position:fixed;right:10px;bottom:8px;font:600 11px system-ui;color:#fff;opacity:.75;pointer-events:none;text-shadow:0 1px 2px #0008">Remaster preview 13.5 &middot; separate save</div><button hidden></button>
+      <button class="btn big go" id="bNew">New game</button><div style="position:fixed;right:10px;bottom:8px;font:600 11px system-ui;color:#fff;opacity:.75;pointer-events:none;text-shadow:0 1px 2px #0008">Remaster preview 13.6 &middot; separate save</div><button hidden></button>
       <button class="btn big" id="bCont" hidden>Continue</button>
     </div>
     <div class="gap" style="justify-content:center;margin-top:8px"><button class="btn ghost" id="tLoad" style="font-size:15px">Load a save file</button></div>
@@ -1447,7 +1447,7 @@ let OCCF=new Set();
 function fadeObj(o,on){o.traverse(m=>{if(m.userData.isOl){m.visible=!on;return}if(!m.isMesh)return;if(on){if(!m.userData.fm){m.userData.om=m.material;const f=m.material.clone();f.transparent=true;f.opacity=Math.min(f.opacity,.22);f.depthWrite=false;m.userData.fm=f}m.material=m.userData.fm}else if(m.userData.om)m.material=m.userData.om})}
 function occFade(dir,dist){RC.far=dist-.4;RC.camera=camera;RC.set(camTgt,dir);const now=new Set();for(const h of RC.intersectObjects(Wd.occ,true)){let o=h.object;while(o&&!Wd.occ.includes(o))o=o.parent;if(o)now.add(o)}
   for(const o of OCCF)if(!now.has(o))fadeObj(o,false);for(const o of now)if(!OCCF.has(o))fadeObj(o,true);OCCF=now}
-const BUILD='13.5';
+const BUILD='13.6';
 (async()=>{try{if(location.protocol=='file:')return;const t=await fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(r=>r.text()),m=t.match(/const BUILD='([^']+)'/);
   if(m&&m[1]!==BUILD){let n=0;try{n=+(sessionStorage.getItem('rf-reload-'+m[1])||0);sessionStorage.setItem('rf-reload-'+m[1],n+1)}catch(e){}if(n<1)location.replace(location.pathname+'?v='+m[1])}}catch(e){}})();
 const storyIsl=()=>{if(!S)return 0;let m=0;for(let i=1;i<ISL.length;i++){const k=QUESTS.findIndex(q=>q.type=='visit'&&q.isl==i);if(k<0||S.q>=k)m=i;else break}return m};
@@ -2135,9 +2135,9 @@ $('#mbody').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if
 
 /* ================= EXTRA INPUT (camera + hold) ================= */
 let drag=null;
-cv.addEventListener('pointerdown',e=>{if(G.ph=='reel'||G.ph=='bite'){action();return}if(started)drag={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
-addEventListener('pointermove',e=>{if(!drag)return;CAM.yaw-=(e.clientX-drag.x)*.006;CAM.pitch=Math.max(.25,Math.min(1.25,CAM.pitch+(e.clientY-drag.y)*.004));drag.x=e.clientX;drag.y=e.clientY});
-addEventListener('pointerup',()=>{drag=null;mouseHold=false});
+cv.addEventListener('pointerdown',e=>{if(G.ph=='reel'||G.ph=='bite'){action();return}if(started)drag={x:e.clientX,y:e.clientY,id:e.pointerId};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+addEventListener('pointermove',e=>{if(!drag||(drag.id!=null&&e.pointerId!==drag.id))return;CAM.yaw-=(e.clientX-drag.x)*.006;CAM.pitch=Math.max(.25,Math.min(1.25,CAM.pitch+(e.clientY-drag.y)*.004));drag.x=e.clientX;drag.y=e.clientY});
+addEventListener('pointerup',e=>{if(!drag||drag.id==null||e.pointerId===drag.id)drag=null;mouseHold=false});addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.id)drag=null});
 cv.addEventListener('wheel',e=>{e.preventDefault();CAM.dist=Math.max(5,Math.min(22,CAM.dist+e.deltaY*.01))},{passive:false});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(e.target&&e.target.matches&&e.target.matches('input,textarea'))return;if(e.code=='KeyM'&&!e.repeat&&started)musToggle();if(e.code=='Escape'&&CH&&CH.ready)closeChest()});
@@ -3129,6 +3129,37 @@ setTimeout(()=>{setView(FPON);applyGfx()},0);
 /* first person: boarding a boat tips the view down a touch so the deck and bow are in sight */
 {const _bo=boatOut;boatOut=function(){_bo.apply(this,arguments);if(FPON&&BM.on)CAM.pitch=.8};const _bb=boardBoat;boardBoat=function(){_bb.apply(this,arguments);if(FPON&&BM.on)CAM.pitch=.8}}
 
+/* ---- phone touch: a floating joystick anywhere on the left side, and tap a villager (or your boat) to walk over and talk ---- */
+const TAP={};let AUTO=null;
+if(TOUCH){const joy=$('#joy'),kn=$('#knob'),home=()=>{joy.style.left=joy.style.top='';joy.style.bottom='';joy.classList.remove('float')};
+  const free=()=>started&&!CUT&&!D&&!M&&!CH&&!fading;
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'||!free())return;
+    if(G.ph=='reel'||G.ph=='bite')return;
+    if(e.clientX<innerWidth*.42&&e.clientY>innerHeight*.28&&JOY.id==null&&!fishing()){
+      // floating stick: the ring jumps under the thumb, then behaves like the normal joystick
+      e.stopImmediatePropagation();e.preventDefault();const w=joy.offsetWidth;joy.style.left=(e.clientX-w/2)+'px';joy.style.top=(e.clientY-w/2)+'px';joy.style.bottom='auto';joy.classList.add('float');
+      JOY.id=e.pointerId;JOY.x=JOY.y=0;kn.style.transform='';try{joy.setPointerCapture(e.pointerId)}catch(_){}AUTO=null;return}
+    TAP[e.pointerId]={x:e.clientX,y:e.clientY,t:performance.now()}},true);
+  const back=e=>{if(e.pointerId===JOY.id||JOY.id==null)setTimeout(()=>{if(JOY.id==null)home()},0)};['pointerup','pointercancel','lostpointercapture'].forEach(ev=>joy.addEventListener(ev,back));
+  addEventListener('pointermove',e=>{const t=TAP[e.pointerId];if(t&&Math.hypot(e.clientX-t.x,e.clientY-t.y)>14)delete TAP[e.pointerId]});
+  addEventListener('pointerup',e=>{const t=TAP[e.pointerId];delete TAP[e.pointerId];if(!t||performance.now()-t.t>350||!free())return;tapAt(e.clientX,e.clientY)})}
+const _tv=new T3.Vector3();
+function tapAt(x,y){if(fishing()||BM.on||P.ilt)return;const r=cv.getBoundingClientRect();let best=null,bs=1e9;
+  const test=(wx,wy,wz,o)=>{const d=Math.hypot(wx-P.x,wz-P.z);if(d>16)return;_tv.set(wx,wy,wz).project(camera);if(_tv.z>1)return;
+    const sx=r.left+(_tv.x+1)/2*r.width,sy=r.top+(1-_tv.y)/2*r.height,px=Math.hypot(sx-x,sy-y),lim=Math.max(46,120/Math.max(1,d*.35));if(px<lim&&px+d*4<bs){bs=px+d*4;best=o}};
+  for(const n of Wd.npcs){const gy=finalH(Wd,n.wx,n.wz);test(n.wx,gy+.9,n.wz,{k:'npc',n,x:n.wx,z:n.wz,r:1.5});test(n.wx,gy+1.6,n.wz,{k:'npc',n,x:n.wx,z:n.wz,r:1.5})}
+  if(Wd.boatPos)test(Wd.boatPos.x,.4,Wd.boatPos.z,{k:'boat',x:Wd.boatPos.x,z:Wd.boatPos.z,r:2})
+  if(!best)return;AUTO={...best,t:0,lx:P.x,lz:P.z,st:0}}
+function autoArrive(){const a=AUTO;AUTO=null;JOY.x=JOY.y=0;const dx=a.x-P.x,dz=a.z-P.z;P.rot=Math.atan2(dx,dz);CAM.yaw=Math.atan2(-dx,-dz);
+  const t=target();if(t&&(t.k==a.k||(a.k=='boat'&&t.k=='boat')))action()}
+{const _t=tick;tick=function(dt){if(AUTO){const a=AUTO;a.t+=dt;
+    if(JOY.id!=null||CUT||D||M||CH||fading||fishing()||KEYS.KeyW||KEYS.KeyA||KEYS.KeyS||KEYS.KeyD||a.t>9){AUTO=null;if(JOY.id==null)JOY.x=JOY.y=0}
+    else{if(a.n){a.x=a.n.wx;a.z=a.n.wz}const dx=a.x-P.x,dz=a.z-P.z,d=Math.hypot(dx,dz);
+      if(d<a.r)autoArrive();
+      else{const want=Math.atan2(-dx,-dz);let dy=want-CAM.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));CAM.yaw+=dy*Math.min(1,dt*7);JOY.x=0;JOY.y=Math.abs(dy)<.6?-.8:-.2;
+        a.st+=dt;if(a.st>.8){if(Math.hypot(P.x-a.lx,P.z-a.lz)<.25){if(d<2.6)autoArrive();else{AUTO=null;JOY.x=JOY.y=0}}else{a.st=0;a.lx=P.x;a.lz=P.z}}}}}
+  _t(dt)}}
+
 /* ===== BLENDER ASSETS: GLB models baked in Blender (layered materials), swapped in when loaded ===== */
 const GLB={};
 /* phones (Low and Balanced graphics) get the Blender atlases at half size: a quarter of the memory, still sharp on a small screen */
@@ -3172,7 +3203,7 @@ glbLoad('cottage','assets/cottage.glb');
    the old shapes stand in, and they are swapped out in place the moment it loads. ===== */
 const KITS={0:{glb:'cove',url:'assets/cove_kit.glb'},1:{glb:'reef',url:'assets/reef_kit.glb',base:'cove'},2:{glb:'frost',url:'assets/frost_kit.glb',base:'cove'},3:{glb:'ash',url:'assets/ash_kit.glb',base:'cove'},4:{glb:'shroom',url:'assets/shroom_kit.glb',base:'cove'},5:{glb:'jungle',url:'assets/jungle_kit.glb',base:'cove'},6:{glb:'ash',url:'assets/ash_kit.glb',base:'cove'}};
 // pieces drawn double-sided (thin blades and fronds) and the glowing coral tips (unlit, tinted per instance)
-const KDS=/^(tuft|palm_)/,KGLOW=/_(tips|core|dots)$/,KCAP=/_cap$/,KGLASS=/^crys_[ab]$/,KOBS=/^obs_[ab]$/;let CRYSM=null,OBSM=null;
+const KDS=/^(tuft|palm_)/,KGLOW=/_(tips|core|dots)$/,KCAP=/_cap$/,KGLASS=/^crys_[ab]$/,KOBS=/^obs_[ab]$/;let CRYSM=null,OBSM=null;const KTALL=/^(tree_|palm_|coral_[ab]$|crys_[ab]$|dead_|shroom_[ab]$|jungle_|basalt_[ab]$|obs_[ab]$|lamppost)/;
 let KB=null;
 const _kq=new T3.Quaternion(),_ke=new T3.Euler(),_kv=new T3.Vector3(),_ks=new T3.Vector3(),_kc=new T3.Color();
 glbLoad('cove',KITS[0].url); // other islands' kits load when you first sail there
@@ -3188,7 +3219,7 @@ function kitInst(src,list,grp,base){const nodes={};src.traverse(o=>{if(o.isMesh&
     const im=new T3.InstancedMesh(o.geometry,mt,L.length);
     L.forEach(([m,c],i)=>{im.setMatrixAt(i,m);if(hasC)im.setColorAt(i,_kc.set(c||'#ffffff'))});
     im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;
-    im.castShadow=!/tuft|flower|_tips|_core|_dots/.test(n);if(KGLASS.test(n))im.renderOrder=2;im.receiveShadow=true;im.frustumCulled=false;im.userData.noOl=1;im.name='kit_'+n;grp.add(im);out.push(im)}
+    im.castShadow=!/tuft|flower|_tips|_core|_dots/.test(n)&&(GFX=='high'||KTALL.test(n));if(KGLASS.test(n))im.renderOrder=2;im.receiveShadow=true;im.frustumCulled=false;im.userData.noOl=1;im.name='kit_'+n;grp.add(im);out.push(im)}
   return out}
 function kitFinish(W,grp){const K=KB;KB=null;if(!K)return;const e=GLB[K.k.glb],eb=K.k.base?GLB[K.k.base]:null,ready=e&&e.scene&&(!eb||eb.scene);W.kitList=K.list;
   const fb=[];if(!ready){if(K.fb.p.length)fb.push(K.fb.build(VCM,true,true));if(K.fbs.p.length)fb.push(K.fbs.build(VCM,false,true));if(K.fbe.p.length)fb.push(K.fbe.build(VCB,false,false));if(K.fbc.p.length){const cm=K.fbc.build(VCC,true,false);cm.renderOrder=2;fb.push(cm)}for(const m of fb)grp.add(m);for(const m of K.fbm)grp.add(m);fb.push(...K.fbm)}
@@ -3329,6 +3360,39 @@ function whaleMat(src){if(WHALEM)return WHALEM;let mp=null;src.traverse(o=>{if(o
     const rc=new T3.Raycaster(),hit=[];for(const c of g.children)if(c.isMesh&&c.material&&c.material.isMeshBasicMaterial&&c.geometry.parameters&&c.geometry.parameters.radius<.2){
       const sx=Math.sign(c.position.x)||1;hit.length=0;rc.set(V3(sx*3,.1,2.55),V3(-sx,0,0));rc.intersectObject(bm,false,hit);if(hit[0]){c.position.copy(hit[0].point);c.position.x+=sx*.02}}})
   return g}}
+/* ---- 3D catch fish: nine Blender body shapes, coloured per species in a shader (back, belly, accent + pattern), tail swishing ---- */
+glbLoad('fish3','assets/fish3d.glb');
+const FPAT={none:0,spot:1,stripe:2,flame:3,rainbow:4,glow:5,scale:6};
+const F3U={c1:{value:new T3.Color()},c2:{value:new T3.Color()},c3:{value:new T3.Color()},pat:{value:0},shiny:{value:0},ft:{value:0}};
+const F3M=new T3.MeshStandardMaterial({roughness:.32,metalness:.08});
+F3M.onBeforeCompile=s=>{Object.assign(s.uniforms,F3U);
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 color;varying vec3 vMask;varying vec3 vOP;uniform float ft;')
+    .replace('#include <begin_vertex>','#include <begin_vertex>\nvMask=color.rgb;vOP=position;{float tw=clamp(.25-position.x,0.,1.4);transformed.z+=sin(ft*13.-position.x*8.)*.075*tw;}');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vMask;varying vec3 vOP;uniform vec3 c1,c2,c3;uniform float pat,shiny,ft;vec3 fhue(float h){return clamp(abs(mod(h*6.+vec3(0,4,2),6.)-3.)-1.,0.,1.);}vec3 fGlow;')
+    .replace('#include <color_fragment>',`#include <color_fragment>
+{vec3 p=vOP;float up=smoothstep(-.05,.07,p.y);vec3 col=mix(c2,c1,up);fGlow=vec3(0.);
+ vec2 g=vec2(p.x*34.,p.y*34.+mod(floor(p.x*34.),2.)*.5);float sc=length(fract(g)-.5);col*=.92+.1*smoothstep(.15,.45,sc);
+ if(pat>.5&&pat<1.5){vec2 q=vec2(p.x*13.,p.y*13.+p.z*6.);float d=length(fract(q)-.5);col=mix(col,c3,(1.-smoothstep(.17,.23,d))*up);}
+ else if(pat<2.5&&pat>1.5){col=mix(col,c3,smoothstep(.1,.35,sin(p.x*26.))*.85*smoothstep(-.12,.02,p.y));}
+ else if(pat<3.5&&pat>2.5){float f=sin(p.x*16.+sin(p.y*28.+ft*3.)*1.6+ft*5.);col=mix(col,c3,smoothstep(.25,.85,f));fGlow+=c3*smoothstep(.55,1.,f)*.6;}
+ else if(pat<4.5&&pat>3.5){col=mix(col,fhue(fract(p.x*.9+p.y*.6+ft*.12)),.72);}
+ else if(pat<5.5&&pat>4.5){float l=exp(-abs(p.y)*38.)+exp(-abs(p.y-.06)*50.)*.5;fGlow+=c3*l*(.8+.4*sin(ft*6.+p.x*20.));}
+ else if(pat>5.5){col*=.8+.35*smoothstep(.3,.48,sc);col=mix(col,c3,.25*up);}
+ col=mix(col,mix(c3,c1,.35),vMask.r*.85);
+ float e=vMask.g;col=mix(col,vec3(.02),e);
+ col=mix(col,c3,vMask.b);fGlow+=c3*vMask.b*1.4;
+ if(shiny>.5){col=mix(col,fhue(fract(p.x*1.5+ft*.4)),.35);fGlow+=fhue(fract(p.x*1.5+ft*.4))*.25;}
+ diffuseColor.rgb=col;}`)
+    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=fGlow;')};
+F3M.customProgramCacheKey=()=>'fish3';
+let F3=null;
+{const _uf=updateFishVis;updateFishVis=function(){_uf();if(F3)F3.visible=false;
+  if(!leap.visible||!G.show||G.show.f==null)return;const e=GLB.fish3;if(!e||!e.scene)return;
+  const d=ISL[G.show.i].f[G.show.f];let geo=null;e.scene.traverse(o=>{if(o.isMesh&&o.name==d[2])geo=o.geometry});if(!geo)return;
+  if(!F3){F3=new T3.Mesh(geo,F3M);F3.renderOrder=9;F3.frustumCulled=false;scene.add(F3)}
+  if(F3.geometry!==geo)F3.geometry=geo;F3U.c1.value.set(d[3]);F3U.c2.value.set(d[4]);F3U.c3.value.set(d[5]);F3U.pat.value=FPAT[d[6]]||0;F3U.shiny.value=G.show.sh?1:0;F3U.ft.value=clockT;
+  leap.visible=false;F3.visible=true;F3.position.copy(leap.position);F3.quaternion.copy(camera.quaternion);F3.rotateY(-.45);F3.rotateZ(Math.sin(clockT*3)*.12);if(d[2]=='ray')F3.rotateX(1.15);
+  F3.scale.setScalar(leap.scale.x*.95)}}
 
 /* ================= STORY ENGINE: quest types for the Starfall Ark story ================= */
 const storyItems=()=>{const out=[];for(const q of QUESTS.slice(0,S.q)){const r=q.rw||{};if(r.item)out.push(r.item);if(r.items)out.push(...r.items);for(const u of q.use||[]){const i=out.lastIndexOf(u);if(i>=0)out.splice(i,1)}}return[...new Set(out)]};
