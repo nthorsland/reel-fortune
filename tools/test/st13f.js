@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');const SP='/home/claude/mob/shots/';
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-const ctx=await b.newContext({viewport:{width:1000,height:600}});await ctx.route(/assets\/(cove_kit|cove_land|cottage|hero|fp_kit)\.glb/,r=>r.abort());await ctx.route('https://fonts.googleapis.com/**',r=>r.fulfill({path:'/home/claude/mob/srv/f/fonts.css',contentType:'text/css'}));
+const ctx=await b.newContext({viewport:{width:1000,height:600}});await ctx.route(/assets\/(cove_kit|cove_land|cottage|hero|fp_kit|reef_kit|frost_kit|ash_kit|ash_land|shroom_kit|jungle_kit|bungalow|aframe)\.glb/,r=>r.abort());await ctx.route('https://fonts.googleapis.com/**',r=>r.fulfill({path:'/home/claude/mob/srv/f/fonts.css',contentType:'text/css'}));
 const p=await ctx.newPage();await p.addInitScript(()=>{try{localStorage.setItem('rf-view','3');localStorage.setItem('rf-gfx','low')}catch(e){}});const errs=[];p.on('pageerror',e=>errs.push('PE '+e.message+' '+(e.stack||'').split('\n')[1]));
 await p.goto('http://localhost:8766/t13.html');await p.waitForTimeout(1500);await p.click('#bNew');await p.waitForTimeout(1200);
 const clr=async()=>{for(let k=0;k<40;k++){const v=await p.evaluate(()=>!document.querySelector('#dlg').hidden||!document.querySelector('#chestui').hidden);if(!v)break;
