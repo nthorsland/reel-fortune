@@ -112,7 +112,7 @@ def join(objs,name):
 def tri_count(o):return sum(len(p.vertices)-2 for p in o.data.polygons)
 
 # ---------------- bake + export ----------------
-def bake_export(objs,out,res=2048,name='kit',keep_mats=(),margin=4,pack_margin=.006,samples=12,log=print,pre_export=None):
+def bake_export(objs,out,res=2048,name='kit',keep_mats=(),margin=4,pack_margin=.006,samples=12,log=print,pre_export=None,per_mat=False):
     """Pack every object's UVs into one atlas, bake color / normal / roughness from the layered materials,
     swap to one shared glTF material, export a GLB (objects keep their names)."""
     T=time.time();sc=bpy.context.scene;sc.cycles.samples=samples
@@ -140,6 +140,22 @@ def bake_export(objs,out,res=2048,name='kit',keep_mats=(),margin=4,pack_margin=.
     sc.cycles.samples=4
     target(imgs['nrm']);bpy.ops.object.bake(type='NORMAL');log('normal',round(time.time()-T,1))
     target(imgs['rgh']);bpy.ops.object.bake(type='ROUGHNESS');log('rough',round(time.time()-T,1))
+    if per_mat:
+        # keep each material (by name, so the game can tint e.g. 'Roof'), all reading the one baked atlas
+        for m in mats:
+            nt=m.node_tree;bs=nt.nodes['Principled BSDF'];out_=nt.nodes['Material Output']
+            for n in list(nt.nodes):
+                if n not in(bs,out_):nt.nodes.remove(n)
+            L=nt.links;tb=nt.nodes.new('ShaderNodeTexImage');tb.image=imgs['base'];L.new(tb.outputs['Color'],bs.inputs['Base Color'])
+            tr=nt.nodes.new('ShaderNodeTexImage');tr.image=imgs['rgh'];L.new(tr.outputs['Color'],bs.inputs['Roughness'])
+            tn=nt.nodes.new('ShaderNodeTexImage');tn.image=imgs['nrm'];nm=nt.nodes.new('ShaderNodeNormalMap');L.new(tn.outputs['Color'],nm.inputs['Color']);L.new(nm.outputs['Normal'],bs.inputs['Normal'])
+            bs.inputs['Metallic'].default_value=0
+        for im in imgs.values():im.filepath_raw='/home/claude/blend/'+im.name+'.png';im.file_format='PNG';im.save()
+        if pre_export:pre_export()
+        bpy.ops.object.select_all(action='DESELECT')
+        for o in objs:o.select_set(True)
+        bpy.ops.export_scene.gltf(filepath=out,export_format='GLB',use_selection=True,export_yup=True,export_apply=True,export_image_format='WEBP',export_image_quality=86)
+        log('exported',out,round(time.time()-T,1),'s');return
     K,N,L,bs=new_mat(name)
     tb=N.new('ShaderNodeTexImage');tb.image=imgs['base'];L.new(tb.outputs['Color'],bs.inputs['Base Color'])
     tr=N.new('ShaderNodeTexImage');tr.image=imgs['rgh'];L.new(tr.outputs['Color'],bs.inputs['Roughness'])
