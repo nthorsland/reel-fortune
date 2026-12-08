@@ -331,7 +331,7 @@ html.touch #np{bottom:auto;top:calc(48px + env(safe-area-inset-top))}
       <span><b>O</b> online co-op · <b>T</b> chat</span>
     </div>
     <div class="gap" style="justify-content:center">
-      <button class="btn big go" id="bNew">New game</button><div style="position:fixed;right:10px;bottom:8px;font:600 11px system-ui;color:#fff;opacity:.75;pointer-events:none;text-shadow:0 1px 2px #0008">Remaster preview 13.3 &middot; separate save</div><button hidden></button>
+      <button class="btn big go" id="bNew">New game</button><div style="position:fixed;right:10px;bottom:8px;font:600 11px system-ui;color:#fff;opacity:.75;pointer-events:none;text-shadow:0 1px 2px #0008">Remaster preview 13.5 &middot; separate save</div><button hidden></button>
       <button class="btn big" id="bCont" hidden>Continue</button>
     </div>
     <div class="gap" style="justify-content:center;margin-top:8px"><button class="btn ghost" id="tLoad" style="font-size:15px">Load a save file</button></div>
@@ -1064,7 +1064,7 @@ function makeHouse(hs){const N=NPC[hs.id],g=new T3.Group(),HI=[0,1,2,3,4,1,3][N.
   const sg=add(new T3.PlaneGeometry(.82,.49),tmat(texSign(N.sign)),signP[0],signP[1],signP[2]);sg.castShadow=false;sg.userData.keep=sg.userData.sign=1;
   if(N.awning){const aw=add(rboxG(3.7,.06,.8,.025),tmat(texStripe(N.roof)),0,1.9,1.62,.32);aw.castShadow=true;aw.userData.keep=1}
   g.userData.bulbs=[];if(N.lights)for(let k=0;k<11;k++){const b=new T3.Mesh(new T3.SphereGeometry(.07,8,6),new T3.MeshBasicMaterial({color:'#ffd23f'}));b.userData.keep=1;b.position.set(-1.9+k*.38,2.17,1.6);g.add(b);g.userData.bulbs.push(b)}
-  g.add(B.build(VCM,true,true));if(HI==0){cotSwap(g,N);smokeL=[1.15,4.05,-.55]}
+  g.add(B.build(VCM,true,true));if(HI==0){cotSwap(g,N);smokeL=[1.15,4.05,-.55]}else if(HI==1)bungSwap(g);else if(HI==2)aSwap(g,N);else if(HI==3)fSwap(g);else if(HI==4)mSwap(g);
   g.position.set(hs.cx,.55,hs.cz);g.rotation.y=hs.ry||0;const c=Math.cos(hs.ry||0),sn=Math.sin(hs.ry||0);
   g.userData.smoke=[hs.cx+smokeL[0]*c+smokeL[2]*sn,.55+smokeL[1],hs.cz-smokeL[0]*sn+smokeL[2]*c];return g}
 
@@ -1343,35 +1343,35 @@ function buildIsland3D(W){const i=W.i,I=ISL[i],C=I.pal,grp=new T3.Group(),rnd=rn
   // backdrop
   const rr=rng(i*97+3);
   W.obs=[];
-  if(i==1)for(let k=0;k<40;k++){const a=rr()*6.28,d=1.05+rr()*.2,bx=I.cx+Math.cos(a)*I.rx*d,bz=I.cy+Math.sin(a)*I.ry*d;W.obs.push({x:bx,z:bz,r:.85});B.add(rr()<.5?GEO.ico:GEO.cone,m4(bx,-.6,bz,0,rr()*3,0,.25+rr()*.3,.4+rr()*.5,.25+rr()*.3),['#ff7a9a','#ffb03a','#b87aff','#ff5a5a'][k%4])}
+  if(i==1)for(let k=0;k<40;k++){const a=rr()*6.28,d=1.05+rr()*.2,bx=I.cx+Math.cos(a)*I.rx*d,bz=I.cy+Math.sin(a)*I.ry*d;W.obs.push({x:bx,z:bz,r:.85});{const q=rr()<.5,ry=rr()*3,a1=.25+rr()*.3,a2=.4+rr()*.5,a3=.25+rr()*.3,cc=['#ff7a9a','#ffb03a','#b87aff','#ff5a5a'][k%4];if(KB)KB.put('coral_rock',bx,-.6-a2*.7,bz,ry,a1*2.3,a2*2.2,a3*2.3,cc);(KB?KB.fb:B).add(q?GEO.ico:GEO.cone,m4(bx,-.6,bz,0,ry,0,a1,a2,a3),cc)}}
   if(i==2)for(let k=0;k<7;k++){const a=rr()*6.28,d=1.6+rr()*.8,ix=I.cx+Math.cos(a)*I.rx*d,iz=I.cy+Math.sin(a)*I.ry*d,r1=rr(),r2=rr()*3,sx=1.2+rr()*2,sy=1+rr()*1.5,sz=1.2+rr()*2;B.add(GEO.dode,m4(ix,0,iz,r1,r2,0,sx,sy,sz),'#f4f8ff',.04);W.obs.push({x:ix,z:iz,r:Math.max(sx,sy,sz)*.95+.5})}
   if(i==3){const vx=I.cx+14,vz=I.cy-20;B.add(GEO.cone,m4(vx,3,vz,0,0,0,12,12,12),'#3a2a2a');B.add(GEO.cone,m4(vx,7.6,vz,0,1,0,4.4,3,4.4),'#4a3434');E.add(GEO.cyl,m4(vx,9.1,vz,0,0,0,2.2,.3,2.2),'#ff5a1a');W.volc=[vx,9.4,vz];W.obs.push({x:vx,z:vz,r:9.8})}
   if(i==4)for(let k=0;k<12;k++){const a=rr()*6.28,d=1.5+rr()*.9,sx2=I.cx+Math.cos(a)*I.rx*d,sz2=I.cy+Math.sin(a)*I.ry*d,ry2=rr()*3,w1=1+rr(),h1=6+rr()*7,w2=1+rr();B.add(GEO.cone,m4(sx2,2,sz2,0,ry2,0,w1,h1,w2),'#1b1530');W.obs.push({x:sx2,z:sz2,r:Math.max(w1,w2)+.45})}
   if(i==5){for(let k=0;k<16;k++){const a=rr()*6.28,d=1.32+rr()*.55,bx=I.cx+Math.cos(a)*I.rx*d,bz=I.cy+Math.sin(a)*I.ry*d,h=7+rr()*7,w=.7+rr()*.5;
-      B.add(GEO.trunk,m4(bx,h/2-1.5,bz,0,rr()*3,0,w,h,w),'#4a3a28');for(let r=0;r<5;r++){const ra=r*1.26+rr();B.add(GEO.trunk,m4(bx+Math.cos(ra)*w*.9,-.6,bz+Math.sin(ra)*w*.9,Math.sin(ra)*.6,0,-Math.cos(ra)*.6,w*.28,2.2,w*.28),'#3e3022')}
-      for(let c=0;c<5;c++){const ca=rr()*6.28,cd=c?1.6+rr():0;B.add(GEO.ico,m4(bx+Math.cos(ca)*cd,h-1.2+rr()*1.4,bz+Math.sin(ca)*cd,rr(),rr()*3,0,2.1-c*.2,1.1,2.1-c*.2),['#2a7a26','#358a2c','#226a22','#3f9a34'][c%4])}
-      for(let v=0;v<6;v++){const va=rr()*6.28,vd=1+rr()*2,l=2+rr()*4;B.add(GEO.cyl,m4(bx+Math.cos(va)*vd,h-1.6-l/2,bz+Math.sin(va)*vd,0,0,0,.05,l,.05),'#2f6a22',0)}
+      if(KB){const sxz=2.6+w*1.6;KB.put(hash3(bx,bz,23)<.5?'jungle_a':'jungle_b',bx,-1.5,bz,hash3(bz,bx,23)*6.28,sxz,h/3,sxz)}(KB?KB.fb:B).add(GEO.trunk,m4(bx,h/2-1.5,bz,0,rr()*3,0,w,h,w),'#4a3a28');for(let r=0;r<5;r++){const ra=r*1.26+rr();(KB?KB.fb:B).add(GEO.trunk,m4(bx+Math.cos(ra)*w*.9,-.6,bz+Math.sin(ra)*w*.9,Math.sin(ra)*.6,0,-Math.cos(ra)*.6,w*.28,2.2,w*.28),'#3e3022')}
+      for(let c=0;c<5;c++){const ca=rr()*6.28,cd=c?1.6+rr():0;(KB?KB.fb:B).add(GEO.ico,m4(bx+Math.cos(ca)*cd,h-1.2+rr()*1.4,bz+Math.sin(ca)*cd,rr(),rr()*3,0,2.1-c*.2,1.1,2.1-c*.2),['#2a7a26','#358a2c','#226a22','#3f9a34'][c%4])}
+      for(let v=0;v<6;v++){const va=rr()*6.28,vd=1+rr()*2,l=2+rr()*4;(KB?KB.fb:B).add(GEO.cyl,m4(bx+Math.cos(va)*vd,h-1.6-l/2,bz+Math.sin(va)*vd,0,0,0,.05,l,.05),'#2f6a22',0)}
       W.obs.push({x:bx,z:bz,r:w+1});(W.bigT||(W.bigT=[])).push({x:bx,z:bz,r:w+2.6})}
     const rl=rng(57);for(let z=0;z<W.h;z++)for(let x=0;x<W.w;x++){if(W.get(x,z)!=GRASS||rl()>.06)continue;const y=finalH(W,x+.5,z+.5),px=x+.5+(rl()-.5)*.6,pz=z+.5+(rl()-.5)*.6,k=rl();
-      if(k<.4){for(let f=0;f<5;f++){const fa=f*1.26+rl();B.add(GEO.cone,m4(px+Math.cos(fa)*.22,y+.25,pz+Math.sin(fa)*.22,Math.cos(fa)*1.1,0,-Math.sin(fa)*1.1,.12,.6,.04),'#3fa032')}}
-      else if(k<.62){const fc=['#ff3a6a','#ffb020','#c84aff','#ff6a2a'][rl()*4|0];B.add(GEO.cyl,m4(px,y+.2,pz,0,0,0,.025,.4,.025),'#2f7a24',0);for(let f=0;f<5;f++){const fa=f*1.26;E.add(GEO.sph,m4(px+Math.cos(fa)*.12,y+.42,pz+Math.sin(fa)*.12,0,0,0,.08,.04,.08),fc,.03)}E.add(GEO.sph,m4(px,y+.44,pz,0,0,0,.05),'#ffe066',0)}
-      else if(k<.75){B.add(GEO.sph,m4(px,y+.1,pz,0,0,0,.3,.14,.3),'#2a6a22');B.add(GEO.sph,m4(px+.1,y+.2,pz,0,0,0,.18,.12,.18),'#3f8a2c')}}}
-  if(i==6){const vx=I.cx-15,vz=I.cy-19;B.add(GEO.cone,m4(vx,2,vz,0,0,0,11,11,11),'#241c1e');B.add(GEO.cone,m4(vx,6.3,vz,0,1,0,4,2.6,4),'#2e2426');E.add(GEO.cyl,m4(vx,7.5,vz,0,0,0,2,.3,2),'#ff5a1a');W.volc=[vx,7.8,vz];W.obs.push({x:vx,z:vz,r:9.2});
+      if(k<.4){KB&&KB.put('fern',px,y-.02,pz,hash3(px,pz,24)*6.28,1.1);for(let f=0;f<5;f++){const fa=f*1.26+rl();(KB?KB.fb:B).add(GEO.cone,m4(px+Math.cos(fa)*.22,y+.25,pz+Math.sin(fa)*.22,Math.cos(fa)*1.1,0,-Math.sin(fa)*1.1,.12,.6,.04),'#3fa032')}}
+      else if(k<.62){const fc=['#ff3a6a','#ffb020','#c84aff','#ff6a2a'][rl()*4|0],EE=KB?KB.fbe:E;if(KB){const ry=hash3(px,pz,25)*6.28;KB.put('jflower',px,y-.01,pz,ry,1);KB.put('jflower_tips',px,y-.01,pz,ry,1,null,null,fc)}(KB?KB.fb:B).add(GEO.cyl,m4(px,y+.2,pz,0,0,0,.025,.4,.025),'#2f7a24',0);for(let f=0;f<5;f++){const fa=f*1.26;EE.add(GEO.sph,m4(px+Math.cos(fa)*.12,y+.42,pz+Math.sin(fa)*.12,0,0,0,.08,.04,.08),fc,.03)}EE.add(GEO.sph,m4(px,y+.44,pz,0,0,0,.05),'#ffe066',0)}
+      else if(k<.75){KB&&KB.put('mound',px,y-.02,pz,hash3(px,pz,26)*6.28,1.1);(KB?KB.fb:B).add(GEO.sph,m4(px,y+.1,pz,0,0,0,.3,.14,.3),'#2a6a22');(KB?KB.fb:B).add(GEO.sph,m4(px+.1,y+.2,pz,0,0,0,.18,.12,.18),'#3f8a2c')}}}
+  if(i==6){const vx=I.cx-15,vz=I.cy-19;(KB?KB.fb:B).add(GEO.cone,m4(vx,2,vz,0,0,0,11,11,11),'#241c1e');(KB?KB.fb:B).add(GEO.cone,m4(vx,6.3,vz,0,1,0,4,2.6,4),'#2e2426');if(KB)glbSwap('ashland','volcano_c',grp,[],new T3.Vector3(vx,0,vz));E.add(GEO.cyl,m4(vx,7.5,vz,0,0,0,2,.3,2),'#ff5a1a');W.volc=[vx,7.8,vz];W.obs.push({x:vx,z:vz,r:9.2});
     for(let k=0;k<5;k++){const a=-1.2+k*.55,dx=Math.cos(a),dz=Math.sin(a);for(let s=0;s<6;s++){const t=s/6;E.add(GEO.box,m4(vx+dx*(1.8+t*8.4),7.2-t*7.6,vz+dz*(1.8+t*8.4),0,-a,.85,.95,.06,.4),s%2?'#ff7a20':'#ff5a12',0)}}
     for(let k=0;k<16;k++){const a=rr()*6.28,d=1.5+rr()*1.2,sx2=I.cx+Math.cos(a)*I.rx*d,sz2=I.cy+Math.sin(a)*I.ry*d,h=2.5+rr()*5,w=.6+rr()*.7;
-      B.add(GEO.crys,m4(sx2,h/2-1,sz2,(rr()-.5)*.2,rr()*3,(rr()-.5)*.2,w,h,w),'#14101a',.02);if(rr()<.6)E.add(GEO.box,m4(sx2,h*.25-1,sz2,0,rr()*3,0,w*.35,h*.45,w*1.02),'#ff6a1a',0);W.obs.push({x:sx2,z:sz2,r:w+.5})}
+      {const r1=(rr()-.5)*.2,r2=rr()*3,r3=(rr()-.5)*.2;if(KB)obsPut(sx2,-1.2,sz2,r2,w*4,h*1.1);(KB?KB.fb:B).add(GEO.crys,m4(sx2,h/2-1,sz2,r1,r2,r3,w,h,w),'#14101a',.02);if(rr()<.6){const r4=rr()*3;(KB?KB.fbe:E).add(GEO.box,m4(sx2,h*.25-1,sz2,0,r4,0,w*.35,h*.45,w*1.02),'#ff6a1a',0)}}W.obs.push({x:sx2,z:sz2,r:w+.5})}
     const rl=rng(93);for(let z=0;z<W.h;z++)for(let x=0;x<W.w;x++){if(W.get(x,z)!=GRASS||rl()>.03)continue;const y=finalH(W,x+.5,z+.5);
-      B.add(GEO.cyl,m4(x+.5,y-.02,z+.5,0,0,0,.62,.08,.62),'#1a1416');E.add(GEO.cyl,m4(x+.5,y+.03,z+.5,0,0,0,.5,.02,.5),'#ff5a12');W.lava.push([x+.5,y+.05,z+.5]);W.props.push({x:x+.5,z:z+.5,r:.45})}
+      KB&&KB.put('lavarim',x+.5,y-.05,z+.5,hash3(x,z,19)*6.28,1);(KB?KB.fb:B).add(GEO.cyl,m4(x+.5,y-.02,z+.5,0,0,0,.62,.08,.62),'#1a1416');E.add(GEO.cyl,m4(x+.5,y+.03,z+.5,0,0,0,.5,.02,.5),'#ff5a12');W.lava.push([x+.5,y+.05,z+.5]);W.props.push({x:x+.5,z:z+.5,r:.45})}
     for(let k=0;k<26;k++){const x=I.cx+(rl()-.5)*I.rx*1.5,z=I.cy+(rl()-.5)*I.ry*1.5;if(W.get(Math.floor(x),Math.floor(z))!=GRASS)continue;const y=finalH(W,x,z),a=rl()*6;
       if(rl()<.5)E.add(GEO.box,m4(x,y+.012,z,0,a,0,.7+rl(),.02,.06),'#ff4a10',0);else{B.add(GEO.dode,m4(x,y+.12,z,rl(),a,0,.25,.2,.25),'#1a1418');E.add(GEO.sph,m4(x,y+.26,z,0,0,0,.05),'#ff8a2a',0)}}}
   if(i==3){const rl=rng(91);for(let z=0;z<W.h;z++)for(let x=0;x<W.w;x++){if(W.get(x,z)!=GRASS||rl()>.035)continue;const y=finalH(W,x+.5,z+.5);
-      B.add(GEO.cyl,m4(x+.5,y-.02,z+.5,0,0,0,.62,.08,.62),'#1a1416');E.add(GEO.cyl,m4(x+.5,y+.03,z+.5,0,0,0,.5,.02,.5),'#ff5a12');W.lava.push([x+.5,y+.05,z+.5]);W.props.push({x:x+.5,z:z+.5,r:.45})}
+      KB&&KB.put('lavarim',x+.5,y-.05,z+.5,hash3(x,z,19)*6.28,1);(KB?KB.fb:B).add(GEO.cyl,m4(x+.5,y-.02,z+.5,0,0,0,.62,.08,.62),'#1a1416');E.add(GEO.cyl,m4(x+.5,y+.03,z+.5,0,0,0,.5,.02,.5),'#ff5a12');W.lava.push([x+.5,y+.05,z+.5]);W.props.push({x:x+.5,z:z+.5,r:.45})}
     for(let k=0;k<14;k++){const x=I.cx+(rl()-.5)*I.rx*1.4,z=I.cy+(rl()-.5)*I.ry*1.4;if(W.get(Math.floor(x),Math.floor(z))!=GRASS)continue;const y=finalH(W,x,z),a=rl()*6;
-      B.add(GEO.crys,m4d(x,y+.35,z,Math.sin(a)*.3,1,Math.cos(a)*.3,.16,.8,.16),'#1a1420',0);E.add(GEO.sph,m4(x+Math.sin(a)*.12,y+.75,z+Math.cos(a)*.12,0,0,0,.06),'#ff7a2a',0)}}
+      if(KB)obsPut(x,y-.05,z,a,.75,.85);(KB?KB.fb:B).add(GEO.crys,m4d(x,y+.35,z,Math.sin(a)*.3,1,Math.cos(a)*.3,.16,.8,.16),'#1a1420',0);E.add(GEO.sph,m4(x+Math.sin(a)*.12,y+.75,z+Math.cos(a)*.12,0,0,0,.06),'#ff7a2a',0)}}
   if(i==0){W.lanterns=new T3.Group();for(let k=0;k<16;k++){const a=k/16*6.283,l=new T3.Group();l.add(new T3.Mesh(new T3.CylinderGeometry(.16,.12,.32,10),new T3.MeshBasicMaterial({color:k%3?'#ffb060':'#ff7aa8'})));
       l.position.set(I.cx+Math.cos(a)*I.rx*1.45,1.2+Math.sin(k)*.4,I.cy+Math.sin(a)*I.ry*1.45);l.userData.p=k;W.lanterns.add(l)}grp.add(W.lanterns)}
   if(i==1){const rs=rng(55);for(let k=0;k<9;k++){const a=rs()*6.28,d=.9,x=I.cx+Math.cos(a)*I.rx*d,z=I.cy+Math.sin(a)*I.ry*d;if(W.get(Math.floor(x),Math.floor(z))!=SAND)continue;const y=finalH(W,x,z);
-      B.add(GEO.cone4,m4(x,y+.15,z,Math.PI/2,a,0,.45,.6,.2),'#ffc8b0');B.add(GEO.sph,m4(x,y+.15,z-.0,0,0,0,.14),'#ff9a80')}}
+      KB&&KB.put('starfish',x,y-.02,z,a,1.3);(KB?KB.fb:B).add(GEO.cone4,m4(x,y+.15,z,Math.PI/2,a,0,.45,.6,.2),'#ffc8b0');(KB?KB.fb:B).add(GEO.sph,m4(x,y+.15,z-.0,0,0,0,.14),'#ff9a80')}}
   if(i==2){const Ic=new Batch();for(let z=-14;z<W.h+14;z++)for(let x=-14;x<W.w+14;x++)if(W.get(x,z)==SHAL){const fr=hash3(x,z,2);Ic.add(GEO.floe,m4(x+.5+(fr-.5)*.25,.02+fr*.04,z+.5+(hash3(z,x,5)-.5)*.25,0,fr*6.28,0,.72+fr*.12,.08,.72+hash3(x,z,9)*.12),fr<.25?'#c4e2f8':fr<.6?'#dceefe':'#eef8ff',.03);if(((x*13+z*7)%11)==0)Ic.add(GEO.hemi,m4(x+.5,.07,z+.5,0,0,0,.3,.08,.22),'#ffffff',0)}
     const im=Ic.build(new T3.MeshPhongMaterial({vertexColors:true,transparent:true,opacity:.9,shininess:160,specular:0xffffff}),false,true);im.renderOrder=1;grp.add(im)}
   if(i==3){W.vents=[];const rv=rng(17);let tries=0;while(W.vents.length<6&&tries++<600){const x=Math.floor(rv()*W.w),z=Math.floor(rv()*W.h);if(W.get(x,z)!=GRASS)continue;
@@ -1447,7 +1447,7 @@ let OCCF=new Set();
 function fadeObj(o,on){o.traverse(m=>{if(m.userData.isOl){m.visible=!on;return}if(!m.isMesh)return;if(on){if(!m.userData.fm){m.userData.om=m.material;const f=m.material.clone();f.transparent=true;f.opacity=Math.min(f.opacity,.22);f.depthWrite=false;m.userData.fm=f}m.material=m.userData.fm}else if(m.userData.om)m.material=m.userData.om})}
 function occFade(dir,dist){RC.far=dist-.4;RC.camera=camera;RC.set(camTgt,dir);const now=new Set();for(const h of RC.intersectObjects(Wd.occ,true)){let o=h.object;while(o&&!Wd.occ.includes(o))o=o.parent;if(o)now.add(o)}
   for(const o of OCCF)if(!now.has(o))fadeObj(o,false);for(const o of now)if(!OCCF.has(o))fadeObj(o,true);OCCF=now}
-const BUILD='13.3';
+const BUILD='13.5';
 (async()=>{try{if(location.protocol=='file:')return;const t=await fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(r=>r.text()),m=t.match(/const BUILD='([^']+)'/);
   if(m&&m[1]!==BUILD){let n=0;try{n=+(sessionStorage.getItem('rf-reload-'+m[1])||0);sessionStorage.setItem('rf-reload-'+m[1],n+1)}catch(e){}if(n<1)location.replace(location.pathname+'?v='+m[1])}}catch(e){}})();
 const storyIsl=()=>{if(!S)return 0;let m=0;for(let i=1;i<ISL.length;i++){const k=QUESTS.findIndex(q=>q.type=='visit'&&q.isl==i);if(k<0||S.q>=k)m=i;else break}return m};
@@ -2597,18 +2597,18 @@ function upgradeIsland(W,grp){const i=W.i,I=ISL[i],B=new Batch(),E=new Batch();W
   /* ---------- VOLCANO: go hard ---------- */
   if(i==3){const vx=I.cx+14,vz=I.cy-20,top=12.6;
     const cone=mesh(UPG.jag(new T3.CylinderGeometry(3.4,15.5,16,40,6),.06,3),mat('#2a1c1c'));cone.position.set(vx,top-8,vz);grp.add(cone);addOutline(cone,.08);
-    const lip=mesh(UPG.jag(new T3.CylinderGeometry(3.9,3.4,1.2,40,1,true),.05,9),mat('#3a2626'));lip.position.set(vx,top+.4,vz);grp.add(lip);
+    const lip=mesh(UPG.jag(new T3.CylinderGeometry(3.9,3.4,1.2,40,1,true),.05,9),mat('#3a2626'));lip.position.set(vx,top+.4,vz);grp.add(lip);glbSwap('ashland','volcano',grp,[cone,lip],new T3.Vector3(vx,0,vz));
     E.add(GEO.cyl,m4(vx,top+.15,vz,0,0,0,3.3,.3,3.3),'#ff6a12');E.add(GEO.cyl,m4(vx,top+.3,vz,0,0,0,2.2,.2,2.2),'#ffc040');
     const R=rng(5);for(let k=0;k<7;k++){let a=k/7*6.283+R()*.4,px=vx+Math.cos(a)*3.3,py=top,pz=vz+Math.sin(a)*3.3;
       for(let s2=1;s2<=10;s2++){a+=(R()-.5)*.22;const rr=3.3+s2*1.2,nx=vx+Math.cos(a)*rr,nz=vz+Math.sin(a)*rr,ny=top-s2*1.33,mx=(px+nx)/2,my=(py+ny)/2,mz=(pz+nz)/2,L=Math.hypot(nx-px,ny-py,nz-pz);
         E.add(GEO.cyl,m4d(mx,my+.05,mz,nx-px,ny-py,nz-pz,.32-s2*.012,L+.15,.32-s2*.012),s2%3?'#ff5a10':'#ffa030');px=nx;py=ny;pz=nz}}
     W.volc=[vx,top+.3,vz];const vo=W.obs.find(o=>Math.hypot(o.x-vx,o.z-vz)<1);if(vo)vo.r=14.2;else W.obs.push({x:vx,z:vz,r:14.2});
-    W.steam=[];for(const sp of ringSpots(W,9,22,36,1.1,31)){const a=sp.R()*6,h=1.4+sp.R()*2.4;B.add(GEO.crys,m4d(sp.x,h*.45-.3,sp.z,Math.sin(a)*.25,1,Math.cos(a)*.25,.55,h,.55),'#120e16',0);E.add(GEO.crys,m4d(sp.x,h*.45-.25,sp.z,Math.sin(a)*.25,1,Math.cos(a)*.25,.18,h*.9,.18),'#ff6a1a',0);W.obs.push({x:sp.x,z:sp.z,r:1.1})}
+    W.steam=[];for(const sp of ringSpots(W,9,22,36,1.1,31)){const a=sp.R()*6,h=1.4+sp.R()*2.4;if(KB)obsPut(sp.x,-.5,sp.z,a,2.6,h*1.05);(KB?KB.fb:B).add(GEO.crys,m4d(sp.x,h*.45-.3,sp.z,Math.sin(a)*.25,1,Math.cos(a)*.25,.55,h,.55),'#120e16',0);(KB?KB.fbe:E).add(GEO.crys,m4d(sp.x,h*.45-.25,sp.z,Math.sin(a)*.25,1,Math.cos(a)*.25,.18,h*.9,.18),'#ff6a1a',0);W.obs.push({x:sp.x,z:sp.z,r:1.1})}
     for(const p of landSpots(W,10,77,2.2)){const L=.6+p.R()*1.2,a=p.R()*6.28;E.add(GEO.box,m4(p.x,p.y+.01,p.z,0,a,0,L,.02,.07),'#ff4a10');E.add(GEO.box,m4(p.x+Math.cos(a)*L*.3,p.y+.012,p.z-Math.sin(a)*L*.3,0,a+1.2,0,L*.5,.02,.05),'#ff7a20')}
     W.erupt=6+Math.random()*6}
   /* ---------- MUSHROOM HOLLOW: giant glowing mushrooms ---------- */
   if(i==4){W.bigShrooms=[];const cols=['#ff4fa3','#3affd8','#b06aff','#ffd23f'];
-    const make=(x,y,z,h,cr,c,inWater)=>{const g=new T3.Group();g.position.set(x,y,z);const st=mesh(new T3.CylinderGeometry(cr*.16,cr*.24,h,14),mat('#e6dcff'));st.position.y=h/2;g.add(st);addOutline(st,.05);
+    const make=(x,y,z,h,cr,c,inWater)=>{const g=new T3.Group();g.position.set(x,y,z);const st=mesh(new T3.CylinderGeometry(cr*.16,cr*.24,h,14),mat('#e6dcff'));st.position.y=h/2;g.add(st);addOutline(st,.05);shroomStem(g,st,h,cr);
       const capM=new T3.MeshToonMaterial({color:c,emissive:c,emissiveIntensity:.55,gradientMap:TOONG}),cap=mesh(new T3.SphereGeometry(cr,28,12,0,Math.PI*2,0,Math.PI/2),capM);cap.scale.y=.55;cap.position.y=h-.05;g.add(cap);addOutline(cap,.07);
       const gill=new T3.Mesh(new T3.CircleGeometry(cr*.97,28),new T3.MeshBasicMaterial({color:mix(c,'#ffffff',.35),side:T3.DoubleSide}));gill.rotation.x=Math.PI/2;gill.position.y=h-.06;g.add(gill);
       const R=rng(Math.round(x*7+z*3));for(let k=0;k<7;k++){const a=R()*6.28,e=.25+R()*.9,sp=new T3.Mesh(GEO.sph,bmat('#fff4ff'));const rr=cr*Math.cos(e)*.98;sp.position.set(Math.cos(a)*rr,h+Math.sin(e)*cr*.55-.02,Math.sin(a)*rr);sp.scale.setScalar(cr*.09);g.add(sp)}
@@ -2619,14 +2619,14 @@ function upgradeIsland(W,grp){const i=W.i,I=ISL[i],B=new Batch(),E=new Batch();W
     for(const p of landSpots(W,26,57,1.2))E.add(GEO.sph,m4(p.x,p.y+.02,p.z,0,0,0,.35+p.R()*.4,.03,.35+p.R()*.4),p.R()<.5?'#1e6a66':'#5a2a6a')}
   /* ---------- NEON REEF: giant glowing corals in the shallows ---------- */
   if(i==1){const hue=[['#ff4f8a','#ffd0e0'],['#ff9a2a','#fff0a0'],['#a060ff','#f0d8ff'],['#20e0c0','#d8fff8']];
-    for(const sp of ringSpots(W,10,17,34,1.4,61)){const c=hue[sp.R()*4|0],H=1.8+sp.R()*2.4;B.add(GEO.trunk,m4(sp.x,H*.35-.6,sp.z,0,0,0,.35,H*.7+.6,.35),c[0]);
+    for(const sp of ringSpots(W,10,17,34,1.4,61)){const c=hue[sp.R()*4|0],H=1.8+sp.R()*2.4;if(KB){const sc=1.2+H*.6,ry=hash3(sp.x,sp.z,13)*6.28,n=hash3(sp.z,sp.x,13)<.5?'coral_a':'coral_b';KB.put(n,sp.x,-.6,sp.z,ry,sc,null,null,c[0]);KB.put(n+'_tips',sp.x,-.6,sp.z,ry,sc,null,null,c[1])}(KB?KB.fb:B).add(GEO.trunk,m4(sp.x,H*.35-.6,sp.z,0,0,0,.35,H*.7+.6,.35),c[0]);
       for(let k=0;k<6;k++){const a=k*1.05+sp.R(),tilt=.35+sp.R()*.45,L=1.2+sp.R()*1.6,dx=Math.sin(a)*Math.sin(tilt),dy=Math.cos(tilt),dz=Math.cos(a)*Math.sin(tilt),by=H*.55+k*.18;
-        B.add(GEO.cyl,m4d(sp.x+dx*L*.5,by+dy*L*.5,sp.z+dz*L*.5,dx,dy,dz,.15,L,.15),c[0]);E.add(GEO.sph,m4(sp.x+dx*L,by+dy*L,sp.z+dz*L,0,0,0,.24),c[1])}W.obs.push({x:sp.x,z:sp.z,r:1.4})}
-    for(const sp of ringSpots(W,4,16,30,1.2,67)){B.add(GEO.hemi,m4(sp.x,-.15,sp.z,.25,sp.R()*3,0,1.1,.5,.9),'#f4d8e8');B.add(GEO.hemi,m4(sp.x,.05,sp.z-.1,-.9,0,0,1.05,.45,.85),'#ffc8dc');E.add(GEO.sph,m4(sp.x,.15,sp.z,0,0,0,.28),'#fffaf0');W.obs.push({x:sp.x,z:sp.z,r:1.2})}}
+        (KB?KB.fb:B).add(GEO.cyl,m4d(sp.x+dx*L*.5,by+dy*L*.5,sp.z+dz*L*.5,dx,dy,dz,.15,L,.15),c[0]);(KB?KB.fbe:E).add(GEO.sph,m4(sp.x+dx*L,by+dy*L,sp.z+dz*L,0,0,0,.24),c[1])}W.obs.push({x:sp.x,z:sp.z,r:1.4})}
+    for(const sp of ringSpots(W,4,16,30,1.2,67)){{const ry=sp.R()*3;KB&&KB.put('clam',sp.x,.02,sp.z,ry,1.05);(KB?KB.fb:B).add(GEO.hemi,m4(sp.x,-.15,sp.z,.25,ry,0,1.1,.5,.9),'#f4d8e8');(KB?KB.fb:B).add(GEO.hemi,m4(sp.x,.05,sp.z-.1,-.9,0,0,1.05,.45,.85),'#ffc8dc')}E.add(GEO.sph,m4(sp.x,.15,sp.z,0,0,0,.28),'#fffaf0');W.obs.push({x:sp.x,z:sp.z,r:1.2})}}
   /* ---------- CRYSTAL PEAKS: towering crystal spires ---------- */
-  if(i==2){const Cr=new Batch();for(const sp of ringSpots(W,7,22,38,2,71)){const n=3+(sp.R()*3|0);for(let k=0;k<n;k++){const a=sp.R()*6.28,t=k?.3+sp.R()*.35:.06,dx=Math.sin(a)*Math.sin(t),dy=Math.cos(t),dz=Math.cos(a)*Math.sin(t),L=(k?4+sp.R()*4:9+sp.R()*6),w=k?.9:1.5;
-      Cr.add(GEO.crys,m4d(sp.x+dx*L*.45,dy*L*.45-1,sp.z+dz*L*.45,dx,dy,dz,w,L,w),k%2?'#9ad8ff':'#c8b0ff',0);E.add(GEO.crys,m4d(sp.x+dx*L*.43,dy*L*.43-1,sp.z+dz*L*.43,dx,dy,dz,w*.35,L*.85,w*.35),'#e8f8ff',0)}
-      W.obs.push({x:sp.x,z:sp.z,r:2.2})}const cm=Cr.build(VCC,true,false);cm.renderOrder=2;grp.add(cm)}
+  if(i==2){const Cr=new Batch();for(const sp of ringSpots(W,7,22,38,2,71)){const n=3+(sp.R()*3|0);if(KB){const sc=4.6+hash3(sp.x,sp.z,15)*2.4,ry=hash3(sp.z,sp.x,15)*6.28,nm=hash3(sp.x,sp.z,16)<.5?'crys_a':'crys_b',cc=hash3(sp.z,sp.x,16)<.5?['#9ad8ff','#e8f8ff']:['#c8b0ff','#f0e8ff'];KB.put(nm,sp.x,-1.4,sp.z,ry,sc,null,null,cc[0]);KB.put(nm+'_core',sp.x,-1.4,sp.z,ry,sc,null,null,cc[1]);KB.put(nm+'_base',sp.x,-1.4,sp.z,ry,sc)}for(let k=0;k<n;k++){const a=sp.R()*6.28,t=k?.3+sp.R()*.35:.06,dx=Math.sin(a)*Math.sin(t),dy=Math.cos(t),dz=Math.cos(a)*Math.sin(t),L=(k?4+sp.R()*4:9+sp.R()*6),w=k?.9:1.5;
+      (KB?KB.fbc:Cr).add(GEO.crys,m4d(sp.x+dx*L*.45,dy*L*.45-1,sp.z+dz*L*.45,dx,dy,dz,w,L,w),k%2?'#9ad8ff':'#c8b0ff',0);(KB?KB.fbe:E).add(GEO.crys,m4d(sp.x+dx*L*.43,dy*L*.43-1,sp.z+dz*L*.43,dx,dy,dz,w*.35,L*.85,w*.35),'#e8f8ff',0)}
+      W.obs.push({x:sp.x,z:sp.z,r:2.2})}if(Cr.p.length){const cm=Cr.build(VCC,true,false);cm.renderOrder=2;grp.add(cm)}}
   /* ---------- BLOSSOM COVE: an ancient giant blossom tree out on the water ---------- */
   if(i==0){const sp=ringSpots(W,1,24,32,4,81)[0];if(sp){B.add(GEO.ico,m4(sp.x,-.4,sp.z,0,0,0,4.2,1.4,3.8),'#6a8a4a');B.add(GEO.hemi,m4(sp.x,.6,sp.z,0,0,0,3.8,.5,3.4),'#7cc04a');
       const BT=new Batch();BT.add(GEO.trunk,m4(sp.x,3.4,sp.z,0,.4,.05,.9,6,.9),'#5a3a2a');for(let k=0;k<4;k++){const a=k*1.57+.3;BT.add(GEO.trunk,m4d(sp.x+Math.cos(a)*1.3,5.6,sp.z+Math.sin(a)*1.3,Math.cos(a),1.1,Math.sin(a),.35,3.4,.35),'#5a3a2a')}
@@ -3149,33 +3149,87 @@ function cotSwap(g,N){glbUse('cottage',src=>{
   const m=src.clone(true),tint={Walls:N.wall,Roof:N.roof};
   m.traverse(o=>{if(o.isMesh){const mt=o.material.clone();const t=tint[mt.name];if(t)mt.color.set(lt(t,mt.name=='Walls'?.25:.1));o.material=mt}});
   g.add(m);for(const c of g.children)if(c.userData.sign)c.position.z=1.37})}
+/* Neon Reef and Verdant Tangle stilt bungalows: keep the sign, lights, torch flames and glowing window glass, replace the rest */
+function bungSwap(g){glbLoad('bungalow','assets/bungalow.glb');glbUse('bungalow',src=>{for(const c of[...g.children])if(!c.userData.keep&&!(c.isMesh&&c.material&&c.material.isMeshBasicMaterial))g.remove(c);
+  g.add(src.clone(true));for(const c of g.children)if(c.userData.sign)c.position.set(0,2.3,1.9)})}
+/* Crystal Peaks A-frame: keep the sign, glowing gable window and lit side windows; the plank roof takes the villager's roof color */
+function aSwap(g,N){glbLoad('aframe','assets/aframe.glb');glbUse('aframe',src=>{for(const c of[...g.children])if(!c.userData.keep&&!(c.isMesh&&c.material&&(c.material.isMeshBasicMaterial||c.material.shininess===120)))g.remove(c);
+  const m=src.clone(true);m.traverse(o=>{if(o.isMesh&&o.material.name=='Roof'){o.material=o.material.clone();o.material.color.set(lt(N.roof||'#5a2a2a',.12))}});g.add(m)})}
+/* Shroomlight Hollow mushroom house: keep the glowing cap, gills, spots and windows; the walls, base, door and little mushrooms come from Blender */
+function mSwap(g){glbLoad('shroom','assets/shroom_kit.glb');glbUse('shroom',src=>{let f=null;src.traverse(o=>{if(o.isMesh&&o.name=='shroomhouse')f=o});if(!f)return;
+  for(const c of[...g.children])if(!c.userData.keep&&!c.isSprite&&!(c.isMesh&&c.material&&(c.material.isMeshBasicMaterial||c.material.isMeshToonMaterial)))g.remove(c);
+  const m=new T3.Mesh(f.geometry,f.material);m.castShadow=m.receiveShadow=true;g.add(m)})}
+/* Inferno Atoll and Cinder Sea stone forge: keep the sign, fire glow, ember buckets and glow sprites; re-add the hot chimney rim */
+function fSwap(g){glbLoad('ashland','assets/ash_land.glb');glbUse('ashland',src=>{let f=null;src.traverse(o=>{if(o.isMesh&&o.name=='forge')f=o});if(!f)return;
+  for(const c of[...g.children])if(!c.userData.keep&&!c.isSprite&&!(c.isMesh&&c.material&&c.material.isMeshBasicMaterial))g.remove(c);
+  const m=new T3.Mesh(f.geometry,f.material);m.castShadow=m.receiveShadow=true;g.add(m);
+  const rim=new T3.Mesh(new T3.CylinderGeometry(.31,.31,.06,14),bmat('#ff5a12'));rim.position.set(1.15,4.2,-.75);g.add(rim)})}
 const lt=(c,k)=>{const x=new T3.Color(c);return x.lerp(new T3.Color(1,1,1),k)};
 glbLoad('cottage','assets/cottage.glb');
 
 /* ===== BLENDER KIT PROPS: the island builder records where trees, rocks, bushes, barrels, docks, grass and flowers go.
    Each kit piece is then drawn once as an instanced mesh with its baked Blender textures. Until the kit file arrives,
    the old shapes stand in, and they are swapped out in place the moment it loads. ===== */
-const KITS={0:{glb:'cove',url:'assets/cove_kit.glb'}};
+const KITS={0:{glb:'cove',url:'assets/cove_kit.glb'},1:{glb:'reef',url:'assets/reef_kit.glb',base:'cove'},2:{glb:'frost',url:'assets/frost_kit.glb',base:'cove'},3:{glb:'ash',url:'assets/ash_kit.glb',base:'cove'},4:{glb:'shroom',url:'assets/shroom_kit.glb',base:'cove'},5:{glb:'jungle',url:'assets/jungle_kit.glb',base:'cove'},6:{glb:'ash',url:'assets/ash_kit.glb',base:'cove'}};
+// pieces drawn double-sided (thin blades and fronds) and the glowing coral tips (unlit, tinted per instance)
+const KDS=/^(tuft|palm_)/,KGLOW=/_(tips|core|dots)$/,KCAP=/_cap$/,KGLASS=/^crys_[ab]$/,KOBS=/^obs_[ab]$/;let CRYSM=null,OBSM=null;
 let KB=null;
 const _kq=new T3.Quaternion(),_ke=new T3.Euler(),_kv=new T3.Vector3(),_ks=new T3.Vector3(),_kc=new T3.Color();
-for(const k in KITS)glbLoad(KITS[k].glb,KITS[k].url);
-function kitStart(W){const k=KITS[W.i];KB=k?{k,fb:new Batch(),fbs:new Batch(),fbm:[],list:{},
+glbLoad('cove',KITS[0].url); // other islands' kits load when you first sail there
+function kitStart(W){const k=KITS[W.i];if(k){glbLoad(k.glb,k.url);if(k.base)glbLoad(k.base,KITS[0].url)}KB=k?{k,fb:new Batch(),fbs:new Batch(),fbe:new Batch(),fbc:new Batch(),fbm:[],list:{},
   put(n,x,y,z,ry,sx,sy,sz,col){const m=new T3.Matrix4().compose(_kv.set(x,y,z),_kq.setFromEuler(_ke.set(0,ry||0,0)),_ks.set(sx,sy==null?sx:sy,sz==null?sx:sz));(this.list[n]||(this.list[n]=[])).push([m,col]);return true}}:null}
-function kitInst(src,list,grp){const nodes={};src.traverse(o=>{if(o.isMesh&&!nodes[o.name])nodes[o.name]=o});const out=[];
+function kitInst(src,list,grp,base){const nodes={};src.traverse(o=>{if(o.isMesh&&!nodes[o.name])nodes[o.name]=o});if(base)base.traverse(o=>{if(o.isMesh&&!nodes[o.name])nodes[o.name]=o});const out=[];
   for(const n in list){const o=nodes[n];if(!o){console.warn('kit piece missing',n);continue}const L=list[n];let mt=o.material;
-    if(n=='tuft'){mt=mt.clone();mt.side=T3.DoubleSide}
-    const im=new T3.InstancedMesh(o.geometry,mt,L.length),hasC=L.some(a=>a[1]);
+    if(KGLASS.test(n))mt=CRYSM||(CRYSM=new T3.MeshPhongMaterial({color:'#ffffff',transparent:true,opacity:.74,shininess:160,specular:0xffffff,emissive:'#1a3a5a',flatShading:true}));
+    else if(KOBS.test(n))mt=OBSM||(OBSM=new T3.MeshPhongMaterial({color:'#1a1420',shininess:120,specular:0x6a5a7a,flatShading:true}));
+    else if(KGLOW.test(n))mt=new T3.MeshBasicMaterial({color:'#ffffff'});
+    else if(KCAP.test(n))mt=new T3.MeshBasicMaterial({color:'#ffffff',map:o.material.map});else if(KDS.test(n)){mt=mt.clone();mt.side=T3.DoubleSide}
+    const hasC=L.some(a=>a[1]);if(hasC&&mt===o.material)mt=mt.clone(); // a tinted piece needs its own shader variant
+    const im=new T3.InstancedMesh(o.geometry,mt,L.length);
     L.forEach(([m,c],i)=>{im.setMatrixAt(i,m);if(hasC)im.setColorAt(i,_kc.set(c||'#ffffff'))});
     im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;
-    im.castShadow=!/tuft|flower/.test(n);im.receiveShadow=true;im.frustumCulled=false;im.userData.noOl=1;im.name='kit_'+n;grp.add(im);out.push(im)}
+    im.castShadow=!/tuft|flower|_tips|_core|_dots/.test(n);if(KGLASS.test(n))im.renderOrder=2;im.receiveShadow=true;im.frustumCulled=false;im.userData.noOl=1;im.name='kit_'+n;grp.add(im);out.push(im)}
   return out}
-function kitFinish(W,grp){const K=KB;KB=null;if(!K)return;const e=GLB[K.k.glb],ready=e&&e.scene;W.kitList=K.list;
-  const fb=[];if(!ready){if(K.fb.p.length)fb.push(K.fb.build(VCM,true,true));if(K.fbs.p.length)fb.push(K.fbs.build(VCM,false,true));for(const m of fb)grp.add(m);for(const m of K.fbm)grp.add(m);fb.push(...K.fbm)}
-  glbUse(K.k.glb,src=>{for(const m of fb){grp.remove(m);m.geometry&&m.geometry.dispose()}W.kitMeshes=kitInst(src,K.list,grp)})}
+function kitFinish(W,grp){const K=KB;KB=null;if(!K)return;const e=GLB[K.k.glb],eb=K.k.base?GLB[K.k.base]:null,ready=e&&e.scene&&(!eb||eb.scene);W.kitList=K.list;
+  const fb=[];if(!ready){if(K.fb.p.length)fb.push(K.fb.build(VCM,true,true));if(K.fbs.p.length)fb.push(K.fbs.build(VCM,false,true));if(K.fbe.p.length)fb.push(K.fbe.build(VCB,false,false));if(K.fbc.p.length){const cm=K.fbc.build(VCC,true,false);cm.renderOrder=2;fb.push(cm)}for(const m of fb)grp.add(m);for(const m of K.fbm)grp.add(m);fb.push(...K.fbm)}
+  const go=(src,base)=>{for(const m of fb){grp.remove(m);m.geometry&&m.geometry.dispose()}W.kitMeshes=kitInst(src,K.list,grp,base)};
+  if(K.k.base)glbUse(K.k.base,base=>glbUse(K.k.glb,src=>go(src,base)));else glbUse(K.k.glb,src=>go(src,null))}
 {const _bi=buildIsland3D;buildIsland3D=function(W){kitStart(W);let g;try{g=_bi(W)}catch(err){KB=null;throw err}kitFinish(W,g);return g}}
 /* cherry trees: three Blender variants, picked by position so co-op players see the same tree */
 {const _bl=TREEF.blossom;TREEF.blossom=function(B,E,x,y,z,s,r,rnd,Cr,Bs){if(!KB)return _bl.apply(this,arguments);
   KB.put(['tree_a','tree_b','tree_c'][Math.abs(Math.floor(x*7.3+z*3.1))%3],x,y-.03,z,r,s);return _bl(KB.fb,E,x,y,z,s,r,rnd,Cr,Bs)}}
+/* Neon Reef: Blender palms; branching corals tinted with the same colors the island picked (body + glowing tips) */
+const REEFHUE=[['#ff6f91','#ffb0c4'],['#ff9a3a','#ffd08a'],['#b06aff','#e0b8ff'],['#2fd0b0','#a8fff0']];
+{const _pl=TREEF.palm;TREEF.palm=function(B,E,x,y,z,s,r,rnd){if(!KB||KB.k.glb!='reef')return _pl.apply(this,arguments);
+  KB.put(hash3(x,z,11)<.5?'palm_a':'palm_b',x,y-.03,z,r,s);return _pl(KB.fb,E,x,y,z,s,r,rnd)}}
+{const _co=TREEF.coral;TREEF.coral=function(B,E,x,y,z,s,r,rnd,Cr,Bs){if(!KB||KB.k.glb!='reef')return _co.apply(this,arguments);
+  const rec=[],rr=()=>{const v=rnd();rec.push(v);return v};_co(KB.fb,KB.fbe,x,y,z,s,r,rr,Cr,Bs);const isPalm=rec[0]<.4;
+  if(!isPalm){const h=REEFHUE[rec[1]*4|0],n=hash3(x,z,12)<.5?'coral_a':'coral_b';KB.put(n,x,y-.03,z,r,s,null,null,h[0]);KB.put(n+'_tips',x,y-.03,z,r,s,null,null,h[1])}}}
+/* Crystal Peaks: Blender crystal clusters (glassy shell tinted like the island picked, glowing core, snowy rock base) */
+{const _cr=TREEF.crystal;TREEF.crystal=function(B,E,x,y,z,s,r,rnd,Cr,Bs){if(!KB||KB.k.glb!='frost')return _cr.apply(this,arguments);
+  const rec=[],rr=()=>{const v=rnd();rec.push(v);return v};_cr(KB.fb,KB.fbe,x,y,z,s,r,rr,KB.fbc,Bs);const c=rec[0]<.5?['#8ae8ff','#d8f8ff']:['#c8a8ff','#efe0ff'],n=hash3(x,z,14)<.5?'crys_a':'crys_b';
+  KB.put(n,x,y-.02,z,r,s,null,null,c[0]);KB.put(n+'_core',x,y-.02,z,r,s,null,null,c[1]);KB.put(n+'_base',x,y-.02,z,r,s)}}
+/* Inferno Atoll and Cinder Sea: charred Blender trees (the game keeps the ember at the top) */
+{const _dd=TREEF.dead;TREEF.dead=function(B,E,x,y,z,s,r,rnd){if(!KB||KB.k.glb!='ash')return _dd.apply(this,arguments);
+  KB.put(hash3(x,z,17)<.5?'dead_a':'dead_b',x,y-.03,z,r,s);return _dd(KB.fb,E,x,y,z,s,r,rnd)}}
+const obsPut=(x,y,z,ry,sc,sy)=>{const n=hash3(x,z,18)<.5?'obs_a':'obs_b';KB.put(n,x,y,z,ry,sc,sy,sc);KB.put(n+'_core',x,y,z,ry,sc,sy,sc,'#ff6a1a')};
+/* landmark swap from any Blender GLB by mesh name */
+const GLBURL={ashland:'assets/ash_land.glb'};
+function glbSwap(glb,name,parent,hide,pos,scl){if(GLBURL[glb])glbLoad(glb,GLBURL[glb]);glbUse(glb,src=>{let o=null;src.traverse(x=>{if(x.isMesh&&x.name==name)o=x});if(!o)return;
+  const m=new T3.Mesh(o.geometry,o.material);m.castShadow=m.receiveShadow=true;m.position.copy(pos);if(scl)m.scale.copy(scl);m.userData.noOl=1;m.name='land_'+name;parent.add(m);for(const h of hide)if(h){h.visible=false;if(h.userData.ol)h.userData.ol.visible=false}})}
+/* Shroomlight Hollow: Blender mushroom trees (fibrous stem, glowing tinted cap, white spots) */
+{const _sh=TREEF.shroom;TREEF.shroom=function(B,E,x,y,z,s,r,rnd){if(!KB||KB.k.glb!='shroom')return _sh.apply(this,arguments);
+  const rec=[],rr=()=>{const v=rnd();rec.push(v);return v};_sh(KB.fb,KB.fbe,x,y,z,s,r,rr);const c=rec[0]<.5?'#ff4fa3':'#3affd0',n=hash3(x,z,20)<.5?'shroom_a':'shroom_b';
+  KB.put(n,x,y-.03,z,r,s);KB.put(n+'_cap',x,y-.03,z,r,s,null,null,c);KB.put(n+'_dots',x,y-.03,z,r,s)}}
+/* the giant breathing mushrooms keep their animated caps; their plain stems become the Blender stem */
+let STEMM=null;function shroomStem(g,st,h,cr){glbLoad('shroom',KITS[4].url);glbUse('shroom',src=>{let o=null;src.traverse(x=>{if(x.isMesh&&x.name=='shroom_a')o=x});if(!o)return;
+  const m=new T3.Mesh(o.geometry,STEMM||(STEMM=Object.assign(o.material.clone(),{emissive:new T3.Color('#2a2448')})));m.scale.set(cr*1.35,h/1.02,cr*1.35);m.castShadow=m.receiveShadow=true;g.add(m);st.visible=false;if(st.userData.ol)st.userData.ol.visible=false})}
+/* Verdant Tangle: Blender jungle trees, scaled to the height the island rolled */
+{const _jg=TREEF.jungle;TREEF.jungle=function(B,E,x,y,z,s,r,rnd,Cr,Bs){if(!KB||KB.k.glb!='jungle')return _jg.apply(this,arguments);
+  const rec=[],rr=()=>{const v=rnd();rec.push(v);return v};_jg(KB.fb,KB.fbe,x,y,z,s,r,rr,Cr,Bs);const h=2.4+rec[0]*1.2;KB.put(hash3(x,z,21)<.6?'jungle_a':'jungle_b',x,y-.03,z,r,s,s*h/3,s)}}
+/* Cinder Sea: basalt column clusters with glowing seams */
+{const _bz=TREEF.basalt;TREEF.basalt=function(B,E,x,y,z,s,r,rnd,Cr,Bs){if(!KB||KB.k.glb!='ash')return _bz.apply(this,arguments);
+  _bz(KB.fb,KB.fbe,x,y,z,s,r,rnd,Cr,Bs);const n=hash3(x,z,22)<.5?'basalt_a':'basalt_b';KB.put(n,x,y-.02,z,r,s);KB.put(n+'_tips',x,y-.02,z,r,s,null,null,'#ff6a1a')}}
 const kitRock=(x,z)=>['rock_a','rock_b','rock_c'][Math.floor(hash3(x,z,2)*3)%3];
 /* ground: Blender-made tileable detail (R grass, G sand, B path, A broad variation), blended by terrain type with surface bump */
 const GTEX=new T3.TextureLoader().load('assets/ground_det.png');GTEX.wrapS=GTEX.wrapT=T3.RepeatWrapping;GTEX.anisotropy=4;
@@ -3235,6 +3289,46 @@ glbUse('folk',src=>{const geo={};let mt=null,wuv=[.5,.5];
   // villagers already standing on the island were built before this arrived: rebuild them in place
   try{if(Wd&&Wd.npcs)for(const n of Wd.npcs){const o=n.ch;if(!o||!o.root.parent)continue;const ch=makeChar(Object.assign({},NPC[n.id].look,MODERN[n.id]));
     ch.root.position.copy(o.root.position);ch.root.rotation.copy(o.root.rotation);ch.root.scale.copy(o.root.scale);o.root.parent.add(ch.root);o.root.parent.remove(o.root);n.ch=ch}}catch(e){console.warn('folk rebuild',e)}});
+/* first person: the rod only comes out near water, on a boat or while fishing; it lowers out of the way for villagers and conversations */
+const RODV={out:0,t:0,near:false};
+function rodWanted(){if(!started||CUT)return false;if(fishing()||G.ph=='show'||BM.on)return true;if(D||M)return false;
+  const t=target();if(t&&t.k=='npc')return false;if(t&&(t.k=='water'||t.k=='ice'||t.k=='sea'||t.k=='shore'))return true;
+  RODV.t-=1/60;if(RODV.t<=0){RODV.t=.2;RODV.near=false;if(Wd)for(let a=0;a<8&&!RODV.near;a++){const dx=Math.cos(a*.785),dz=Math.sin(a*.785);for(let r=1;r<=3.5;r+=.8)if(fishable(Wd.get(Math.floor(P.x+dx*r),Math.floor(P.z+dz*r)))){RODV.near=true;break}}}
+  return RODV.near}
+{const _vt=vmTick;vmTick=function(dt){_vt(dt);if(!VM.g.visible)return;const want=rodWanted()?1:0;RODV.out+=(want-RODV.out)*(1-Math.exp(-dt*(want?7:5)));
+  const k=1-RODV.out,e=k*k*(3-2*k);VM.g.position.y-=e*.6;VM.g.position.x+=e*.12;VM.g.rotation.x=-e*.9;if(RODV.out<.02)VM.g.visible=false}}
+/* boats from Blender: every tier swapped in place, glowing trim drawn unlit */
+glbLoad('boats','assets/boats.glb');
+{const _mb=makeBoat,GLOWC={5:'#ffe08a',6:'#ff7a1a'};makeBoat=function(t){const g=_mb(t);
+  glbUse('boats',src=>{const M={};src.traverse(o=>{if(o.isMesh)M[o.name]=o});const b=M['boat'+t];if(!b)return;
+    for(const c of g.children)if(c.isMesh)c.visible=false;
+    const m=new T3.Mesh(b.geometry,b.material);m.castShadow=m.receiveShadow=true;m.userData.noOl=1;m.name='boatkit_'+t;g.add(m);
+    const gl=M['boat'+t+'_glow'];if(gl){const gm=new T3.Mesh(gl.geometry,new T3.MeshBasicMaterial({color:GLOWC[t]||'#ffd080'}));gm.userData.noOl=1;g.add(gm)}});
+  return g}}
+/* story set pieces from Blender: the Ark's structural stages, Vex's yacht, the jungle temple, the lava caldera.
+   Everything that animates or glows with the story (compass, star engine, sails, egg, rune door, vines, lava pool) stays as it was. */
+glbLoad('story','assets/story_kit.glb');
+function storyMesh(src,n,clone){let o=null;src.traverse(x=>{if(x.isMesh&&x.name==n)o=x});if(!o)return null;const m=new T3.Mesh(o.geometry,clone?o.material.clone():o.material);m.castShadow=m.receiveShadow=true;m.userData.noOl=1;m.name='story_'+n;return m}
+{const _ba=buildArk;buildArk=function(W,grp){_ba(W,grp);const A=W.ark;if(!A)return;
+  glbUse('story',src=>{for(const k of['cradle','keel','ribs','planks','mast']){const p=A.parts[k];if(!p)continue;const m=storyMesh(src,'ark_'+k);if(!m)continue;
+    p.traverse(o=>{if(o.isMesh)o.visible=false});p.add(m)}})}}
+{const _my=makeYacht;makeYacht=function(){const g=_my();glbUse('story',src=>{const m=storyMesh(src,'yacht');if(!m)return;g.children[0].visible=false;g.add(m)});return g}}
+{const _bt=buildTemple;buildTemple=function(W,grp){_bt(W,grp);const T=W.temple;if(!T)return;glbUse('story',src=>{const m=storyMesh(src,'temple',true);if(!m)return;T.g.children[0].visible=false;T.g.add(m)})}}
+{const _bc=buildCaldera;buildCaldera=function(W,grp){_bc(W,grp);const C=W.cald;if(!C)return;glbUse('story',src=>{const m=storyMesh(src,'caldera');if(!m)return;C.g.children[0].visible=false;C.g.add(m);
+  const gl=storyMesh(src,'caldera_glow');if(gl){gl.material=new T3.MeshBasicMaterial({color:'#ff6a1a'});gl.castShadow=false;C.g.add(gl)}})}}
+/* ---- the Star Whale: Blender body and tail; keeps the game's eyes, sparkles and halo ---- */
+glbLoad('whale','assets/whale.glb');let WHALEM=null;
+function whaleMat(src){if(WHALEM)return WHALEM;let mp=null;src.traverse(o=>{if(o.isMesh&&!mp)mp=o.material.map});
+  return WHALEM=new T3.MeshLambertMaterial({map:mp,emissiveMap:mp,emissive:'#ffffff',emissiveIntensity:.6,fog:false})}
+{const _mw=makeWhale;makeWhale=function(sc,glow){const g=_mw(sc,glow),tail=g.userData.tail;
+  glbUse('whale',src=>{const mat=whaleMat(src),get=n=>{let o=null;src.traverse(x=>{if(x.isMesh&&x.name==n)o=x});return o};
+    const b=get('whale'),t=get('whale_tail');if(!b||!t)return;
+    const hideL=p=>{for(const c of p.children)if(c.isMesh&&c.material&&c.material.isMeshLambertMaterial)c.visible=false};hideL(g);hideL(tail);
+    const bm=new T3.Mesh(b.geometry,mat),tm=new T3.Mesh(t.geometry,mat);bm.userData.noOl=tm.userData.noOl=1;g.add(bm);tail.add(tm);
+    // sit the eyes on the new hull: cast in from the side at eye height
+    const rc=new T3.Raycaster(),hit=[];for(const c of g.children)if(c.isMesh&&c.material&&c.material.isMeshBasicMaterial&&c.geometry.parameters&&c.geometry.parameters.radius<.2){
+      const sx=Math.sign(c.position.x)||1;hit.length=0;rc.set(V3(sx*3,.1,2.55),V3(-sx,0,0));rc.intersectObject(bm,false,hit);if(hit[0]){c.position.copy(hit[0].point);c.position.x+=sx*.02}}})
+  return g}}
 
 /* ================= STORY ENGINE: quest types for the Starfall Ark story ================= */
 const storyItems=()=>{const out=[];for(const q of QUESTS.slice(0,S.q)){const r=q.rw||{};if(r.item)out.push(r.item);if(r.items)out.push(...r.items);for(const u of q.use||[]){const i=out.lastIndexOf(u);if(i>=0)out.splice(i,1)}}return[...new Set(out)]};
