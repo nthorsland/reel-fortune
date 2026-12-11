@@ -215,6 +215,16 @@ Full story test (`st13.js`) on build 14.0, Dec 8: reached final quest, all 11 Ar
 
 Tests used: `test/probe.js` (generic scripted shots), `npcshot.js`, `folkdump.js` / `looksdump.js`.
 
+## itch.io release (Dec 11)
+
+- Page: https://nthorsland.itch.io/reel-fortune (project id 5581807, edit at https://itch.io/game/edit/5581807). Account `nthorsland`, signed in with GitHub by Nate.
+- Ships the remaster (Nate picked 14.0 over live 12.5). Kind HTML, In development, "$0 or donate" ($2 suggested), genre Adventure, 8 tags, AI disclosure yes (graphics, sound, text, code), embed 1280x720, fullscreen button, mobile friendly, landscape.
+- Build: `python3 tools/itch/build_itch.py [out_dir]` turns `preview.html` into `reel-fortune-itch/` plus `reel-fortune-itch-<build>.zip`: dev mode forced off, save slot `reel-fortune-itch-v1`, three.js r128, GLTFLoader and the Pixelify/Nunito fonts bundled (no CDN except PeerJS for co-op), GitHub Pages auto-reload check skipped, CREDITS.txt added.
+- Store kit on branch `claude/project-thread-5aghjt` in `store/itch/`: cover.png (1260x1000), six 1280x720 screenshots, store-page.md, the 14.0 zip. Screenshots were taken with a copy of the itch build with DEV=true (dev button hidden).
+- License check: all models, textures, music and sounds are original (Blender scripts, procedural audio); three.js and PeerJS MIT; fonts SIL OFL. No Sea of Thieves or Stardew names anywhere in the game or page.
+- Upload trick (no file tool needed): fetch files from raw.githubusercontent.com/<branch> in page JS and patch `HTMLInputElement.prototype.click` so itch's uploader gets a DataTransfer of files when its hidden file input is clicked.
+- To update the game on itch: rebuild the zip, then on the edit page upload it and delete the old file (or use butler).
+
 ## Roadmap
 
 - [x] **Phase 1:** first person (phone and computer), light shafts, mist, motes, bloom and god rays, Graphics setting, GLB loading, and the Blender cottage test.
