@@ -223,6 +223,8 @@ Tests used: `test/probe.js` (generic scripted shots), `npcshot.js`, `folkdump.js
 - Store kit on branch `claude/project-thread-5aghjt` in `store/itch/`: cover.png (1260x1000), six 1280x720 screenshots, store-page.md, the 14.0 zip. Screenshots were taken with a copy of the itch build with DEV=true (dev button hidden).
 - License check: all models, textures, music and sounds are original (Blender scripts, procedural audio); three.js and PeerJS MIT; fonts SIL OFL. No Sea of Thieves or Stardew names anywhere in the game or page.
 - Upload trick (no file tool needed): fetch files from raw.githubusercontent.com/<branch> in page JS and patch `HTMLInputElement.prototype.click` so itch's uploader gets a DataTransfer of files when its hidden file input is clicked.
+- Font fix: the bundled fontsource subsets draw the "fi" ligature as a wrong glyph ("Save file" showed as "Save Ale"), so the itch build turns ligatures off in fonts.css.
+- Videos (Dec 11, in `store/itch/videos/` and `/mnt/project-files/itch/videos/`): 43 s trailer (1920x1080) and three 15 s vertical clips (1080x1920: big catch, sunset, islands) with the game's own Blossom Cove music and Pixelify captions. Made with `tools/itch/video/` (frame-by-frame capture, see its README).
 - To update the game on itch: rebuild the zip, then on the edit page upload it and delete the old file (or use butler).
 
 ## Roadmap

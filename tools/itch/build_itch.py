@@ -44,6 +44,8 @@ for f in sorted(os.listdir(fd)):
         fam = 'Pixelify Sans' if f.startswith('pixelify') else 'Nunito'
         w = re.search(r'-(\d00)-', f).group(1)
         css.append(f"@font-face{{font-family:'{fam}';font-weight:{w};font-display:swap;src:url({f}) format('woff2')}}")
+# the fontsource latin subsets map the 'fi' ligature to a wrong glyph ('file' shows as 'Ale'), so turn ligatures off
+css.append('*{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0!important}')
 open(os.path.join(d, 'fonts', 'fonts.css'), 'w').write('\n'.join(css) + '\n')
 t = tempfile.mkdtemp()
 subprocess.run(['npm', 'pack', 'three@0.128.0', '--silent'], cwd=t, check=True, stdout=subprocess.DEVNULL)
