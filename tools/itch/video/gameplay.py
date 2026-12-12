@@ -6,21 +6,32 @@ F='/tmp/cap/pix.ttf'; X=0.5  # crossfade seconds
 shots=[json.loads(l) for l in open(D+'/shots.jsonl')]
 shots=[s for s in shots if s['dur']>0.1]
 seg=[]
-def esc(t):return t.replace("'","’").replace(':','\\:')
+sys.path.insert(0,'/tmp/cap');import modcap
+POS={'gil':'r','fish':'l','sell':'r','shop':'r','boats':'r','drive':'bl','slots':'r','ark':'bl'}
+ISN=['Neon Reef','Crystal Peaks','Inferno Atoll','Shroomlight Hollow','Verdant Tangle','Cinder Sea']
 for k,s in enumerate(shots):
     cap=s['cap'];cap=s['isl'] if cap=='@isl' else cap
     n=round(s['dur']*30);d=n/30
-    big=(k==0)
-    y='h*0.12' if big else 'h-170'
-    size=130 if big else 64
-    col='0xFFD44A' if big else '0xFFFFFF'
-    vf=(f"drawtext=fontfile={F}:text='{esc(cap)}':fontsize={size}:fontcolor={col}:borderw={size//9+3}:bordercolor=0x4A2812:x=(w-text_w)/2:y={y}:"
-        f"alpha='if(lt(t,0.5),t/0.5,if(gt(t,{d-0.6:.2f}),max(0,({d-0.1:.2f}-t)/0.5),1))'")
+    png=f'/tmp/cap/mc/c{k:02d}.png'
+    if k==0:
+        modcap.title('Reel Fortune','A cozy first-person fishing adventure',png);x,y=0,40
+    else:
+        kick=None
+        if s['name'].startswith('isl'):kick=f"Island {int(s['name'][3:])+1} of 7"
+        p=POS.get(s['name'],'bl')
+        _,W,H,S=modcap.pill(cap,kick,png,fs=40 if p=='r' else 50)
+        if p=='bl':x,y=56-S,1080-70-(H-2*S)-S
+        elif p=='l':x,y=56-S,470-S
+        else:x,y=1920-30-(W-S),520-S;print(s['name'],'left edge',1920-30-(W-2*S))
+    fi,fo=(0.35,max(0.5,d-0.85))
+    fc=(f"[1:v]format=rgba,fade=t=in:st={fi}:d=0.4:alpha=1,fade=t=out:st={fo:.2f}:d=0.4:alpha=1[c];"
+        f"[0:v]scale=1920:1080[b];[b][c]overlay={x}:{y}:shortest=1,format=yuv420p[o]")
     o=f'/tmp/cap/seg_{k:02d}.mp4';seg.append((o,d))
-    subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-framerate','30','-start_number',str(s['start']),'-i',f'{D}/f%05d.png','-frames:v',str(n),
-      '-vf',vf+',scale=1920:1080,format=yuv420p','-c:v','libx264','-crf','16','-preset','medium','-r','30',o],check=True)
+    subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-framerate','30','-start_number',str(s['start']),'-i',f'{D}/f%05d.png',
+      '-loop','1','-framerate','30','-i',png,'-frames:v',str(n),'-filter_complex',fc,'-map','[o]','-c:v','libx264','-crf','16','-preset','medium','-r','30',o],check=True)
+modcap.endcard(f"{D}/f{shots[-1]['start']-200:05d}.png" if False else '/tmp/cap/mc/endbg.png','/tmp/cap/mc/end.png')
 # end card
-subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-loop','1','-i','/tmp/cap/end/end.png','-t','4.5','-vf','scale=1920:1080,format=yuv420p','-c:v','libx264','-crf','16','-r','30','/tmp/cap/seg_end.mp4'],check=True)
+subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-loop','1','-i','/tmp/cap/mc/end.png','-t','4.5','-vf','scale=1920:1080,format=yuv420p','-c:v','libx264','-crf','16','-r','30','/tmp/cap/seg_end.mp4'],check=True)
 seg.append(('/tmp/cap/seg_end.mp4',4.5))
 inp=[];fc=[];off=0;prev='[0:v]'
 for i,(o,d) in enumerate(seg):inp+=['-i',o]
