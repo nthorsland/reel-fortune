@@ -1,8 +1,11 @@
-(()=>{let vt=false,now=0,q=[];const rp=performance.now.bind(performance),dn=Date.now.bind(Date);let d0=0;
-const raf=window.requestAnimationFrame.bind(window);
+(()=>{let vt=false,now=0,q=[],tq=[],tid=1e6;const rp=performance.now.bind(performance),dn=Date.now.bind(Date);let d0=0;
+const raf=window.requestAnimationFrame.bind(window),rst=window.setTimeout.bind(window),rsi=window.setInterval.bind(window),rct=window.clearTimeout.bind(window),rci=window.clearInterval.bind(window);
 performance.now=()=>vt?now:rp();Date.now=()=>vt?d0+now:dn();
 window.requestAnimationFrame=cb=>{if(vt){q.push(cb);return q.length}return raf(t=>{if(vt)q.push(cb);else cb(t)})};
+window.setTimeout=(f,ms=0,...a)=>{if(!vt)return rst(f,ms,...a);const id=++tid;tq.push({id,f,a,at:now+(+ms||0)});return id};
+window.setInterval=(f,ms=0,...a)=>{if(!vt)return rsi(f,ms,...a);const id=++tid;tq.push({id,f,a,at:now+Math.max(10,+ms||0),iv:Math.max(10,+ms||0)});return id};
+window.clearTimeout=id=>{if(id>1e6){tq=tq.filter(t=>t.id!==id)}else rct(id)};window.clearInterval=id=>{if(id>1e6){tq=tq.filter(t=>t.id!==id)}else rci(id)};
 window.__vtOn=()=>{now=rp();d0=dn()-now;vt=true};
-window.__vtOff=()=>{vt=false;const c=q;q=[];c.forEach(f=>raf(f))};
-window.__step=ms=>{now+=ms;const c=q;q=[];c.forEach(f=>{try{f(now)}catch(e){console.error(e)}});return c.length};
+window.__vtOff=()=>{vt=false;const c=q;q=[];c.forEach(f=>raf(f));const t=tq;tq=[];t.forEach(x=>{if(x.iv)rsi(()=>x.f(...x.a),x.iv);else rst(()=>x.f(...x.a),Math.max(0,x.at-now))})};
+window.__step=ms=>{const end=now+ms;for(let g=0;g<500;g++){tq.sort((a,b)=>a.at-b.at);const t=tq[0];if(!t||t.at>end)break;now=t.at;if(t.iv)t.at+=t.iv;else tq.shift();try{typeof t.f=='function'?t.f(...t.a):eval(t.f)}catch(e){console.error(e)}}now=end;const c=q;q=[];c.forEach(f=>{try{f(now)}catch(e){console.error(e)}});return c.length};
 })();
