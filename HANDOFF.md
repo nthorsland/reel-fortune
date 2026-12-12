@@ -227,6 +227,8 @@ Tests used: `test/probe.js` (generic scripted shots), `npcshot.js`, `folkdump.js
 - Videos (Dec 11, in `store/itch/videos/` and `/mnt/project-files/itch/videos/`): 43 s trailer (1920x1080) and three 15 s vertical clips (1080x1920: big catch, sunset, islands) with the game's own Blossom Cove music and Pixelify captions. Made with `tools/itch/video/` (frame-by-frame capture, see its README).
 - To update the game on itch: rebuild the zip, then on the edit page upload it and delete the old file (or use butler).
 
+- Dec 12: Nate asked to fold the separate clips into one gameplay video (fish, sell, upgrade, boats, sail, slots, Ark, all islands) and fix wrong island names. Made store/itch/videos/reel-fortune-gameplay.mp4 (68 s, 1080p); island captions now come from ISL[S.isl].n at capture time. Tools: tools/itch/video/shots_g.js + gameplay.py (vt.js now virtualizes timers too). Uploaded to YouTube unlisted: https://youtu.be/0qoIB5_DzTY (earlier unlisted: trailer https://youtu.be/7Qvqse8Psnw, big catch short lsogAOhxL5s). Waiting on Nate to approve before it goes in the itch "Gameplay video" field. itch page still Draft.
+
 ## Roadmap
 
 - [x] **Phase 1:** first person (phone and computer), light shafts, mist, motes, bloom and god rays, Graphics setting, GLB loading, and the Blender cottage test.
