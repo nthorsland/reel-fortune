@@ -229,6 +229,8 @@ Tests used: `test/probe.js` (generic scripted shots), `npcshot.js`, `folkdump.js
 
 - Dec 12: Nate asked to fold the separate clips into one gameplay video (fish, sell, upgrade, boats, sail, slots, Ark, all islands) and fix wrong island names. Made store/itch/videos/reel-fortune-gameplay.mp4 (68 s, 1080p); island captions now come from ISL[S.isl].n at capture time. Tools: tools/itch/video/shots_g.js + gameplay.py (vt.js now virtualizes timers too). Uploaded to YouTube unlisted: https://youtu.be/0qoIB5_DzTY. Nate liked it but asked for modern caption text not overlapping game UI: v2 uses Inter pill captions placed per scene (tools/itch/video/modcap.py) and a new end card, unlisted at https://youtu.be/afVq5XKD9s0 (v1 0qoIB5_DzTY is superseded). Dec 12 2pm ET: v2 link added to itch Gameplay video field and Nate OKd going public; itch page is now PUBLIC. Donations still need Nate to set up PayPal/Stripe payouts (earlier unlisted: trailer https://youtu.be/7Qvqse8Psnw, big catch short lsogAOhxL5s). Waiting on Nate to approve before it goes in the itch "Gameplay video" field. itch page still Draft.
 
+- Dec 14: launch stats (227 impressions/7d, 0.44% CTR, 9 views, 1 play). Added tags multiplayer + casual, animated GIF cover (store/itch/cover-animated.gif, itch cover max 3MB). Posted launch devlog and Release Announcements forum topic (itch.io/t/7745692) with Nate's OK. Tax interview still on Nate. Jam research: current jams need new games; target itch new games festival (entries close Feb 15 2027, needs a major update + Major Update devlog).
+
 ## Roadmap
 
 - [x] **Phase 1:** first person (phone and computer), light shafts, mist, motes, bloom and god rays, Graphics setting, GLB loading, and the Blender cottage test.
